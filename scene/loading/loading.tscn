@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dqwjyeq4ar8uu"]
+
+[ext_resource type="Script" uid="uid://cuvq755eocult" path="res://scene/loading/loading.gd" id="1_02n5o"]
+[ext_resource type="Texture2D" uid="uid://bwy3rjarfsr3c" path="res://asset/helltaker/texture/ui/loading/transition0005.png" id="1_xvr86"]
+[ext_resource type="Texture2D" uid="uid://cuhectlqm0wos" path="res://asset/helltaker/texture/ui/loading/transition0006.png" id="3_05373"]
+[ext_resource type="Texture2D" uid="uid://ck14plru3yxe2" path="res://asset/helltaker/texture/ui/loading/transition0002.png" id="3_kd7ix"]
+[ext_resource type="Texture2D" uid="uid://cllsuuy5q4vt0" path="res://asset/helltaker/texture/ui/loading/transition0003.png" id="4_8sxjt"]
+[ext_resource type="Texture2D" uid="uid://dtly27r1iayqg" path="res://asset/helltaker/texture/ui/loading/transition0004.png" id="5_r53vw"]
+[ext_resource type="Texture2D" uid="uid://b8721h2ps5tdl" path="res://asset/helltaker/texture/ui/loading/transition0007.png" id="7_p77bk"]
+[ext_resource type="Texture2D" uid="uid://dddtybs6qq8r0" path="res://asset/helltaker/texture/ui/loading/transition0008.png" id="8_0cevm"]
+[ext_resource type="Texture2D" uid="uid://dflbc2itmmwcj" path="res://asset/helltaker/texture/ui/loading/transition0009.png" id="9_gj8qo"]
+[ext_resource type="Texture2D" uid="uid://ccxl4dbixd23x" path="res://asset/helltaker/texture/ui/loading/transition0010.png" id="10_05h7f"]
+[ext_resource type="Texture2D" uid="uid://dmh0ofqlxgbkq" path="res://asset/helltaker/texture/ui/loading/transition0011.png" id="11_1ilpc"]
+[ext_resource type="Texture2D" uid="uid://c5nl3efhj25eu" path="res://asset/helltaker/texture/ui/loading/transition0012.png" id="12_ujpdj"]
+[ext_resource type="Texture2D" uid="uid://c5mnq3rthh6yy" path="res://asset/helltaker/texture/ui/loading/transition0013.png" id="13_vafra"]
+[ext_resource type="Texture2D" uid="uid://bagaqag26xxsk" path="res://asset/helltaker/texture/ui/loading/transition0014.png" id="14_lov7k"]
+[ext_resource type="Texture2D" uid="uid://knqw2332osvl" path="res://asset/helltaker/texture/ui/loading/transition0015.png" id="15_pycl4"]
+[ext_resource type="Texture2D" uid="uid://ciox561pivo5g" path="res://asset/helltaker/texture/ui/loading/transition0016.png" id="16_nbohy"]
+[ext_resource type="Texture2D" uid="uid://cc685im3n07cr" path="res://asset/helltaker/texture/ui/loading/transition0017.png" id="17_n8xjr"]
+[ext_resource type="Texture2D" uid="uid://gtcl37dsqosc" path="res://asset/helltaker/texture/ui/loading/transition0018.png" id="18_kgsrj"]
+[ext_resource type="Texture2D" uid="uid://b6mndffhyatq7" path="res://asset/helltaker/texture/ui/loading/transition0019.png" id="19_qhxsj"]
+[ext_resource type="Texture2D" uid="uid://b83qgvipvfij6" path="res://asset/helltaker/texture/ui/loading/transition0020.png" id="20_ofqfv"]
+[ext_resource type="Texture2D" uid="uid://b8w1qm8ibi8rt" path="res://asset/helltaker/texture/ui/loading/transition0021.png" id="21_ukvt8"]
+[ext_resource type="Texture2D" uid="uid://cn5fcpqrqtrhc" path="res://asset/helltaker/texture/ui/loading/transition0022.png" id="22_qpx44"]
+[ext_resource type="Texture2D" uid="uid://c0v0kxnsy86dc" path="res://asset/helltaker/texture/ui/loading/transition0023.png" id="23_uhaxb"]
+[ext_resource type="Texture2D" uid="uid://4vbo6xd1g523" path="res://asset/helltaker/texture/ui/loading/transition0024.png" id="24_64qtd"]
+[ext_resource type="Texture2D" uid="uid://cw643eife6e2j" path="res://asset/helltaker/texture/ui/loading/transition0025.png" id="25_20p4y"]
+[ext_resource type="Texture2D" uid="uid://bpxqsqd4lmkpj" path="res://asset/helltaker/texture/ui/loading/transition0026.png" id="26_lkmju"]
+[ext_resource type="Texture2D" uid="uid://xev80oq0b2ya" path="res://asset/helltaker/texture/ui/loading/transition0027.png" id="27_gahkl"]
+[ext_resource type="Texture2D" uid="uid://blm3v5ctxrb1" path="res://asset/helltaker/texture/ui/loading/transition0028.png" id="28_8c15x"]
+[ext_resource type="Texture2D" uid="uid://2l05n2y2svm4" path="res://asset/helltaker/texture/ui/loading/transition0029.png" id="29_rcubm"]
+[ext_resource type="Texture2D" uid="uid://d0gawpes6hv7b" path="res://asset/helltaker/texture/ui/loading/transition0030.png" id="30_lxcvd"]
+
+[node name="Loading" type="CanvasLayer" unique_id=165244382]
+script = ExtResource("1_02n5o")
+_in = Array[Texture]([ExtResource("3_kd7ix"), ExtResource("4_8sxjt"), ExtResource("5_r53vw"), ExtResource("1_xvr86")])
+_out = Array[Texture]([ExtResource("28_8c15x"), ExtResource("29_rcubm"), ExtResource("30_lxcvd")])
+_full = Array[Texture]([ExtResource("3_05373"), ExtResource("7_p77bk"), ExtResource("8_0cevm"), ExtResource("9_gj8qo"), ExtResource("10_05h7f"), ExtResource("11_1ilpc"), ExtResource("12_ujpdj"), ExtResource("13_vafra"), ExtResource("14_lov7k"), ExtResource("15_pycl4"), ExtResource("16_nbohy"), ExtResource("17_n8xjr"), ExtResource("18_kgsrj"), ExtResource("19_qhxsj"), ExtResource("20_ofqfv"), ExtResource("21_ukvt8")])
+_out_full = Array[Texture]([ExtResource("22_qpx44"), ExtResource("23_uhaxb"), ExtResource("24_64qtd"), ExtResource("25_20p4y"), ExtResource("26_lkmju"), ExtResource("27_gahkl")])
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=136892360]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 291.0
+offset_bottom = 291.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5

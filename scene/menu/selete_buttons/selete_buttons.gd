@@ -1,0 +1,56 @@
+class_name SeleteButtons extends VBoxContainer
+
+# 选项列表
+
+var _working: bool = false # 是否正在工作/显隐
+var _total: int = 2 # 默认三个选项
+var index: int = 0 # 当前选中的下标
+
+var _tween: Tween
+
+# 不考虑后续迭代 此处不做资源映射表
+const SELETE: Texture = preload("res://asset/helltaker/texture/button0003.png")
+const UN_SELETE: Texture = preload("res://asset/helltaker/texture/button0004.png")
+
+# 测试用
+func _ready() -> void:
+	# 正常流程
+	_init_config()
+
+# 通用配置接口 -> 主要是初始文本内容
+func _init_config() -> void:
+	_working = true
+	_total = 2
+
+func _input(event: InputEvent) -> void:
+	if _working == false:
+		return
+	# 吃上下
+	if event is InputEventKey:
+		if event.pressed == false:
+			if event.keycode == KEY_UP or event.keycode == KEY_W:
+				_button_update(-1)
+			elif event.keycode == KEY_DOWN or event.keycode == KEY_S:
+				_button_update(1)
+
+func _button_update(dir: int) -> void:
+	var old_tag: Label = get_child(index) # 旧标签
+	var old_selete: TextureRect = old_tag.get_node("Button") # 旧下标一定是合规的
+	old_tag.add_theme_color_override("font_color", Color(0.62, 0.541, 0.584, 1.0))
+	old_selete.self_modulate = Color(0.396, 0.239, 0.282)
+	old_selete.texture = UN_SELETE
+	# 新下标 循环来的
+	index += dir
+	if index < 0:
+		index = _total
+	elif index > _total:
+		index = 0
+	var new_tag: Label = get_child(index)
+	var new_selete: TextureRect = new_tag.get_node("Button") # 旧下标一定是合规的
+	new_tag.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0, 1.0))
+	new_selete.self_modulate = Color(0.902, 0.302, 0.318)
+	new_selete.texture = SELETE
+	# 大小有一定渐变效果
+	_tween = TweenHelper.reset(self, _tween)
+	_tween.tween_property(old_selete, "scale", Vector2.ONE, 0.1)
+	_tween.parallel().tween_property(new_selete, "scale", Vector2.ONE * 1.08, 0.1)

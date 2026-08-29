@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://c6ir7xd4lpeb3"]
+
+[ext_resource type="Texture2D" uid="uid://ch1yno0du8052" path="res://asset/helltaker/texture/Texture2D.png" id="1_a1jhm"]
+[ext_resource type="Script" uid="uid://cd2r5ise5orin" path="res://scene/in_game/in_game.gd" id="1_ajjee"]
+[ext_resource type="Texture2D" uid="uid://dvt1r36urqgsv" path="res://asset/helltaker/texture/engine_logo/icon.svg" id="3_iouuj"]
+
+[node name="InGame" type="CanvasLayer" unique_id=163846036]
+script = ExtResource("1_ajjee")
+
+[node name="Background" type="TextureRect" parent="." unique_id=2060370201]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(640, 360)
+texture = ExtResource("1_a1jhm")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CenterPoint" type="Control" parent="." unique_id=886394024]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.716, 0.716)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterPoint" unique_id=2063226256]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -148.0
+offset_top = -83.5
+offset_right = 148.0
+offset_bottom = 83.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 4
+
+[node name="Label" type="Label" parent="CenterPoint/VBoxContainer" unique_id=927396473]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 30
+text = "Made with"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterPoint/VBoxContainer" unique_id=148316582]
+layout_mode = 2
+theme_override_constants/separation = 13
+
+[node name="EngineLogo" type="TextureRect" parent="CenterPoint/VBoxContainer/HBoxContainer" unique_id=320043941]
+layout_mode = 2
+texture = ExtResource("3_iouuj")
+
+[node name="Label2" type="Label" parent="CenterPoint/VBoxContainer/HBoxContainer" unique_id=2013887651]
+layout_mode = 2
+theme_override_font_sizes/font_size = 67
+text = "Godot"
+horizontal_alignment = 1
+vertical_alignment = 1

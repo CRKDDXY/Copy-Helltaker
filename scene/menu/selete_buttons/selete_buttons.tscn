@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://dhadjeeykydqr"]
+
+[ext_resource type="Script" uid="uid://da83iv8jp5u5e" path="res://scene/menu/selete_buttons/selete_buttons.gd" id="1_1ka5c"]
+[ext_resource type="Texture2D" uid="uid://brkp1brdu4ba4" path="res://asset/helltaker/texture/button0004.png" id="1_ad6if"]
+[ext_resource type="Texture2D" uid="uid://2nm20wvvkxur" path="res://asset/helltaker/texture/button0003.png" id="2_6i46e"]
+
+[node name="SeleteButtons" type="VBoxContainer" unique_id=320069782]
+theme_override_constants/separation = -12
+script = ExtResource("1_1ka5c")
+
+[node name="Selete" type="Label" parent="." unique_id=1655015695]
+custom_minimum_size = Vector2(630, 63)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "新游戏"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="TextureRect" parent="Selete" unique_id=2035561763]
+self_modulate = Color(0.9019608, 0.3019608, 0.31764707, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.08, 1.08)
+pivot_offset = Vector2(315, 31.5)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("2_6i46e")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Selete2" type="Label" parent="." unique_id=1903813311]
+custom_minimum_size = Vector2(630, 63)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.61960787, 0.5411765, 0.58431375, 1)
+theme_override_font_sizes/font_size = 20
+text = "选择章节"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="TextureRect" parent="Selete2" unique_id=502576090]
+self_modulate = Color(0.39607844, 0.23921569, 0.28235295, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -315.0
+offset_top = -31.5
+offset_right = 315.0
+offset_bottom = 31.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(315, 31.5)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("1_ad6if")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Selete3" type="Label" parent="." unique_id=316658359]
+custom_minimum_size = Vector2(630, 63)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.61960787, 0.5411765, 0.58431375, 1)
+theme_override_font_sizes/font_size = 20
+text = "退出游戏"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="TextureRect" parent="Selete3" unique_id=1264713958]
+self_modulate = Color(0.39607844, 0.23921569, 0.28235295, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -315.0
+offset_top = -31.5
+offset_right = 315.0
+offset_bottom = 31.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(315, 31.5)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("1_ad6if")
+expand_mode = 1
+stretch_mode = 5

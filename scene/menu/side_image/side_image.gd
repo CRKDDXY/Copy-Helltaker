@@ -4,11 +4,37 @@ extends Control
 # 出现 / 表情变化
 
 @onready var image: TextureRect = $Image # 立绘本体
-@onready var helper: TextureRect = $Image/Helper # 辅助切图者
+
+var _fade: Tween # 位置 a值的补间
+var base_pos: Vector2 # 基础位置
+
+func _ready() -> void:
+	# 记录中心初始位置
+	base_pos = image.position
+	SideImageBus.side_image_hide.connect(_hide) # 立绘消失
+	SideImageBus.side_image_appear.connect(_appear) # 出场出场
+	SideImageBus.side_image_change.connect(_change) # 立绘切换
+
+# 隐藏 -> 这里设置的a值并非调用的hide
+func _hide() -> void:
+	image.modulate.a = 0.0
 
 # 出现
-func _appear() -> void:
-	pass
+func _appear(file_path: String) -> void:
+	image.texture = load(file_path)
+	_fade = TweenHelper.reset(self, _fade) # 停止并重置
+	# 两端快 中间慢
+	_fade.tween_method(_pos_change, base_pos + Vector2(150, 0), base_pos, 0.1).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_LINEAR)
+	_fade.parallel().tween_method(_a_change, 0.0, 1.0, 0.2)
 
-func _action_change() -> void:
-	pass
+# 切换
+func _change(file_path: String) -> void:
+	image.texture = load(file_path)
+
+# 位置
+func _pos_change(pos: Vector2) -> void:
+	image.position = pos
+
+# a值
+func _a_change(a_value: float) -> void:
+	image.modulate.a = a_value
