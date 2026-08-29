@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://68aqp3iubvyf"]
+
+[ext_resource type="Script" uid="uid://vuypw82d72km" path="res://scene/menu/side_image/side_image.gd" id="1_cxc75"]
+[ext_resource type="Texture2D" uid="uid://c3dgjs85pmll5" path="res://asset/helltaker/texture/entity/demon/beelzebub/beel_fly.png" id="2_8jqne"]
+
+[node name="SideImage" type="Control" unique_id=1729183773]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cxc75")
+
+[node name="Image" type="TextureRect" parent="." unique_id=343729963]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -680.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 133.68
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(600, 224.4)
+texture = ExtResource("2_8jqne")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Helper" type="TextureRect" parent="Image" unique_id=977346500]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0

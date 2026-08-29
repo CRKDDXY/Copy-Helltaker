@@ -1,0 +1,225 @@
+[gd_scene format=3 uid="uid://0aqftr7ijter"]
+
+[ext_resource type="Texture2D" uid="uid://b1g0ncrtjhxin" path="res://asset/helltaker/texture/dialogueBG_abyss02Grad.png" id="1_gt5x4"]
+[ext_resource type="Texture2D" uid="uid://cdnt1vu7xg33a" path="res://asset/helltaker/texture/dialogueBG_abyss02.png" id="1_wwfty"]
+[ext_resource type="Texture2D" uid="uid://uoee4tarxqqm" path="res://asset/helltaker/texture/ui/booper/booper0001.png" id="2_favtu"]
+[ext_resource type="Texture2D" uid="uid://dbhb38utr32ww" path="res://asset/helltaker/texture/ui/booper/booper0002.png" id="3_e5t40"]
+[ext_resource type="PackedScene" uid="uid://68aqp3iubvyf" path="res://scene/menu/side_image/side_image.tscn" id="3_gt5x4"]
+[ext_resource type="Texture2D" uid="uid://yvhm74eile6b" path="res://asset/helltaker/texture/ui/booper/booper0003.png" id="4_r6pxq"]
+[ext_resource type="Texture2D" uid="uid://cl7ckmo8ndxu2" path="res://asset/helltaker/texture/ui/booper/booper0004.png" id="5_ggto1"]
+[ext_resource type="Texture2D" uid="uid://j1f8y8bmjoif" path="res://asset/helltaker/texture/ui/booper/booper0005.png" id="6_j2314"]
+[ext_resource type="Texture2D" uid="uid://ciq6wf8ffcob1" path="res://asset/helltaker/texture/ui/booper/booper0006.png" id="7_l5gl6"]
+[ext_resource type="Texture2D" uid="uid://3t7ls4s2473y" path="res://asset/helltaker/texture/ui/booper/booper0007.png" id="8_o03fb"]
+[ext_resource type="Texture2D" uid="uid://cjw6y0pxpha4u" path="res://asset/helltaker/texture/ui/booper/booper0008.png" id="9_1widw"]
+[ext_resource type="Texture2D" uid="uid://6eahjgx58nnk" path="res://asset/helltaker/texture/ui/booper/booper0009.png" id="10_so1sr"]
+[ext_resource type="Texture2D" uid="uid://c248phnbscngh" path="res://asset/helltaker/texture/ui/booper/booper0010.png" id="11_u1vy3"]
+[ext_resource type="Texture2D" uid="uid://bma8i2afkmlmo" path="res://asset/helltaker/texture/ui/booper/booper0011.png" id="12_setcg"]
+[ext_resource type="Texture2D" uid="uid://btmobmqka6bc0" path="res://asset/helltaker/texture/ui/booper/booper0012.png" id="13_i6gmf"]
+[ext_resource type="Texture2D" uid="uid://ce3iswgkqc8i7" path="res://asset/helltaker/texture/ui/booper/booper0013.png" id="14_5anpk"]
+[ext_resource type="Texture2D" uid="uid://bt70rewjf1rr6" path="res://asset/helltaker/texture/ui/booper/booper0014.png" id="15_em28f"]
+[ext_resource type="Texture2D" uid="uid://dg4bppofnjn2k" path="res://asset/helltaker/texture/ui/booper/booper0015.png" id="16_a4adv"]
+[ext_resource type="Texture2D" uid="uid://ckpyqpabjaq6l" path="res://asset/helltaker/texture/ui/booper/booper0016.png" id="17_8gp46"]
+[ext_resource type="Texture2D" uid="uid://d373ohmbhxy7w" path="res://asset/helltaker/texture/ui/booper/booper0017.png" id="18_n30xg"]
+
+[sub_resource type="Theme" id="Theme_ny6dg"]
+Label/constants/line_spacing = -17
+Label/font_sizes/font_size = 24
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_swgvu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_favtu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_e5t40")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_r6pxq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ggto1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_j2314")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_l5gl6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_o03fb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_1widw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_so1sr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_u1vy3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_setcg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_i6gmf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_5anpk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_em28f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_a4adv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_8gp46")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_n30xg")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 23.0
+}]
+
+[node name="Menu" type="Control" unique_id=539401079]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BackgroundColor" type="ColorRect" parent="." unique_id=865608988]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.007843138, 0.007843138, 0.105882354, 1)
+
+[node name="Background" type="Control" parent="." unique_id=2052470975]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="Background" unique_id=653281085]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = 116.0
+offset_bottom = 116.0
+grow_vertical = 2
+
+[node name="Parallax2D" type="Parallax2D" parent="Background/Control" unique_id=155293663]
+scale = Vector2(0.67, 0.67)
+repeat_size = Vector2(2032, 0)
+autoscroll = Vector2(75, 0)
+
+[node name="DialogueBgAbyss02" type="TextureRect" parent="Background/Control/Parallax2D" unique_id=300854325]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -544.0
+offset_right = 2032.0
+grow_vertical = 0
+texture = ExtResource("1_wwfty")
+
+[node name="Left" type="TextureRect" parent="Background" unique_id=2018042944]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -272.0
+offset_right = 528.0
+offset_bottom = 272.0
+grow_vertical = 2
+texture = ExtResource("1_gt5x4")
+
+[node name="Right" type="TextureRect" parent="Background" unique_id=1173526120]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -528.0
+offset_top = -272.0
+offset_bottom = 272.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("1_gt5x4")
+flip_h = true
+
+[node name="SideImage" parent="." unique_id=1729183773 instance=ExtResource("3_gt5x4")]
+layout_mode = 1
+
+[node name="TextContent" type="Control" parent="." unique_id=1361746444]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -243.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TextContent" unique_id=247110965]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -131.0
+offset_top = -231.0
+offset_right = 131.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = -14
+
+[node name="Name" type="Label" parent="TextContent/VBoxContainer" unique_id=268347814]
+modulate = Color(0.9019608, 0.3019608, 0.31764707, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "•  别西卜, 苍蝇女王  •"
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="TextContent/VBoxContainer" unique_id=2038026166]
+layout_mode = 2
+theme = SubResource("Theme_ny6dg")
+text = "你发觉你处在深渊之中.
+按 [回车 或 A键] 继续."
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="TextContent/VBoxContainer" unique_id=747011606]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Point" type="Control" parent="TextContent/VBoxContainer/Control" unique_id=1794192865]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="TextContent/VBoxContainer/Control/Point" unique_id=705219069]
+modulate = Color(0.9019608, 0.3019608, 0.31764707, 1)
+scale = Vector2(0.53, 0.53)
+sprite_frames = SubResource("SpriteFrames_swgvu")
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.5109454
