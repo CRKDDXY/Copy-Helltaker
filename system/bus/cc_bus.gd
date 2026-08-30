@@ -5,3 +5,5 @@ extends Node
 @warning_ignore_start("UNUSED_SIGNAL")
 signal next_sentence(content: String)
 signal talker_name_change(talker_name: String)
+signal anima_tip_show()
+signal anima_tip_hide()

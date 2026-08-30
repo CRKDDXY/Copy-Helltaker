@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://c3kp4yxkir5ny"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_8bcxe"]
+
+[resource]
+script = ExtResource("1_8bcxe")
+content = "\"只要有恶魔妹子,丢了命也值!\"
+说罢,你下地狱了."
+metadata/_custom_type_script = "uid://blily6d647468"

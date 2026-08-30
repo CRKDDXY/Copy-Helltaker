@@ -1,21 +1,29 @@
 [gd_scene format=3 uid="uid://0aqftr7ijter"]
 
 [ext_resource type="Script" uid="uid://doay5xces8jkg" path="res://scene/menu/menu.gd" id="1_2lths"]
-[ext_resource type="Texture2D" uid="uid://b1g0ncrtjhxin" path="res://asset/helltaker/texture/dialogueBG_abyss02Grad.png" id="1_gt5x4"]
-[ext_resource type="Texture2D" uid="uid://cdnt1vu7xg33a" path="res://asset/helltaker/texture/dialogueBG_abyss02.png" id="1_wwfty"]
+[ext_resource type="Texture2D" uid="uid://b1g0ncrtjhxin" path="res://asset/helltaker/texture/ui/dialogue_background/dialogueBG_abyss02Grad.png" id="1_gt5x4"]
+[ext_resource type="Texture2D" uid="uid://cdnt1vu7xg33a" path="res://asset/helltaker/texture/ui/dialogue_background/dialogueBG_abyss02.png" id="1_wwfty"]
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="2_e7b4i"]
 [ext_resource type="Texture2D" uid="uid://uoee4tarxqqm" path="res://asset/helltaker/texture/ui/booper/booper0001.png" id="2_favtu"]
 [ext_resource type="Texture2D" uid="uid://dbhb38utr32ww" path="res://asset/helltaker/texture/ui/booper/booper0002.png" id="3_e5t40"]
 [ext_resource type="PackedScene" uid="uid://68aqp3iubvyf" path="res://scene/menu/side_image/side_image.tscn" id="3_gt5x4"]
+[ext_resource type="Resource" uid="uid://cnjo5l1jhw7hv" path="res://resource/cc_data/menu/new_game/1.tres" id="3_pxcpn"]
+[ext_resource type="Resource" uid="uid://bx1sxh1l780i" path="res://resource/cc_data/menu/new_game/2.tres" id="4_q2ush"]
 [ext_resource type="Texture2D" uid="uid://yvhm74eile6b" path="res://asset/helltaker/texture/ui/booper/booper0003.png" id="4_r6pxq"]
+[ext_resource type="Resource" uid="uid://cvqa1mcnpjw8k" path="res://resource/cc_data/menu/new_game/3.tres" id="5_3sjis"]
 [ext_resource type="Script" uid="uid://dbw2pdojjr4h5" path="res://scene/menu/other/talker_name.gd" id="5_8gp46"]
 [ext_resource type="Texture2D" uid="uid://cl7ckmo8ndxu2" path="res://asset/helltaker/texture/ui/booper/booper0004.png" id="5_ggto1"]
 [ext_resource type="PackedScene" uid="uid://dhadjeeykydqr" path="res://scene/menu/selete_buttons/selete_buttons.tscn" id="5_kkb3d"]
 [ext_resource type="Texture2D" uid="uid://j1f8y8bmjoif" path="res://asset/helltaker/texture/ui/booper/booper0005.png" id="6_j2314"]
 [ext_resource type="Script" uid="uid://clay3sstl0ekn" path="res://scene/menu/other/talk_content.gd" id="6_r6pxq"]
+[ext_resource type="Resource" uid="uid://dgipy6jshvpy5" path="res://resource/cc_data/menu/new_game/4.tres" id="6_ts076"]
+[ext_resource type="Resource" uid="uid://cfaf8kjk36b4g" path="res://resource/cc_data/menu/new_game/5.tres" id="7_1k1ek"]
 [ext_resource type="Script" uid="uid://rui8w2e7twkp" path="res://scene/menu/other/anima_tip.gd" id="7_ggto1"]
 [ext_resource type="Texture2D" uid="uid://ciq6wf8ffcob1" path="res://asset/helltaker/texture/ui/booper/booper0006.png" id="7_l5gl6"]
+[ext_resource type="Resource" uid="uid://bvfk1yoq43pdd" path="res://resource/cc_data/menu/new_game/6.tres" id="8_li0be"]
 [ext_resource type="Texture2D" uid="uid://3t7ls4s2473y" path="res://asset/helltaker/texture/ui/booper/booper0007.png" id="8_o03fb"]
 [ext_resource type="Texture2D" uid="uid://cjw6y0pxpha4u" path="res://asset/helltaker/texture/ui/booper/booper0008.png" id="9_1widw"]
+[ext_resource type="Resource" uid="uid://c3kp4yxkir5ny" path="res://resource/cc_data/menu/new_game/7.tres" id="9_4omwm"]
 [ext_resource type="Texture2D" uid="uid://6eahjgx58nnk" path="res://asset/helltaker/texture/ui/booper/booper0009.png" id="10_so1sr"]
 [ext_resource type="Texture2D" uid="uid://c248phnbscngh" path="res://asset/helltaker/texture/ui/booper/booper0010.png" id="11_u1vy3"]
 [ext_resource type="Texture2D" uid="uid://bma8i2afkmlmo" path="res://asset/helltaker/texture/ui/booper/booper0011.png" id="12_setcg"]
@@ -44,6 +52,7 @@
 [ext_resource type="Texture2D" uid="uid://dhyd6kua2dyxd" path="res://asset/helltaker/texture/success0007.png" id="29_1widw"]
 [ext_resource type="Texture2D" uid="uid://ccjpau2ramjom" path="res://asset/helltaker/texture/ui/booper/booper0028.png" id="29_q2ush"]
 [ext_resource type="Texture2D" uid="uid://lw8o2wlghcqq" path="res://asset/helltaker/texture/success0008.png" id="30_so1sr"]
+[ext_resource type="PackedScene" uid="uid://djmij28uth0le" path="res://scene/menu/level_selete/level_selete.tscn" id="45_n30xg"]
 
 [sub_resource type="Theme" id="Theme_ny6dg"]
 Label/constants/line_spacing = -17
@@ -186,6 +195,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_2lths")
+new_game_ccdata = Array[ExtResource("2_e7b4i")]([ExtResource("3_pxcpn"), ExtResource("4_q2ush"), ExtResource("5_3sjis"), ExtResource("6_ts076"), ExtResource("7_1k1ek"), ExtResource("8_li0be"), ExtResource("9_4omwm")])
 
 [node name="BackgroundColor" type="ColorRect" parent="." unique_id=865608988]
 z_index = -1
@@ -310,8 +320,9 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -330.0
-offset_top = -233.0
+offset_top = -239.0
 offset_right = 330.0
+offset_bottom = 757.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/separation = -8
@@ -320,17 +331,13 @@ theme_override_constants/separation = -8
 modulate = Color(0.9019608, 0.3019608, 0.31764707, 1)
 y_sort_enabled = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 26
 horizontal_alignment = 1
 script = ExtResource("5_8gp46")
 
-[node name="SeleteButtons" parent="TextContent/VBoxContainer" unique_id=320069782 instance=ExtResource("5_kkb3d")]
-visible = false
-y_sort_enabled = true
-layout_mode = 2
-
 [node name="TalkContent" type="Label" parent="TextContent/VBoxContainer" unique_id=2038026166]
 y_sort_enabled = true
+custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
 offset_transform_enabled = true
 theme = SubResource("Theme_ny6dg")
@@ -339,10 +346,25 @@ text = "你发觉你处在深渊之中.
 horizontal_alignment = 1
 script = ExtResource("6_r6pxq")
 
+[node name="SeleteButtons" parent="TextContent/VBoxContainer" unique_id=320069782 instance=ExtResource("5_kkb3d")]
+visible = false
+y_sort_enabled = true
+layout_mode = 2
+offset_transform_enabled = true
+
+[node name="LevelSelete" parent="TextContent/VBoxContainer" unique_id=1710441173 instance=ExtResource("45_n30xg")]
+visible = false
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 200)
+offset_transform_scale = Vector2(0.657, 0.657)
+
 [node name="AnimaTip" type="Control" parent="TextContent/VBoxContainer" unique_id=747011606]
 y_sort_enabled = true
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -48)
 script = ExtResource("7_ggto1")
 
 [node name="Point" type="Control" parent="TextContent/VBoxContainer/AnimaTip" unique_id=1794192865]

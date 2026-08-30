@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://cs214xaybcsin"]
+
+[ext_resource type="Texture2D" uid="uid://crfx7yfq485du" path="res://asset/helltaker/texture/map/decoration/fire/fire0001.png" id="1_k26ld"]
+[ext_resource type="Texture2D" uid="uid://bfe41ra4hgyxr" path="res://asset/helltaker/texture/map/decoration/fire/FLAMEbase0001.png" id="1_w0xdt"]
+[ext_resource type="Script" uid="uid://m1djuqxagt1m" path="res://scene/level/decoration/fire.gd" id="2_el2ih"]
+[ext_resource type="Texture2D" uid="uid://b1l2monpsjnjh" path="res://asset/helltaker/texture/map/decoration/fire/fire0002.png" id="2_w0xdt"]
+[ext_resource type="Texture2D" uid="uid://c8w11ngv6yxn" path="res://asset/helltaker/texture/map/decoration/fire/fire0003.png" id="3_el2ih"]
+[ext_resource type="Texture2D" uid="uid://dk8pndjhuvc3c" path="res://asset/helltaker/texture/map/decoration/fire/fire0004.png" id="4_xa8ru"]
+[ext_resource type="Texture2D" uid="uid://bfsuinfmrdj3" path="res://asset/helltaker/texture/map/decoration/fire/fire0005.png" id="5_1du8i"]
+[ext_resource type="Texture2D" uid="uid://b2ucs12yc2dyf" path="res://asset/helltaker/texture/map/decoration/fire/fire0006.png" id="6_lqxb1"]
+[ext_resource type="Texture2D" uid="uid://csw58sfun8pdk" path="res://asset/helltaker/texture/map/decoration/fire/fire0007.png" id="7_nk2ng"]
+[ext_resource type="Texture2D" uid="uid://c0kop8h86biuf" path="res://asset/helltaker/texture/map/decoration/fire/fire0008.png" id="8_8yx4d"]
+[ext_resource type="Texture2D" uid="uid://cgn8rn52kq8q7" path="res://asset/helltaker/texture/map/decoration/fire/fire0009.png" id="9_y2oru"]
+[ext_resource type="Texture2D" uid="uid://de50qmd2mhavq" path="res://asset/helltaker/texture/map/decoration/fire/fire0010.png" id="10_ugxiy"]
+[ext_resource type="Texture2D" uid="uid://bi85act1utxqi" path="res://asset/helltaker/texture/map/decoration/fire/fire0011.png" id="11_evwii"]
+[ext_resource type="Texture2D" uid="uid://bednokflmj21s" path="res://asset/helltaker/texture/map/decoration/fire/fire0012.png" id="12_5gtpn"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_swgvu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_k26ld")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_w0xdt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_el2ih")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_xa8ru")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_1du8i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_lqxb1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_nk2ng")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_8yx4d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_y2oru")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ugxiy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_evwii")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_5gtpn")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 17.0
+}]
+
+[node name="Fire" type="TextureRect" unique_id=1404679757]
+offset_right = 54.4
+offset_bottom = 57.12
+texture = ExtResource("1_w0xdt")
+expand_mode = 1
+script = ExtResource("2_el2ih")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1853852949]
+modulate = Color(0.89411765, 0.75686276, 0.39607844, 1)
+position = Vector2(28.999998, -1)
+scale = Vector2(0.35, 0.35)
+sprite_frames = SubResource("SpriteFrames_swgvu")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.46138227

@@ -1,11 +1,8 @@
 [gd_scene format=3 uid="uid://dqwjyeq4ar8uu"]
 
 [ext_resource type="Script" uid="uid://cuvq755eocult" path="res://scene/loading/loading.gd" id="1_02n5o"]
-[ext_resource type="Texture2D" uid="uid://bwy3rjarfsr3c" path="res://asset/helltaker/texture/ui/loading/transition0005.png" id="1_xvr86"]
 [ext_resource type="Texture2D" uid="uid://cuhectlqm0wos" path="res://asset/helltaker/texture/ui/loading/transition0006.png" id="3_05373"]
 [ext_resource type="Texture2D" uid="uid://ck14plru3yxe2" path="res://asset/helltaker/texture/ui/loading/transition0002.png" id="3_kd7ix"]
-[ext_resource type="Texture2D" uid="uid://cllsuuy5q4vt0" path="res://asset/helltaker/texture/ui/loading/transition0003.png" id="4_8sxjt"]
-[ext_resource type="Texture2D" uid="uid://dtly27r1iayqg" path="res://asset/helltaker/texture/ui/loading/transition0004.png" id="5_r53vw"]
 [ext_resource type="Texture2D" uid="uid://b8721h2ps5tdl" path="res://asset/helltaker/texture/ui/loading/transition0007.png" id="7_p77bk"]
 [ext_resource type="Texture2D" uid="uid://dddtybs6qq8r0" path="res://asset/helltaker/texture/ui/loading/transition0008.png" id="8_0cevm"]
 [ext_resource type="Texture2D" uid="uid://dflbc2itmmwcj" path="res://asset/helltaker/texture/ui/loading/transition0009.png" id="9_gj8qo"]
@@ -28,23 +25,56 @@
 [ext_resource type="Texture2D" uid="uid://bpxqsqd4lmkpj" path="res://asset/helltaker/texture/ui/loading/transition0026.png" id="26_lkmju"]
 [ext_resource type="Texture2D" uid="uid://xev80oq0b2ya" path="res://asset/helltaker/texture/ui/loading/transition0027.png" id="27_gahkl"]
 [ext_resource type="Texture2D" uid="uid://blm3v5ctxrb1" path="res://asset/helltaker/texture/ui/loading/transition0028.png" id="28_8c15x"]
-[ext_resource type="Texture2D" uid="uid://2l05n2y2svm4" path="res://asset/helltaker/texture/ui/loading/transition0029.png" id="29_rcubm"]
-[ext_resource type="Texture2D" uid="uid://d0gawpes6hv7b" path="res://asset/helltaker/texture/ui/loading/transition0030.png" id="30_lxcvd"]
 
 [node name="Loading" type="CanvasLayer" unique_id=165244382]
 script = ExtResource("1_02n5o")
-_in = Array[Texture]([ExtResource("3_kd7ix"), ExtResource("4_8sxjt"), ExtResource("5_r53vw"), ExtResource("1_xvr86")])
-_out = Array[Texture]([ExtResource("28_8c15x"), ExtResource("29_rcubm"), ExtResource("30_lxcvd")])
-_full = Array[Texture]([ExtResource("3_05373"), ExtResource("7_p77bk"), ExtResource("8_0cevm"), ExtResource("9_gj8qo"), ExtResource("10_05h7f"), ExtResource("11_1ilpc"), ExtResource("12_ujpdj"), ExtResource("13_vafra"), ExtResource("14_lov7k"), ExtResource("15_pycl4"), ExtResource("16_nbohy"), ExtResource("17_n8xjr"), ExtResource("18_kgsrj"), ExtResource("19_qhxsj"), ExtResource("20_ofqfv"), ExtResource("21_ukvt8")])
+_in_full = Array[Texture]([ExtResource("3_05373"), ExtResource("7_p77bk"), ExtResource("8_0cevm"), ExtResource("9_gj8qo"), ExtResource("10_05h7f"), ExtResource("11_1ilpc"), ExtResource("12_ujpdj"), ExtResource("13_vafra"), ExtResource("14_lov7k"), ExtResource("15_pycl4"), ExtResource("16_nbohy"), ExtResource("17_n8xjr"), ExtResource("18_kgsrj"), ExtResource("19_qhxsj"), ExtResource("20_ofqfv"), ExtResource("21_ukvt8")])
 _out_full = Array[Texture]([ExtResource("22_qpx44"), ExtResource("23_uhaxb"), ExtResource("24_64qtd"), ExtResource("25_20p4y"), ExtResource("26_lkmju"), ExtResource("27_gahkl")])
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=136892360]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 291.0
-offset_bottom = 291.0
+offset_top = 840.0
+offset_bottom = 840.0
 grow_horizontal = 2
 grow_vertical = 2
 expand_mode = 1
 stretch_mode = 5
+
+[node name="InHelper" type="TextureRect" parent="TextureRect" unique_id=1002742840]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -401.0
+offset_bottom = -401.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.997, 0.997)
+pivot_offset = Vector2(640, 360)
+texture = ExtResource("3_kd7ix")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="OutHelper" type="TextureRect" parent="TextureRect" unique_id=1351056504]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -92.0
+offset_bottom = -92.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.96, 0.96)
+pivot_offset = Vector2(640, 360)
+texture = ExtResource("28_8c15x")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Button" type="Button" parent="." unique_id=234784137]
+offset_right = 8.0
+offset_bottom = 8.0
+text = "123123132"

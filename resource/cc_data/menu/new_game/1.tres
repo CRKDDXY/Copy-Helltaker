@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://cnjo5l1jhw7hv"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_tg7hk"]
+[ext_resource type="Texture2D" uid="uid://c3dgjs85pmll5" path="res://asset/helltaker/texture/entity/demon/beelzebub/beel_fly.png" id="2_fgeyr"]
+
+[resource]
+script = ExtResource("1_tg7hk")
+side_image = ExtResource("2_fgeyr")
+talker_name = "•  别西卜, 苍蝇女王  •"
+content = "又来一个要听地狱把妹王的故事的?真有意思."
+metadata/_custom_type_script = "uid://blily6d647468"

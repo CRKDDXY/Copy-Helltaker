@@ -1,0 +1,284 @@
+[gd_scene format=4 uid="uid://c0tlxhpx34uve"]
+
+[ext_resource type="Texture2D" uid="uid://dsnad1d6kvikt" path="res://asset/helltaker/texture/map/background/chapterBG0001.png" id="1_5lpb7"]
+[ext_resource type="Texture2D" uid="uid://dpg18ulgt2etv" path="res://asset/helltaker/texture/map/hud/mainUIexport_bUI2.png" id="2_s8ale"]
+[ext_resource type="Texture2D" uid="uid://bffcit0oiah0q" path="res://asset/helltaker/texture/map/hud/mainUIexport_fUI0001.png" id="3_plauu"]
+[ext_resource type="PackedScene" uid="uid://cs214xaybcsin" path="res://scene/level/decoration/fire.tscn" id="4_s8ale"]
+[ext_resource type="Texture2D" uid="uid://dobirrtght0r2" path="res://asset/helltaker/texture/cg/die/dialogueDeathExport0001.png" id="5_nngl3"]
+[ext_resource type="Texture2D" uid="uid://b82pe4pg0kjql" path="res://asset/helltaker/texture/cg/die/dialogueDeathExport0002.png" id="6_jewbg"]
+[ext_resource type="Texture2D" uid="uid://tgxhout382oa" path="res://asset/helltaker/texture/cg/die/dialogueDeathExport0003.png" id="7_iv3h3"]
+[ext_resource type="Texture2D" uid="uid://cfr2ucr3m4lso" path="res://asset/helltaker/texture/cg/die/dialogueDeathExport0004.png" id="8_1tfp5"]
+[ext_resource type="Texture2D" uid="uid://cmto1dvw7cf8e" path="res://asset/helltaker/texture/cg/die/dialogueDeathExport0005.png" id="9_v42v1"]
+[ext_resource type="Texture2D" uid="uid://cl1odnx7op7hl" path="res://asset/helltaker/texture/cg/die/dialogueDeathExport0006.png" id="10_34sm6"]
+[ext_resource type="Texture2D" uid="uid://ddm03thuwd643" path="res://asset/helltaker/texture/cg/die/dialogueDeathExport0007.png" id="11_cb4kv"]
+[ext_resource type="Texture2D" uid="uid://cym86n22hwd8t" path="res://asset/helltaker/texture/cg/die/dialogueDeathExport0008.png" id="12_g6umg"]
+[ext_resource type="Texture2D" uid="uid://c7ixp2l5mgd52" path="res://asset/helltaker/texture/cg/die/dialogueDeathExport0009.png" id="13_m577a"]
+[ext_resource type="PackedScene" uid="uid://cidewdkuopm0g" path="res://scene/entity/hero/hero.tscn" id="14_jewbg"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s8ale"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_nngl3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_jewbg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_iv3h3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_1tfp5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_v42v1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_34sm6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_cb4kv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_g6umg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_m577a")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 25.0
+}]
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_jewbg"]
+scenes/1/scene = ExtResource("14_jewbg")
+
+[sub_resource type="TileSet" id="TileSet_jewbg"]
+tile_size = Vector2i(67, 67)
+sources/0 = SubResource("TileSetScenesCollectionSource_jewbg")
+
+[node name="Level" type="Control" unique_id=485248914]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="." unique_id=651533320]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_5lpb7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Control" type="Control" parent="." unique_id=376096577]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=1112507578]
+layout_mode = 1
+offset_right = 208.0
+offset_bottom = 377.0
+texture = ExtResource("2_s8ale")
+expand_mode = 1
+
+[node name="TextureRect2" type="TextureRect" parent="Control" unique_id=1120193469]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -467.83997
+offset_right = 331.84
+grow_vertical = 0
+texture = ExtResource("3_plauu")
+expand_mode = 1
+
+[node name="LastTips" type="Label" parent="Control/TextureRect2" unique_id=215749445]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -137.92
+offset_top = -43.080017
+offset_right = 86.07999
+offset_bottom = 180.91998
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 87
+text = "23"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect3" type="TextureRect" parent="Control" unique_id=1308802715]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -208.0
+offset_bottom = 377.0
+grow_horizontal = 0
+texture = ExtResource("2_s8ale")
+expand_mode = 1
+flip_h = true
+
+[node name="TextureRect4" type="TextureRect" parent="Control" unique_id=1856337882]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -331.83997
+offset_top = -467.84
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("3_plauu")
+expand_mode = 1
+flip_h = true
+
+[node name="LevelIndex" type="Label" parent="Control/TextureRect4" unique_id=1430790589]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 81.839966
+offset_top = 193.84
+offset_right = -26.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 71
+text = "Ⅰ"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextTips" type="HBoxContainer" parent="." unique_id=19308899]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -239.0
+offset_top = -50.0
+offset_right = 262.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 120
+alignment = 1
+
+[node name="Tip" type="Label" parent="TextTips" unique_id=1409416490]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "· 提示[L或者LB] ·"
+
+[node name="ReLevel" type="Label" parent="TextTips" unique_id=2038515439]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "· 重新开始[R或者RB] ·"
+
+[node name="Decoration" type="Control" parent="." unique_id=239070679]
+anchors_preset = 0
+
+[node name="Fire" parent="Decoration" unique_id=1404679757 instance=ExtResource("4_s8ale")]
+layout_mode = 0
+offset_left = 416.0
+offset_top = 178.0
+offset_right = 470.4
+offset_bottom = 235.12
+_firing = true
+
+[node name="Fire2" parent="Decoration" unique_id=1515987997 instance=ExtResource("4_s8ale")]
+layout_mode = 0
+offset_left = 816.0
+offset_top = 343.0
+offset_right = 870.4
+offset_bottom = 400.12
+_firing = true
+
+[node name="Fire3" parent="Decoration" unique_id=1223604936 instance=ExtResource("4_s8ale")]
+layout_mode = 0
+offset_left = 345.0
+offset_top = 374.0
+offset_right = 399.4
+offset_bottom = 431.12
+
+[node name="Fire4" parent="Decoration" unique_id=462588233 instance=ExtResource("4_s8ale")]
+layout_mode = 0
+offset_left = 610.0
+offset_top = 107.0
+offset_right = 664.4
+offset_bottom = 164.12
+
+[node name="BadEnd" type="Control" parent="." unique_id=1900453962]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="BadEnd" unique_id=562694622]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.007843138, 0.007843138, 0.105882354, 1)
+
+[node name="CenterPoint" type="Control" parent="BadEnd" unique_id=1999326805]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_top = -58.0
+offset_bottom = -58.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="BadEnd/CenterPoint" unique_id=964548892]
+position = Vector2(0, -6)
+scale = Vector2(0.67, 0.67)
+sprite_frames = SubResource("SpriteFrames_s8ale")
+frame = 8
+frame_progress = 1.0
+
+[node name="Label" type="Label" parent="BadEnd" unique_id=840028061]
+modulate = Color(0.8039216, 0.078431375, 0.0627451, 1)
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 155.5
+offset_bottom = 200.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(1, 0, 0, 0)
+theme_override_font_sizes/font_size = 25
+text = "她拿出了一把棒槌,好像要完......"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=94995104]
+position = Vector2(2, 26)
+tile_map_data = PackedByteArray("AAAKAAIAAAAAAAAAAQAKAAMAAAAAAAAAAQAJAAMAAAAAAAAAAQAJAAQAAAAAAAAAAQAIAAQAAAAAAAAAAQAIAAMAAAAAAAAAAQAHAAMAAAAAAAAAAQAHAAQAAAAAAAAAAQAGAAYAAAAAAAAAAQAGAAcAAAAAAAAAAQAHAAcAAAAAAAAAAQAHAAYAAAAAAAAAAQAIAAYAAAAAAAAAAQAIAAcAAAAAAAAAAQAJAAYAAAAAAAAAAQAJAAcAAAAAAAAAAQAKAAYAAAAAAAAAAQAKAAcAAAAAAAAAAQALAAcAAAAAAAAAAQAGAAUAAAAAAAAAAQAHAAUAAAAAAAAAAQALAAMAAAAAAAAAAQALAAIAAAAAAAAAAQAKAAQAAAAAAAAAAQAMAAcAAAAAAAAAAQALAAYAAAAAAAAAAQA=")
+tile_set = SubResource("TileSet_jewbg")

@@ -1,0 +1,429 @@
+[gd_scene format=3 uid="uid://djmij28uth0le"]
+
+[ext_resource type="Script" uid="uid://btdrlkmfsy0ul" path="res://scene/menu/level_selete/level_selete.gd" id="1_i42d5"]
+[ext_resource type="Texture2D" uid="uid://526eim8ashit" path="res://asset/helltaker/texture/ui/level_selete/W_chapterSelect.png" id="1_n734l"]
+[ext_resource type="Texture2D" uid="uid://bv8etx22pe0ru" path="res://asset/helltaker/texture/ui/level_selete/W_chapter1.png" id="2_pbbda"]
+[ext_resource type="Texture2D" uid="uid://dj0uaid5nqald" path="res://asset/helltaker/texture/ui/level_selete/W_chapter2.png" id="3_ljs6i"]
+[ext_resource type="FontFile" uid="uid://luwrmaf6a0g4" path="res://asset/helltaker/font/CrimsonPro-Medium.ttf" id="3_svygt"]
+
+[node name="LevelSelete" type="Control" unique_id=1710441173]
+custom_minimum_size = Vector2(1488, 171)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 208.0
+offset_bottom = -549.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_i42d5")
+
+[node name="Up" type="TextureRect" parent="." unique_id=728822847]
+custom_minimum_size = Vector2(1452, 60)
+layout_mode = 0
+offset_right = 1476.0
+offset_bottom = 60.0
+texture = ExtResource("1_n734l")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Levels" type="HBoxContainer" parent="." unique_id=310336733]
+layout_mode = 0
+offset_left = -5.0
+offset_top = 46.0
+offset_right = 1471.0
+offset_bottom = 126.0
+size_flags_horizontal = 0
+size_flags_vertical = 6
+offset_transform_scale = Vector2(0.967, 0.967)
+theme_override_constants/separation = 8
+
+[node name="Placeholder1" type="Control" parent="Levels" unique_id=463409906]
+custom_minimum_size = Vector2(139, 0)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Levels" unique_id=1341381698]
+layout_mode = 2
+texture = ExtResource("2_pbbda")
+
+[node name="TextureRect" type="TextureRect" parent="Levels/TextureRect" unique_id=182166718]
+modulate = Color(0.25490198, 0.25490198, 0.3254902, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 21.0
+offset_top = 16.0
+offset_right = -21.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_ljs6i")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Levels/TextureRect" unique_id=1436598282]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_svygt")
+theme_override_font_sizes/font_size = 36
+text = "Ⅰ"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect2" type="TextureRect" parent="Levels" unique_id=1518289041]
+layout_mode = 2
+texture = ExtResource("2_pbbda")
+
+[node name="TextureRect" type="TextureRect" parent="Levels/TextureRect2" unique_id=1430081806]
+modulate = Color(0.25490198, 0.25490198, 0.3254902, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 21.0
+offset_top = 16.0
+offset_right = -21.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_ljs6i")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Levels/TextureRect2" unique_id=1949633144]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_svygt")
+theme_override_font_sizes/font_size = 36
+text = "Ⅱ"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect3" type="TextureRect" parent="Levels" unique_id=2012004369]
+layout_mode = 2
+texture = ExtResource("2_pbbda")
+
+[node name="TextureRect" type="TextureRect" parent="Levels/TextureRect3" unique_id=128620192]
+modulate = Color(0.25490198, 0.25490198, 0.3254902, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 21.0
+offset_top = 16.0
+offset_right = -21.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_ljs6i")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Levels/TextureRect3" unique_id=872551976]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_svygt")
+theme_override_font_sizes/font_size = 36
+text = "Ⅲ"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect4" type="TextureRect" parent="Levels" unique_id=1050193086]
+layout_mode = 2
+texture = ExtResource("2_pbbda")
+
+[node name="TextureRect" type="TextureRect" parent="Levels/TextureRect4" unique_id=493293966]
+modulate = Color(0.25490198, 0.25490198, 0.3254902, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 21.0
+offset_top = 16.0
+offset_right = -21.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_ljs6i")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Levels/TextureRect4" unique_id=1850017709]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_svygt")
+theme_override_font_sizes/font_size = 36
+text = "Ⅳ"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect5" type="TextureRect" parent="Levels" unique_id=1945490850]
+layout_mode = 2
+texture = ExtResource("2_pbbda")
+
+[node name="TextureRect" type="TextureRect" parent="Levels/TextureRect5" unique_id=33016557]
+modulate = Color(0.25490198, 0.25490198, 0.3254902, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 21.0
+offset_top = 16.0
+offset_right = -21.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_ljs6i")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Levels/TextureRect5" unique_id=349972497]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_svygt")
+theme_override_font_sizes/font_size = 36
+text = "Ⅴ"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect6" type="TextureRect" parent="Levels" unique_id=2004121895]
+layout_mode = 2
+texture = ExtResource("2_pbbda")
+
+[node name="TextureRect" type="TextureRect" parent="Levels/TextureRect6" unique_id=655218152]
+modulate = Color(0.25490198, 0.25490198, 0.3254902, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 21.0
+offset_top = 16.0
+offset_right = -21.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_ljs6i")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Levels/TextureRect6" unique_id=1345432520]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_svygt")
+theme_override_font_sizes/font_size = 36
+text = "Ⅵ"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect7" type="TextureRect" parent="Levels" unique_id=993507846]
+layout_mode = 2
+texture = ExtResource("2_pbbda")
+
+[node name="TextureRect" type="TextureRect" parent="Levels/TextureRect7" unique_id=1700342303]
+modulate = Color(0.25490198, 0.25490198, 0.3254902, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 21.0
+offset_top = 16.0
+offset_right = -21.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_ljs6i")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Levels/TextureRect7" unique_id=1537727958]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_svygt")
+theme_override_font_sizes/font_size = 36
+text = "Ⅶ"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect8" type="TextureRect" parent="Levels" unique_id=160019099]
+layout_mode = 2
+texture = ExtResource("2_pbbda")
+
+[node name="TextureRect" type="TextureRect" parent="Levels/TextureRect8" unique_id=148520149]
+modulate = Color(0.25490198, 0.25490198, 0.3254902, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 21.0
+offset_top = 16.0
+offset_right = -21.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_ljs6i")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Levels/TextureRect8" unique_id=1892316926]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_svygt")
+theme_override_font_sizes/font_size = 36
+text = "Ⅷ"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect9" type="TextureRect" parent="Levels" unique_id=1489432772]
+layout_mode = 2
+texture = ExtResource("2_pbbda")
+
+[node name="TextureRect" type="TextureRect" parent="Levels/TextureRect9" unique_id=940016217]
+modulate = Color(0.25490198, 0.25490198, 0.3254902, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 21.0
+offset_top = 16.0
+offset_right = -21.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_ljs6i")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Levels/TextureRect9" unique_id=1945935658]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_svygt")
+theme_override_font_sizes/font_size = 36
+text = "Ⅸ"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect10" type="TextureRect" parent="Levels" unique_id=535738843]
+layout_mode = 2
+texture = ExtResource("2_pbbda")
+
+[node name="TextureRect" type="TextureRect" parent="Levels/TextureRect10" unique_id=670221938]
+modulate = Color(0.25490198, 0.25490198, 0.3254902, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 21.0
+offset_top = 16.0
+offset_right = -21.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_ljs6i")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Levels/TextureRect10" unique_id=1079968688]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_svygt")
+theme_override_font_sizes/font_size = 36
+text = "Ⅹ"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Placeholder2" type="Control" parent="Levels" unique_id=307659746]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+
+[node name="TextureRect11" type="TextureRect" parent="Levels" unique_id=811777596]
+modulate = Color(0.9019608, 0.3019608, 0.31764707, 1)
+layout_mode = 2
+texture = ExtResource("2_pbbda")
+
+[node name="TextureRect" type="TextureRect" parent="Levels/TextureRect11" unique_id=480712002]
+modulate = Color(0.25490198, 0.25490198, 0.3254902, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 21.0
+offset_top = 16.0
+offset_right = -21.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_ljs6i")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="Levels/TextureRect11" unique_id=789251437]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_svygt")
+theme_override_font_sizes/font_size = 44
+text = "EX"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Down" type="TextureRect" parent="." unique_id=1584775600]
+custom_minimum_size = Vector2(1452, 60)
+layout_mode = 0
+offset_top = 111.0
+offset_right = 1476.0
+offset_bottom = 171.0
+texture = ExtResource("1_n734l")
+expand_mode = 1
+stretch_mode = 5
+flip_v = true
+
+[node name="LevelTitle" type="Label" parent="." unique_id=367443319]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -168.0
+offset_top = -11.0
+offset_right = 155.0
+offset_bottom = 53.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 36
+text = "第一章 - 疲倦恶魔"
+horizontal_alignment = 1
+vertical_alignment = 1

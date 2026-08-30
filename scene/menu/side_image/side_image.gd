@@ -20,16 +20,16 @@ func _hide() -> void:
 	image.modulate.a = 0.0
 
 # 出现
-func _appear(file_path: String) -> void:
-	image.texture = load(file_path)
+func _appear(side_image: Texture) -> void:
+	image.texture = side_image
 	_fade = TweenHelper.reset(self, _fade) # 停止并重置
 	# 两端快 中间慢
 	_fade.tween_method(_pos_change, base_pos + Vector2(150, 0), base_pos, 0.1).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_LINEAR)
 	_fade.parallel().tween_method(_a_change, 0.0, 1.0, 0.2)
 
 # 切换
-func _change(file_path: String) -> void:
-	image.texture = load(file_path)
+func _change(side_image: Texture) -> void:
+	image.texture = side_image
 
 # 位置
 func _pos_change(pos: Vector2) -> void:

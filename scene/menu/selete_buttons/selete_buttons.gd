@@ -9,16 +9,18 @@ var index: int = 0 # 当前选中的下标
 var _tween: Tween
 
 # 不考虑后续迭代 此处不做资源映射表
-const SELETE: Texture = preload("res://asset/helltaker/texture/button0003.png")
-const UN_SELETE: Texture = preload("res://asset/helltaker/texture/button0004.png")
-
-# 测试用
-func _ready() -> void:
-	# 正常流程
-	_init_config()
+const SELETE: Texture = preload("res://asset/helltaker/texture/ui/selete_button/button0003.png")
+const UN_SELETE: Texture = preload("res://asset/helltaker/texture/ui/selete_button/button0004.png")
 
 # 通用配置接口 -> 主要是初始文本内容
-func _init_config() -> void:
+func _init_config(show_size: int, content: Array[String]) -> void:
+	for i in get_child_count():
+		if i < show_size:
+			var selete: Label = get_child(i)
+			selete.text = content[i]
+			selete.show()
+		else:
+			get_child(i).hide()
 	_working = true
 	_total = 2
 
@@ -27,11 +29,10 @@ func _input(event: InputEvent) -> void:
 		return
 	# 吃上下
 	if event is InputEventKey:
-		if event.pressed == false:
-			if event.keycode == KEY_UP or event.keycode == KEY_W:
-				_button_update(-1)
-			elif event.keycode == KEY_DOWN or event.keycode == KEY_S:
-				_button_update(1)
+		if event.is_action_pressed("ui_up"):
+			_button_update(-1)
+		elif event.is_action_pressed("ui_down"):
+			_button_update(1)
 
 func _button_update(dir: int) -> void:
 	var old_tag: Label = get_child(index) # 旧标签

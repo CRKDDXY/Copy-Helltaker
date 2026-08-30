@@ -1,0 +1,194 @@
+[gd_scene format=3 uid="uid://cidewdkuopm0g"]
+
+[ext_resource type="Texture2D" uid="uid://b4xoyhhotgmsg" path="res://asset/helltaker/texture/entity/hero/idle/hero0022.png" id="1_4i53e"]
+[ext_resource type="Texture2D" uid="uid://bkcpfadiup4w3" path="res://asset/helltaker/texture/entity/hero/win/hero0059.png" id="1_xkq87"]
+[ext_resource type="Texture2D" uid="uid://dfmpcetcddkuc" path="res://asset/helltaker/texture/entity/hero/win/hero0060.png" id="2_3prru"]
+[ext_resource type="Texture2D" uid="uid://jvsbpjfqxq5n" path="res://asset/helltaker/texture/entity/hero/idle/hero0023.png" id="2_lhnaq"]
+[ext_resource type="Texture2D" uid="uid://c01ax1abjgp6d" path="res://asset/helltaker/texture/entity/hero/win/hero0061.png" id="3_8owdf"]
+[ext_resource type="Texture2D" uid="uid://dipgk1kmjyp" path="res://asset/helltaker/texture/entity/hero/idle/hero0024.png" id="3_hhdff"]
+[ext_resource type="Texture2D" uid="uid://5pno7gqdas6k" path="res://asset/helltaker/texture/entity/hero/win/hero0062.png" id="4_825yf"]
+[ext_resource type="Texture2D" uid="uid://c86rbvxaywqxj" path="res://asset/helltaker/texture/entity/hero/idle/hero0025.png" id="4_rf1ki"]
+[ext_resource type="Texture2D" uid="uid://dmta3wjyylofb" path="res://asset/helltaker/texture/entity/hero/idle/hero0026.png" id="5_5h0om"]
+[ext_resource type="Texture2D" uid="uid://bpprvmwjiqb48" path="res://asset/helltaker/texture/entity/hero/win/hero0063.png" id="5_y3cy1"]
+[ext_resource type="Texture2D" uid="uid://b6lh1wtw3gnok" path="res://asset/helltaker/texture/entity/hero/idle/hero0027.png" id="6_1psje"]
+[ext_resource type="Texture2D" uid="uid://b4rc6570w10u" path="res://asset/helltaker/texture/entity/hero/win/hero0064.png" id="6_sn0yh"]
+[ext_resource type="Texture2D" uid="uid://c8n584un7oe78" path="res://asset/helltaker/texture/entity/hero/idle/hero0028.png" id="7_s8ykg"]
+[ext_resource type="Texture2D" uid="uid://2t2awxsxaost" path="res://asset/helltaker/texture/entity/hero/win/hero0065.png" id="7_ubv77"]
+[ext_resource type="Texture2D" uid="uid://biw8rep8xh5yb" path="res://asset/helltaker/texture/entity/hero/win/hero0066.png" id="8_kopg2"]
+[ext_resource type="Texture2D" uid="uid://brhrx2bc8hb6d" path="res://asset/helltaker/texture/entity/hero/idle/hero0029.png" id="8_q6eao"]
+[ext_resource type="Texture2D" uid="uid://ny71r48jqfkt" path="res://asset/helltaker/texture/entity/hero/win/hero0067.png" id="9_8v6kp"]
+[ext_resource type="Texture2D" uid="uid://cs0uh6ovxpggb" path="res://asset/helltaker/texture/entity/hero/idle/hero0030.png" id="9_fvuua"]
+[ext_resource type="Texture2D" uid="uid://dsmcaxwn1u0m8" path="res://asset/helltaker/texture/entity/hero/idle/hero0031.png" id="10_62jsq"]
+[ext_resource type="Texture2D" uid="uid://bwc5ch3q1ksre" path="res://asset/helltaker/texture/entity/hero/win/hero0068.png" id="10_ufnky"]
+[ext_resource type="Texture2D" uid="uid://dgl0mu2v7gq04" path="res://asset/helltaker/texture/entity/hero/idle/hero0032.png" id="11_1oebp"]
+[ext_resource type="Texture2D" uid="uid://c5o1qgtghxprg" path="res://asset/helltaker/texture/entity/hero/win/hero0069.png" id="11_fhrhq"]
+[ext_resource type="Texture2D" uid="uid://bx0tw4xuns44e" path="res://asset/helltaker/texture/entity/hero/idle/hero0033.png" id="12_elc2x"]
+[ext_resource type="Texture2D" uid="uid://btitkq87ecuxt" path="res://asset/helltaker/texture/entity/hero/win/hero0070.png" id="12_rtdhr"]
+[ext_resource type="Texture2D" uid="uid://ckmgkgoh7pn4i" path="res://asset/helltaker/texture/entity/hero/idle/assets100V20053.png" id="13_0g1ph"]
+[ext_resource type="Texture2D" uid="uid://db0p1nv4b86sv" path="res://asset/helltaker/texture/entity/hero/win/hero0071.png" id="13_c415y"]
+[ext_resource type="Texture2D" uid="uid://cu387pujnku7l" path="res://asset/helltaker/texture/entity/hero/win/hero0072.png" id="14_5u7fi"]
+[ext_resource type="Texture2D" uid="uid://bwk51rqweyo3g" path="res://asset/helltaker/texture/entity/hero/idle/assets100V20054.png" id="14_rl5sm"]
+[ext_resource type="Texture2D" uid="uid://ca1mh2lr21apv" path="res://asset/helltaker/texture/entity/hero/win/hero0073.png" id="15_74e7n"]
+[ext_resource type="Texture2D" uid="uid://snq3orn2kg1a" path="res://asset/helltaker/texture/entity/hero/idle/assets100V20055.png" id="15_lorf8"]
+[ext_resource type="Texture2D" uid="uid://d4lmg610jy8uw" path="res://asset/helltaker/texture/entity/hero/idle/assets100V20056.png" id="16_n6xxs"]
+[ext_resource type="Texture2D" uid="uid://bcfvfub1c3ji8" path="res://asset/helltaker/texture/entity/hero/win/hero0074.png" id="16_srogv"]
+[ext_resource type="Texture2D" uid="uid://ctncesr0f7joa" path="res://asset/helltaker/texture/entity/hero/idle/assets100V20057.png" id="17_po272"]
+[ext_resource type="Texture2D" uid="uid://bca1maur0fdal" path="res://asset/helltaker/texture/entity/hero/win/hero0075.png" id="17_vssrd"]
+[ext_resource type="Texture2D" uid="uid://bm501thictrjn" path="res://asset/helltaker/texture/entity/hero/idle/assets100V20058.png" id="18_4iaq4"]
+[ext_resource type="Texture2D" uid="uid://bmmysjdbowlx5" path="res://asset/helltaker/texture/entity/hero/win/hero0076.png" id="18_khc4p"]
+[ext_resource type="Texture2D" uid="uid://dgs64d02xibdm" path="res://asset/helltaker/texture/entity/hero/win/hero0077.png" id="19_4i53e"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_swgvu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_4i53e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_lhnaq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_hhdff")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_rf1ki")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_5h0om")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_1psje")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_s8ykg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_q6eao")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_fvuua")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_62jsq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_1oebp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_elc2x")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_0g1ph")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_rl5sm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_lorf8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_n6xxs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_po272")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_4iaq4")
+}],
+"loop": 0,
+"name": &"move",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_3prru")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_8owdf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_825yf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_y3cy1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_sn0yh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ubv77")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_kopg2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_8v6kp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ufnky")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_fhrhq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_rtdhr")
+}],
+"loop": 0,
+"name": &"win",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_c415y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_5u7fi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_74e7n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_srogv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_vssrd")
+}],
+"loop": 0,
+"name": &"win_begin_haha",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_khc4p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_4i53e")
+}],
+"loop": 1,
+"name": &"win_end",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_xkq87")
+}],
+"loop": 1,
+"name": &"win_put_hand",
+"speed": 5.0
+}]
+
+[node name="Hero" type="TextureRect" unique_id=1567448690]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.65, 0.65)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1951267461]
+sprite_frames = SubResource("SpriteFrames_swgvu")
+animation = &"win_end"
+autoplay = "idle"
+frame_progress = 0.9901226
