@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://crfx7yfq485du" path="res://asset/helltaker/texture/map/decoration/fire/fire0001.png" id="1_k26ld"]
 [ext_resource type="Texture2D" uid="uid://bfe41ra4hgyxr" path="res://asset/helltaker/texture/map/decoration/fire/FLAMEbase0001.png" id="1_w0xdt"]
-[ext_resource type="Script" uid="uid://m1djuqxagt1m" path="res://scene/level/decoration/fire.gd" id="2_el2ih"]
+[ext_resource type="Script" uid="uid://m1djuqxagt1m" path="res://scene/level/decoration/fire/fire.gd" id="2_el2ih"]
 [ext_resource type="Texture2D" uid="uid://b1l2monpsjnjh" path="res://asset/helltaker/texture/map/decoration/fire/fire0002.png" id="2_w0xdt"]
 [ext_resource type="Texture2D" uid="uid://c8w11ngv6yxn" path="res://asset/helltaker/texture/map/decoration/fire/fire0003.png" id="3_el2ih"]
 [ext_resource type="Texture2D" uid="uid://dk8pndjhuvc3c" path="res://asset/helltaker/texture/map/decoration/fire/fire0004.png" id="4_xa8ru"]

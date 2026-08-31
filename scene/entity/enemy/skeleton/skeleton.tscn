@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://txg12ve5owtb"]
+
+[ext_resource type="PackedScene" uid="uid://cidewdkuopm0g" path="res://scene/entity/hero/hero.tscn" id="1_pgv7f"]
+[ext_resource type="Texture2D" uid="uid://b88ipkpc6rnlj" path="res://asset/helltaker/texture/entity/enemy/skeleton/assets100V20225.png" id="2_dtu20"]
+[ext_resource type="Texture2D" uid="uid://dgvdwst2trjkd" path="res://asset/helltaker/texture/entity/enemy/skeleton/assets100V20226.png" id="3_7py5s"]
+[ext_resource type="Texture2D" uid="uid://xhvftjwpm7ay" path="res://asset/helltaker/texture/entity/enemy/skeleton/assets100V20227.png" id="4_tuqp0"]
+[ext_resource type="Texture2D" uid="uid://7tiob701mule" path="res://asset/helltaker/texture/entity/enemy/skeleton/assets100V20228.png" id="5_3c4oo"]
+[ext_resource type="Texture2D" uid="uid://bi4munrawr4p4" path="res://asset/helltaker/texture/entity/enemy/skeleton/assets100V20229.png" id="6_6iko0"]
+[ext_resource type="Texture2D" uid="uid://d33upaj2o8jww" path="res://asset/helltaker/texture/entity/enemy/skeleton/assets100V20230.png" id="7_kf840"]
+[ext_resource type="Texture2D" uid="uid://cqfoc63xwhv6k" path="res://asset/helltaker/texture/entity/enemy/skeleton/assets100V20231.png" id="8_rsvq6"]
+[ext_resource type="Texture2D" uid="uid://chsvskylrqcxv" path="res://asset/helltaker/texture/entity/enemy/skeleton/assets100V20232.png" id="9_tfaoy"]
+[ext_resource type="Texture2D" uid="uid://csacelhnjxsqg" path="res://asset/helltaker/texture/entity/enemy/skeleton/assets100V20233.png" id="10_icuyj"]
+[ext_resource type="Texture2D" uid="uid://c2ktsixl83pp5" path="res://asset/helltaker/texture/entity/enemy/skeleton/assets100V20234.png" id="11_w3g87"]
+[ext_resource type="Texture2D" uid="uid://cef52gtpbwaab" path="res://asset/helltaker/texture/entity/enemy/skeleton/assets100V20235.png" id="12_en6ul"]
+[ext_resource type="Texture2D" uid="uid://8exk53agcs1j" path="res://asset/helltaker/texture/entity/enemy/skeleton/assets100V20236.png" id="13_d2rh0"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_e6k04"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_dtu20")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_7py5s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_tuqp0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_3c4oo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_6iko0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_kf840")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_rsvq6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_tfaoy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_icuyj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_w3g87")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_en6ul")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_d2rh0")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 15.0
+}]
+
+[node name="Skeleton" unique_id=1567448690 instance=ExtResource("1_pgv7f")]
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1951267461]
+sprite_frames = SubResource("SpriteFrames_e6k04")
+frame_progress = 0.44066006

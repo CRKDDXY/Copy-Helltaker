@@ -12,9 +12,6 @@ extends CanvasLayer
 
 var _tween: Tween
 
-func _ready() -> void:
-	$Button.pressed.connect(_in_loading)
-
 # 进入加载
 func _in_loading() -> void:
 	out_helper.hide()

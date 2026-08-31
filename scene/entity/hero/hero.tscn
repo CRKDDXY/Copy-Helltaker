@@ -183,12 +183,10 @@ animations = [{
 }]
 
 [node name="Hero" type="TextureRect" unique_id=1567448690]
-offset_right = 40.0
-offset_bottom = 40.0
 scale = Vector2(0.65, 0.65)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1951267461]
 sprite_frames = SubResource("SpriteFrames_swgvu")
-animation = &"win_end"
+animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.9901226
+frame_progress = 0.18870439

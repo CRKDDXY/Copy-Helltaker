@@ -17,7 +17,6 @@
 [ext_resource type="Texture2D" uid="uid://j1f8y8bmjoif" path="res://asset/helltaker/texture/ui/booper/booper0005.png" id="6_j2314"]
 [ext_resource type="Script" uid="uid://clay3sstl0ekn" path="res://scene/menu/other/talk_content.gd" id="6_r6pxq"]
 [ext_resource type="Resource" uid="uid://dgipy6jshvpy5" path="res://resource/cc_data/menu/new_game/4.tres" id="6_ts076"]
-[ext_resource type="Resource" uid="uid://cfaf8kjk36b4g" path="res://resource/cc_data/menu/new_game/5.tres" id="7_1k1ek"]
 [ext_resource type="Script" uid="uid://rui8w2e7twkp" path="res://scene/menu/other/anima_tip.gd" id="7_ggto1"]
 [ext_resource type="Texture2D" uid="uid://ciq6wf8ffcob1" path="res://asset/helltaker/texture/ui/booper/booper0006.png" id="7_l5gl6"]
 [ext_resource type="Resource" uid="uid://bvfk1yoq43pdd" path="res://resource/cc_data/menu/new_game/6.tres" id="8_li0be"]
@@ -53,6 +52,7 @@
 [ext_resource type="Texture2D" uid="uid://ccjpau2ramjom" path="res://asset/helltaker/texture/ui/booper/booper0028.png" id="29_q2ush"]
 [ext_resource type="Texture2D" uid="uid://lw8o2wlghcqq" path="res://asset/helltaker/texture/success0008.png" id="30_so1sr"]
 [ext_resource type="PackedScene" uid="uid://djmij28uth0le" path="res://scene/menu/level_selete/level_selete.tscn" id="45_n30xg"]
+[ext_resource type="PackedScene" uid="uid://ckccd0jywhvl3" path="res://scene/menu/cg/cg.tscn" id="53_761n7"]
 
 [sub_resource type="Theme" id="Theme_ny6dg"]
 Label/constants/line_spacing = -17
@@ -195,7 +195,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_2lths")
-new_game_ccdata = Array[ExtResource("2_e7b4i")]([ExtResource("3_pxcpn"), ExtResource("4_q2ush"), ExtResource("5_3sjis"), ExtResource("6_ts076"), ExtResource("7_1k1ek"), ExtResource("8_li0be"), ExtResource("9_4omwm")])
+new_game_ccdata = Array[ExtResource("2_e7b4i")]([ExtResource("3_pxcpn"), ExtResource("4_q2ush"), ExtResource("5_3sjis"), ExtResource("6_ts076"), ExtResource("8_li0be"), ExtResource("9_4omwm")])
 
 [node name="BackgroundColor" type="ColorRect" parent="." unique_id=865608988]
 z_index = -1
@@ -404,3 +404,7 @@ sprite_frames = SubResource("SpriteFrames_tvk1c")
 animation = &"success"
 frame = 7
 frame_progress = 1.0
+
+[node name="Cg" parent="TextContent" unique_id=876668782 instance=ExtResource("53_761n7")]
+visible = false
+layout_mode = 1

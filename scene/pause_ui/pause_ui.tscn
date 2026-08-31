@@ -1,0 +1,235 @@
+[gd_scene format=3 uid="uid://d2nhalk5ou45v"]
+
+[ext_resource type="Texture2D" uid="uid://gr14g2yxkeh8" path="res://asset/helltaker/texture/ui/pause/ritBorder.png" id="1_07thn"]
+[ext_resource type="Script" uid="uid://6sa07nclsx8c" path="res://scene/pause_ui/pause_ui.gd" id="1_srt8n"]
+[ext_resource type="Texture2D" uid="uid://u77w013djyji" path="res://asset/helltaker/texture/ui/pause/ritStar.png" id="2_ouhnd"]
+[ext_resource type="Texture2D" uid="uid://v35kumeqc0tx" path="res://asset/helltaker/texture/ui/pause/ritCode0004.png" id="3_wa37y"]
+[ext_resource type="Texture2D" uid="uid://dv10yk3gmviki" path="res://asset/helltaker/texture/ui/pause/button_small.png" id="4_tex68"]
+
+[node name="PauseUi" type="Control" unique_id=2126577789]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_srt8n")
+metadata/_edit_lock_ = true
+metadata/_edit_vertical_guides_ = [480.0, 458.0]
+
+[node name="Title" type="Label" parent="." unique_id=1985448899]
+modulate = Color(0.9019608, 0.3019608, 0.31764707, 1)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -118.5
+offset_top = 70.0
+offset_right = 118.5
+offset_bottom = 125.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 26
+text = "• 暂停界面 •"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScaleControl" type="Control" parent="." unique_id=834804491]
+anchors_preset = 0
+offset_left = 209.99998
+offset_top = 108.00001
+offset_right = 310.0
+offset_bottom = 208.0
+scale = Vector2(0.675, 0.675)
+
+[node name="RitBorderLeft" type="TextureRect" parent="ScaleControl" unique_id=1343200195]
+layout_mode = 0
+offset_left = 230.0
+offset_top = 5.0
+offset_right = 614.0
+offset_bottom = 713.0
+texture = ExtResource("1_07thn")
+metadata/_edit_lock_ = true
+
+[node name="RitCode0004" type="TextureRect" parent="ScaleControl" unique_id=1761155831]
+layout_mode = 0
+offset_left = 341.0
+offset_top = 551.0
+offset_right = 541.0
+offset_bottom = 601.0
+texture = ExtResource("3_wa37y")
+metadata/_edit_lock_ = true
+
+[node name="RitCode0005" type="TextureRect" parent="ScaleControl" unique_id=210728372]
+layout_mode = 0
+offset_left = 538.0
+offset_top = 551.0
+offset_right = 738.0
+offset_bottom = 601.0
+texture = ExtResource("3_wa37y")
+metadata/_edit_lock_ = true
+
+[node name="RitCode0006" type="TextureRect" parent="ScaleControl" unique_id=1386218476]
+layout_mode = 0
+offset_left = 735.0
+offset_top = 551.0
+offset_right = 935.0
+offset_bottom = 601.0
+texture = ExtResource("3_wa37y")
+metadata/_edit_lock_ = true
+
+[node name="RitStar" type="TextureRect" parent="ScaleControl" unique_id=710603510]
+layout_mode = 0
+offset_left = 572.0
+offset_top = 610.0
+offset_right = 700.0
+offset_bottom = 738.0
+texture = ExtResource("2_ouhnd")
+metadata/_edit_lock_ = true
+
+[node name="RitBorderRight" type="TextureRect" parent="ScaleControl" unique_id=265146275]
+layout_mode = 0
+offset_left = 658.0
+offset_top = 3.0
+offset_right = 1042.0
+offset_bottom = 711.0
+texture = ExtResource("1_07thn")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="Selets" type="VBoxContainer" parent="ScaleControl" unique_id=615492966]
+layout_mode = 0
+offset_left = 201.4816
+offset_top = 31.111076
+offset_right = 1071.4816
+offset_bottom = 289.11108
+theme_override_constants/separation = -21
+
+[node name="ReturnLevel" type="HBoxContainer" parent="ScaleControl/Selets" unique_id=86386345]
+layout_mode = 2
+theme_override_constants/separation = -105
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="ScaleControl/Selets/ReturnLevel" unique_id=313788305]
+modulate = Color(0.9019608, 0.3019608, 0.31764707, 1)
+layout_mode = 2
+texture = ExtResource("4_tex68")
+
+[node name="Label" type="Label" parent="ScaleControl/Selets/ReturnLevel" unique_id=1994209731]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "返回"
+
+[node name="TextureRect2" type="TextureRect" parent="ScaleControl/Selets/ReturnLevel" unique_id=554109203]
+modulate = Color(0.9019608, 0.3019608, 0.31764707, 1)
+layout_mode = 2
+texture = ExtResource("4_tex68")
+flip_h = true
+
+[node name="PassLevel" type="HBoxContainer" parent="ScaleControl/Selets" unique_id=1577593267]
+layout_mode = 2
+theme_override_constants/separation = -167
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="ScaleControl/Selets/PassLevel" unique_id=1916850062]
+modulate = Color(0.39607844, 0.23921569, 0.28235295, 1)
+layout_mode = 2
+texture = ExtResource("4_tex68")
+
+[node name="Label" type="Label" parent="ScaleControl/Selets/PassLevel" unique_id=1142931001]
+modulate = Color(0.7137255, 0.6156863, 0.6509804, 1)
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "跳过本关"
+
+[node name="TextureRect2" type="TextureRect" parent="ScaleControl/Selets/PassLevel" unique_id=583051524]
+modulate = Color(0.39607844, 0.23921569, 0.28235295, 1)
+layout_mode = 2
+texture = ExtResource("4_tex68")
+flip_h = true
+
+[node name="Music" type="HBoxContainer" parent="ScaleControl/Selets" unique_id=1862251646]
+layout_mode = 2
+theme_override_constants/separation = -137
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="ScaleControl/Selets/Music" unique_id=1254514804]
+modulate = Color(0.39607844, 0.23921569, 0.28235295, 1)
+layout_mode = 2
+texture = ExtResource("4_tex68")
+
+[node name="Label" type="Label" parent="ScaleControl/Selets/Music" unique_id=1590878853]
+modulate = Color(0.7137255, 0.6156863, 0.6509804, 1)
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "音乐"
+
+[node name="TextureRect2" type="TextureRect" parent="ScaleControl/Selets/Music" unique_id=596937743]
+modulate = Color(0.39607844, 0.23921569, 0.28235295, 1)
+layout_mode = 2
+texture = ExtResource("4_tex68")
+flip_h = true
+
+[node name="MusicTip" type="Label" parent="ScaleControl/Selets" unique_id=172746328]
+modulate = Color(0.7137255, 0.6156863, 0.6509804, 1)
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 29
+text = "中"
+horizontal_alignment = 1
+
+[node name="Voice" type="HBoxContainer" parent="ScaleControl/Selets" unique_id=1299775186]
+layout_mode = 2
+theme_override_constants/separation = -137
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="ScaleControl/Selets/Voice" unique_id=36818946]
+modulate = Color(0.39607844, 0.23921569, 0.28235295, 1)
+layout_mode = 2
+texture = ExtResource("4_tex68")
+
+[node name="Label" type="Label" parent="ScaleControl/Selets/Voice" unique_id=1478763027]
+modulate = Color(0.7137255, 0.6156863, 0.6509804, 1)
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "音效"
+
+[node name="TextureRect2" type="TextureRect" parent="ScaleControl/Selets/Voice" unique_id=1251535165]
+modulate = Color(0.39607844, 0.23921569, 0.28235295, 1)
+layout_mode = 2
+texture = ExtResource("4_tex68")
+flip_h = true
+
+[node name="VoiceTip" type="Label" parent="ScaleControl/Selets" unique_id=704582757]
+modulate = Color(0.7137255, 0.6156863, 0.6509804, 1)
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 29
+text = "高"
+horizontal_alignment = 1
+
+[node name="ReturnMain" type="HBoxContainer" parent="ScaleControl/Selets" unique_id=61923380]
+layout_mode = 2
+theme_override_constants/separation = -153
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="ScaleControl/Selets/ReturnMain" unique_id=1325572922]
+modulate = Color(0.39607844, 0.23921569, 0.28235295, 1)
+layout_mode = 2
+texture = ExtResource("4_tex68")
+
+[node name="Label" type="Label" parent="ScaleControl/Selets/ReturnMain" unique_id=1716001035]
+modulate = Color(0.7137255, 0.6156863, 0.6509804, 1)
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "主界面"
+
+[node name="TextureRect2" type="TextureRect" parent="ScaleControl/Selets/ReturnMain" unique_id=1998338670]
+modulate = Color(0.39607844, 0.23921569, 0.28235295, 1)
+layout_mode = 2
+texture = ExtResource("4_tex68")
+flip_h = true

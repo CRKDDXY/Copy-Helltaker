@@ -1,0 +1,10 @@
+[gd_scene format=4 uid="uid://baes1fs0fcj5d"]
+
+[ext_resource type="PackedScene" uid="uid://c0tlxhpx34uve" path="res://scene/level/level_base.tscn" id="1_yx7xd"]
+[ext_resource type="Script" uid="uid://ba0igxo0d4jwq" path="res://scene/level/l/level_1.gd" id="2_ab7p8"]
+
+[node name="Level1" unique_id=485248914 instance=ExtResource("1_yx7xd")]
+script = ExtResource("2_ab7p8")
+
+[node name="TileMapLayer" parent="." index="5" unique_id=94995104]
+tile_map_data = PackedByteArray("AAALAAIAAAAAAAAAAQAJAAMAAAAAAAAAAgAIAAQAAAAAAAAAAgAKAAQAAAAAAAAAAgAMAAcAAAAAAAAAAwAHAAYAAAAAAAAABAAHAAcAAAAAAAAABAAKAAYAAAAAAAAABAAJAAcAAAAAAAAABAA=")

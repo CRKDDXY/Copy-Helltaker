@@ -1,49 +1,53 @@
-[gd_scene format=4 uid="uid://c0tlxhpx34uve"]
+[gd_scene format=3 uid="uid://c0tlxhpx34uve"]
 
-[ext_resource type="Texture2D" uid="uid://dsnad1d6kvikt" path="res://asset/helltaker/texture/map/background/chapterBG0001.png" id="1_5lpb7"]
-[ext_resource type="Texture2D" uid="uid://dpg18ulgt2etv" path="res://asset/helltaker/texture/map/hud/mainUIexport_bUI2.png" id="2_s8ale"]
-[ext_resource type="Texture2D" uid="uid://bffcit0oiah0q" path="res://asset/helltaker/texture/map/hud/mainUIexport_fUI0001.png" id="3_plauu"]
-[ext_resource type="PackedScene" uid="uid://cs214xaybcsin" path="res://scene/level/decoration/fire.tscn" id="4_s8ale"]
-[ext_resource type="Texture2D" uid="uid://dobirrtght0r2" path="res://asset/helltaker/texture/cg/die/dialogueDeathExport0001.png" id="5_nngl3"]
-[ext_resource type="Texture2D" uid="uid://b82pe4pg0kjql" path="res://asset/helltaker/texture/cg/die/dialogueDeathExport0002.png" id="6_jewbg"]
-[ext_resource type="Texture2D" uid="uid://tgxhout382oa" path="res://asset/helltaker/texture/cg/die/dialogueDeathExport0003.png" id="7_iv3h3"]
-[ext_resource type="Texture2D" uid="uid://cfr2ucr3m4lso" path="res://asset/helltaker/texture/cg/die/dialogueDeathExport0004.png" id="8_1tfp5"]
-[ext_resource type="Texture2D" uid="uid://cmto1dvw7cf8e" path="res://asset/helltaker/texture/cg/die/dialogueDeathExport0005.png" id="9_v42v1"]
-[ext_resource type="Texture2D" uid="uid://cl1odnx7op7hl" path="res://asset/helltaker/texture/cg/die/dialogueDeathExport0006.png" id="10_34sm6"]
-[ext_resource type="Texture2D" uid="uid://ddm03thuwd643" path="res://asset/helltaker/texture/cg/die/dialogueDeathExport0007.png" id="11_cb4kv"]
-[ext_resource type="Texture2D" uid="uid://cym86n22hwd8t" path="res://asset/helltaker/texture/cg/die/dialogueDeathExport0008.png" id="12_g6umg"]
-[ext_resource type="Texture2D" uid="uid://c7ixp2l5mgd52" path="res://asset/helltaker/texture/cg/die/dialogueDeathExport0009.png" id="13_m577a"]
-[ext_resource type="PackedScene" uid="uid://cidewdkuopm0g" path="res://scene/entity/hero/hero.tscn" id="14_jewbg"]
+[ext_resource type="Texture2D" uid="uid://dsnad1d6kvikt" path="res://asset/helltaker/texture/map/background/chapterBG0001.png" id="1_a7tio"]
+[ext_resource type="Texture2D" uid="uid://dpg18ulgt2etv" path="res://asset/helltaker/texture/map/hud/mainUIexport_bUI2.png" id="2_b76jg"]
+[ext_resource type="Texture2D" uid="uid://bffcit0oiah0q" path="res://asset/helltaker/texture/map/hud/mainUIexport_fUI0001.png" id="3_sxytk"]
+[ext_resource type="PackedScene" uid="uid://cs214xaybcsin" path="res://scene/level/decoration/fire/fire.tscn" id="4_baupm"]
+[ext_resource type="Texture2D" uid="uid://dobirrtght0r2" path="res://asset/helltaker/texture/cg/die/dialogueDeathExport0001.png" id="5_l71nc"]
+[ext_resource type="Texture2D" uid="uid://b82pe4pg0kjql" path="res://asset/helltaker/texture/cg/die/dialogueDeathExport0002.png" id="6_3prru"]
+[ext_resource type="Texture2D" uid="uid://tgxhout382oa" path="res://asset/helltaker/texture/cg/die/dialogueDeathExport0003.png" id="7_lte33"]
+[ext_resource type="Texture2D" uid="uid://cfr2ucr3m4lso" path="res://asset/helltaker/texture/cg/die/dialogueDeathExport0004.png" id="8_une7n"]
+[ext_resource type="Texture2D" uid="uid://cmto1dvw7cf8e" path="res://asset/helltaker/texture/cg/die/dialogueDeathExport0005.png" id="9_dhxv1"]
+[ext_resource type="Texture2D" uid="uid://cl1odnx7op7hl" path="res://asset/helltaker/texture/cg/die/dialogueDeathExport0006.png" id="10_d1e1k"]
+[ext_resource type="Texture2D" uid="uid://ddm03thuwd643" path="res://asset/helltaker/texture/cg/die/dialogueDeathExport0007.png" id="11_ybomi"]
+[ext_resource type="Texture2D" uid="uid://cym86n22hwd8t" path="res://asset/helltaker/texture/cg/die/dialogueDeathExport0008.png" id="12_airpl"]
+[ext_resource type="Texture2D" uid="uid://c7ixp2l5mgd52" path="res://asset/helltaker/texture/cg/die/dialogueDeathExport0009.png" id="13_r5d3c"]
+[ext_resource type="PackedScene" uid="uid://cidewdkuopm0g" path="res://scene/entity/hero/hero.tscn" id="14_ekkbj"]
+[ext_resource type="PackedScene" uid="uid://txg12ve5owtb" path="res://scene/entity/enemy/skeleton/skeleton.tscn" id="15_b76jg"]
+[ext_resource type="PackedScene" uid="uid://3gihs5j14nod" path="res://scene/entity/demon/pandemonica/pandemonica.tscn" id="16_sxytk"]
+[ext_resource type="PackedScene" uid="uid://baawbxxh78c54" path="res://scene/level/decoration/box/box.tscn" id="17_baupm"]
+[ext_resource type="Script" uid="uid://d0131vinceeou" path="res://scene/level/tile_map_layer.gd" id="18_l71nc"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_s8ale"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("5_nngl3")
+"texture": ExtResource("5_l71nc")
 }, {
 "duration": 1.0,
-"texture": ExtResource("6_jewbg")
+"texture": ExtResource("6_3prru")
 }, {
 "duration": 1.0,
-"texture": ExtResource("7_iv3h3")
+"texture": ExtResource("7_lte33")
 }, {
 "duration": 1.0,
-"texture": ExtResource("8_1tfp5")
+"texture": ExtResource("8_une7n")
 }, {
 "duration": 1.0,
-"texture": ExtResource("9_v42v1")
+"texture": ExtResource("9_dhxv1")
 }, {
 "duration": 1.0,
-"texture": ExtResource("10_34sm6")
+"texture": ExtResource("10_d1e1k")
 }, {
 "duration": 1.0,
-"texture": ExtResource("11_cb4kv")
+"texture": ExtResource("11_ybomi")
 }, {
 "duration": 1.0,
-"texture": ExtResource("12_g6umg")
+"texture": ExtResource("12_airpl")
 }, {
 "duration": 1.0,
-"texture": ExtResource("13_m577a")
+"texture": ExtResource("13_r5d3c")
 }],
 "loop": 0,
 "name": &"default",
@@ -51,13 +55,16 @@ animations = [{
 }]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_jewbg"]
-scenes/1/scene = ExtResource("14_jewbg")
+scenes/1/scene = ExtResource("14_ekkbj")
+scenes/2/scene = ExtResource("15_b76jg")
+scenes/3/scene = ExtResource("16_sxytk")
+scenes/4/scene = ExtResource("17_baupm")
 
 [sub_resource type="TileSet" id="TileSet_jewbg"]
 tile_size = Vector2i(67, 67)
 sources/0 = SubResource("TileSetScenesCollectionSource_jewbg")
 
-[node name="Level" type="Control" unique_id=485248914]
+[node name="LevelBase" type="Control" unique_id=485248914]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -72,7 +79,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_5lpb7")
+texture = ExtResource("1_a7tio")
 expand_mode = 1
 stretch_mode = 5
 
@@ -86,9 +93,12 @@ grow_vertical = 2
 
 [node name="TextureRect" type="TextureRect" parent="Control" unique_id=1112507578]
 layout_mode = 1
-offset_right = 208.0
-offset_bottom = 377.0
-texture = ExtResource("2_s8ale")
+offset_left = -6.0000005
+offset_top = -3.0000002
+offset_right = 202.0
+offset_bottom = 374.0
+scale = Vector2(1.024, 1.024)
+texture = ExtResource("2_b76jg")
 expand_mode = 1
 
 [node name="TextureRect2" type="TextureRect" parent="Control" unique_id=1120193469]
@@ -96,10 +106,12 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -467.83997
+offset_top = -457.83997
 offset_right = 331.84
+offset_bottom = 10.0
 grow_vertical = 0
-texture = ExtResource("3_plauu")
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("3_sxytk")
 expand_mode = 1
 
 [node name="LastTips" type="Label" parent="Control/TextureRect2" unique_id=215749445]
@@ -110,9 +122,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -137.92
-offset_top = -43.080017
+offset_top = -37.977966
 offset_right = 86.07999
-offset_bottom = 180.91998
+offset_bottom = 186.02203
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 87
@@ -125,10 +137,13 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -208.0
-offset_bottom = 377.0
+offset_left = -206.0
+offset_top = -3.0
+offset_right = 2.0
+offset_bottom = 374.0
 grow_horizontal = 0
-texture = ExtResource("2_s8ale")
+scale = Vector2(1.024, 1.024)
+texture = ExtResource("2_b76jg")
 expand_mode = 1
 flip_h = true
 
@@ -139,11 +154,14 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -331.83997
-offset_top = -467.84
+offset_left = -324.8399
+offset_top = -457.83997
+offset_right = 7.0
+offset_bottom = 10.0
 grow_horizontal = 0
 grow_vertical = 0
-texture = ExtResource("3_plauu")
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("3_sxytk")
 expand_mode = 1
 flip_h = true
 
@@ -153,9 +171,9 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 81.839966
-offset_top = 193.84
+offset_top = 199.96246
 offset_right = -26.0
-offset_bottom = -50.0
+offset_bottom = -43.877533
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 71
@@ -194,7 +212,7 @@ text = "· 重新开始[R或者RB] ·"
 [node name="Decoration" type="Control" parent="." unique_id=239070679]
 anchors_preset = 0
 
-[node name="Fire" parent="Decoration" unique_id=1404679757 instance=ExtResource("4_s8ale")]
+[node name="Fire" parent="Decoration" unique_id=1404679757 instance=ExtResource("4_baupm")]
 layout_mode = 0
 offset_left = 416.0
 offset_top = 178.0
@@ -202,7 +220,7 @@ offset_right = 470.4
 offset_bottom = 235.12
 _firing = true
 
-[node name="Fire2" parent="Decoration" unique_id=1515987997 instance=ExtResource("4_s8ale")]
+[node name="Fire2" parent="Decoration" unique_id=1515987997 instance=ExtResource("4_baupm")]
 layout_mode = 0
 offset_left = 816.0
 offset_top = 343.0
@@ -210,14 +228,14 @@ offset_right = 870.4
 offset_bottom = 400.12
 _firing = true
 
-[node name="Fire3" parent="Decoration" unique_id=1223604936 instance=ExtResource("4_s8ale")]
+[node name="Fire3" parent="Decoration" unique_id=1223604936 instance=ExtResource("4_baupm")]
 layout_mode = 0
 offset_left = 345.0
 offset_top = 374.0
 offset_right = 399.4
 offset_bottom = 431.12
 
-[node name="Fire4" parent="Decoration" unique_id=462588233 instance=ExtResource("4_s8ale")]
+[node name="Fire4" parent="Decoration" unique_id=462588233 instance=ExtResource("4_baupm")]
 layout_mode = 0
 offset_left = 610.0
 offset_top = 107.0
@@ -280,5 +298,5 @@ vertical_alignment = 1
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=94995104]
 position = Vector2(2, 26)
-tile_map_data = PackedByteArray("AAAKAAIAAAAAAAAAAQAKAAMAAAAAAAAAAQAJAAMAAAAAAAAAAQAJAAQAAAAAAAAAAQAIAAQAAAAAAAAAAQAIAAMAAAAAAAAAAQAHAAMAAAAAAAAAAQAHAAQAAAAAAAAAAQAGAAYAAAAAAAAAAQAGAAcAAAAAAAAAAQAHAAcAAAAAAAAAAQAHAAYAAAAAAAAAAQAIAAYAAAAAAAAAAQAIAAcAAAAAAAAAAQAJAAYAAAAAAAAAAQAJAAcAAAAAAAAAAQAKAAYAAAAAAAAAAQAKAAcAAAAAAAAAAQALAAcAAAAAAAAAAQAGAAUAAAAAAAAAAQAHAAUAAAAAAAAAAQALAAMAAAAAAAAAAQALAAIAAAAAAAAAAQAKAAQAAAAAAAAAAQAMAAcAAAAAAAAAAQALAAYAAAAAAAAAAQA=")
 tile_set = SubResource("TileSet_jewbg")
+script = ExtResource("18_l71nc")

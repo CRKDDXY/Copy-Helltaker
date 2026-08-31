@@ -8,6 +8,8 @@ extends Control
 @onready var _up: ColorRect = $Background/Up
 @onready var _dwon: ColorRect = $Background/Down
 
+@onready var cg: CG = $TextContent/Cg # cg
+
 @onready var _name: Label = $TextContent/VBoxContainer/Name # 说话者名称
 @onready var _content: Label = $TextContent/VBoxContainer/TalkContent # 说话内容
 @onready var selete_buttons: SeleteButtons = $TextContent/VBoxContainer/SeleteButtons # 选项
@@ -20,6 +22,11 @@ var _in_selete: bool = false # 是否正在等待选择中
 var _in_level: bool = false # 是否正在选择关卡中
 var _in_new_game: bool = false # 是否正在进入新游戏
 var _quit: bool = false # 退出游戏前的对话
+
+# 组件演出中也不接受输入
+var _ui_pfing: bool = false
+
+var _this_menu_end: bool = false # 此菜单结束
 
 func _ready() -> void:
 	_in_game()
@@ -36,6 +43,8 @@ func _in_game() -> void:
 
 # 主页面判定提供确认
 func _input(event: InputEvent) -> void:
+	if _this_menu_end or _ui_pfing: # 不再接收输入
+		return
 	if event is InputEventKey:
 		if event.is_action_pressed("ui_accept"):
 			if _in_new_game: # 开启新的游戏
@@ -69,6 +78,11 @@ func _update_size_and_sentence(cc: CcData) -> void:
 		SideImageBus.side_image_change.emit(cc.side_image)
 	if cc.side_image == null:
 		SideImageBus.side_image_hide.emit()
+	if cc.cg_image != null:
+		cg.show()
+		cg._appear(cc.cg_image, cc.cg_back) # 显示
+	else:
+		cg.hide()
 
 # 首次进入游戏
 func _first_entered_game() -> void:
@@ -89,6 +103,7 @@ func _normal_talk() -> void:
 
 # 展示功能选项按钮
 func _into_selete() -> void:
+	_ui_pfing = true # 演出中
 	_name.show()
 	_content.show()
 	selete_buttons.show()
@@ -103,13 +118,16 @@ func _into_selete() -> void:
 	_tween = TweenHelper.reset(self, _tween)
 	_tween.tween_property(selete_buttons, "offset_transform_position", Vector2(0, -280), 0.2)
 	_tween.tween_callback(func(): selete_buttons._button_update(0)).set_delay(0.05)
+	await _tween.finished
+	_ui_pfing = false
 
 # 开始新的游戏
 func _into_new_game() -> void:
 	if _this_time_content.size() != 0:
 		_update_size_and_sentence(_this_time_content.pop_front())
 	else:
-		SceneManager.change_scene_async("res://scene/level/level.tscn", true)
+		_this_menu_end = true
+		SceneManager.change_scene_async("res://scene/level/l/level_1.tscn", true)
 
 # 选择了某个选项
 func _selete_choosed() -> void:

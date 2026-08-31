@@ -73,8 +73,3 @@ pivot_offset = Vector2(640, 360)
 texture = ExtResource("28_8c15x")
 expand_mode = 1
 stretch_mode = 5
-
-[node name="Button" type="Button" parent="." unique_id=234784137]
-offset_right = 8.0
-offset_bottom = 8.0
-text = "123123132"

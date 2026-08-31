@@ -1,0 +1,140 @@
+class_name PauseUi extends Control
+
+@onready var seletes: VBoxContainer = $ScaleControl/Selets
+
+@onready var music_tip: Label = $ScaleControl/Selets/MusicTip
+@onready var voice_tip: Label = $ScaleControl/Selets/VoiceTip
+
+var _tween: Tween
+var index: int = 0
+
+var music_index: int = 2 # 音乐
+var voice_index: int = 3 # 音效
+var sound_type: Array[String] = ["静音","低","中","高"] # 类别
+
+# 状态不同颜色不同
+const SELETE: Color = Color(0.902, 0.302, 0.318)
+const UN_SELTE: Color = Color(0.396, 0.239, 0.282)
+const SELETE_TEXT: Color = Color(1.0, 1.0, 1.0, 1.0)
+const UN_SELETE_TEXT: Color = Color(0.714, 0.616, 0.651)
+
+func _input(event: InputEvent) -> void:
+	if visible == false:
+		return
+	if event is InputEventKey:
+		if event.is_action_pressed("ui_up"):
+			_change(-1)
+		elif event.is_action_pressed("ui_down"):
+			_change(1)
+		elif event.is_action_pressed("ui_left"):
+			_change_value(-1)
+		elif event.is_action_pressed("ui_right"):
+			_change_value(1)
+		elif event.is_action_pressed("ui_accept"): # 确认
+			_ui_accept()
+		elif event.is_action_pressed("ui_cancel"): # 隐藏
+			hide()
+
+# 找下一个正确的选项位置
+func _look_for_next_selete(dir: int) -> int:
+	index += dir
+	
+	# 循环
+	if index < 0:
+		index = seletes.get_child_count() - 1
+	elif index > seletes.get_child_count() - 1:
+		index = 0
+	
+	if seletes.get_child(index) is HBoxContainer:
+		return index
+	else:
+		return _look_for_next_selete(dir)
+
+# 切换选中
+func _change(dir: int) -> void:
+	var old_index: int = index # 记录旧对象
+	var old_selete: HBoxContainer = _release(index) # 释放旧的
+	var new_selete: HBoxContainer = _selete(_look_for_next_selete(dir)) # 选中新的 -> 方法内会修改 index 所以先调用原本的index方法为先
+	_tween = TweenHelper.reset(self, _tween)
+	# 这里很快 但并不是直接设置为目标值 大概有一两帧收扩的样子 所以还是用补间去实现
+	_tween.tween_method(_change_separation.bind(old_selete), _get_selete_sep(old_index), _get_un_selete_sep(old_index), 0.01)
+	_tween.parallel().tween_method(_change_separation.bind(new_selete), _get_un_selete_sep(index), _get_selete_sep(index), 0.01)
+
+# 修改间距
+func _change_separation(sep: int, selete: HBoxContainer) -> void:
+	selete.add_theme_constant_override("separation", sep)
+
+# 选中
+func _selete(new_index: int) -> HBoxContainer:
+	var selete: HBoxContainer = seletes.get_child(new_index)
+	for child in selete.get_children():
+		if child is TextureRect:
+			child.modulate = SELETE
+		elif child is Label:
+			child.modulate = SELETE_TEXT
+	if new_index == 2:
+		music_tip.modulate = SELETE_TEXT
+	elif new_index == 4:
+		voice_tip.modulate = SELETE_TEXT
+	return selete
+
+# 释放选中
+func _release(old_index: int) -> HBoxContainer:
+	var selete: HBoxContainer = seletes.get_child(old_index)
+	for child in selete.get_children():
+		if child is TextureRect:
+			child.modulate = UN_SELTE
+		elif child is Label:
+			child.modulate = UN_SELETE_TEXT
+	if old_index == 2:
+		music_tip.modulate = UN_SELETE_TEXT
+	elif old_index == 4:
+		voice_tip.modulate = UN_SELETE_TEXT
+	return selete
+
+# 获取未选中时候的间距
+func _get_un_selete_sep(_index: int) -> int:
+	var sep: int = 0
+	match _index:
+		0: sep = -137
+		1: sep = -167
+		2: sep = -137
+		4: sep = -137
+		6: sep = -153
+	return sep
+
+# 获取选中时候的间距
+func _get_selete_sep(_index: int) -> int:
+	var sep: int = 0
+	match _index:
+		0: sep = -105
+		1: sep = -135
+		2: sep = -105
+		4: sep = -105
+		6: sep = -120
+	return sep
+
+# 下标循环
+func _sound_loop(_index: int, dir: int) -> int:
+	_index += dir
+	if _index < 0:
+		_index = 3
+	elif _index == 4:
+		_index = 0
+	return _index
+
+# 修改值 音乐/音效的
+func _change_value(dir: int) -> void:
+	match index:
+		2: 
+			music_index = _sound_loop(music_index, dir)
+			music_tip.text = sound_type[music_index]
+		4: 
+			voice_index = _sound_loop(voice_index, dir)
+			voice_tip.text = sound_type[voice_index]
+
+# 空格确认
+func _ui_accept() -> void:
+	match index:
+		0: pass
+		6: SceneManager.change_scene_async("res://scene/menu/menu.tscn", true)

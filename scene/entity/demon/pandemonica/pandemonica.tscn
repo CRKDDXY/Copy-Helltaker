@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://3gihs5j14nod"]
+
+[ext_resource type="PackedScene" uid="uid://cidewdkuopm0g" path="res://scene/entity/hero/hero.tscn" id="1_eftkh"]
+[ext_resource type="Texture2D" uid="uid://dqtoxuc051mip" path="res://asset/helltaker/texture/entity/demon/pandemonica/pandemonica_finalModel0001.png" id="2_nk7bb"]
+[ext_resource type="Texture2D" uid="uid://bf4s257ixif4w" path="res://asset/helltaker/texture/entity/demon/pandemonica/pandemonica_finalModel0002.png" id="3_hqhdw"]
+[ext_resource type="Texture2D" uid="uid://cooso4doxbrec" path="res://asset/helltaker/texture/entity/demon/pandemonica/pandemonica_finalModel0003.png" id="4_uyo8w"]
+[ext_resource type="Texture2D" uid="uid://k2apm3sms1ld" path="res://asset/helltaker/texture/entity/demon/pandemonica/pandemonica_finalModel0004.png" id="5_opvmm"]
+[ext_resource type="Texture2D" uid="uid://gnpcmjnv7fdh" path="res://asset/helltaker/texture/entity/demon/pandemonica/pandemonica_finalModel0005.png" id="6_tugbw"]
+[ext_resource type="Texture2D" uid="uid://bwj6erq44mqgr" path="res://asset/helltaker/texture/entity/demon/pandemonica/pandemonica_finalModel0006.png" id="7_5mtlj"]
+[ext_resource type="Texture2D" uid="uid://qdrpkf4d7xmu" path="res://asset/helltaker/texture/entity/demon/pandemonica/pandemonica_finalModel0007.png" id="8_er30u"]
+[ext_resource type="Texture2D" uid="uid://dib2rymxgunhr" path="res://asset/helltaker/texture/entity/demon/pandemonica/pandemonica_finalModel0008.png" id="9_2necv"]
+[ext_resource type="Texture2D" uid="uid://bq6cthw1bgkug" path="res://asset/helltaker/texture/entity/demon/pandemonica/pandemonica_finalModel0009.png" id="10_e0h8c"]
+[ext_resource type="Texture2D" uid="uid://6a172r7sdaji" path="res://asset/helltaker/texture/entity/demon/pandemonica/pandemonica_finalModel0010.png" id="11_w1p7h"]
+[ext_resource type="Texture2D" uid="uid://3757n3kp6owk" path="res://asset/helltaker/texture/entity/demon/pandemonica/pandemonica_finalModel0011.png" id="12_s0vy1"]
+[ext_resource type="Texture2D" uid="uid://dij5snfycmrra" path="res://asset/helltaker/texture/entity/demon/pandemonica/pandemonica_finalModel0012.png" id="13_epfx3"]
+[ext_resource type="Texture2D" uid="uid://yl7fdo55y7k5" path="res://asset/helltaker/texture/lovesign.png" id="14_hqhdw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eftkh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_nk7bb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_hqhdw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_uyo8w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_opvmm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_tugbw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_5mtlj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_er30u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_2necv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_e0h8c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_w1p7h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_s0vy1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_epfx3")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 15.0
+}]
+
+[sub_resource type="Animation" id="Animation_uyo8w"]
+resource_name = "LoveSign"
+length = 0.19999999999999998
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Lovesign:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-46.077, -70.769), Vector2(-46.077, -62.769)]
+}
+
+[sub_resource type="Animation" id="Animation_hqhdw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Lovesign:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-53.846165, -49.230774)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_opvmm"]
+_data = {
+&"LoveSign": SubResource("Animation_uyo8w"),
+&"RESET": SubResource("Animation_hqhdw")
+}
+
+[node name="Pandemonica" unique_id=1567448690 instance=ExtResource("1_eftkh")]
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1951267461]
+position = Vector2(0, -32.307693)
+sprite_frames = SubResource("SpriteFrames_eftkh")
+frame_progress = 0.5528757
+
+[node name="Lovesign" type="Sprite2D" parent="." index="1" unique_id=2123616046]
+position = Vector2(-53.846165, -49.230774)
+texture = ExtResource("14_hqhdw")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="2" unique_id=1647126841]
+libraries/ = SubResource("AnimationLibrary_opvmm")
+autoplay = &"LoveSign"
