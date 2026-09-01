@@ -61,7 +61,7 @@ animations = [{
 
 [sub_resource type="Animation" id="Animation_uyo8w"]
 resource_name = "LoveSign"
-length = 0.19999999999999998
+length = 0.2
 loop_mode = 2
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -98,6 +98,7 @@ _data = {
 }
 
 [node name="Pandemonica" unique_id=1567448690 instance=ExtResource("1_eftkh")]
+script = null
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1951267461]
 position = Vector2(0, -32.307693)

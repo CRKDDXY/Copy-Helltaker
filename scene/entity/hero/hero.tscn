@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cidewdkuopm0g"]
 
 [ext_resource type="Texture2D" uid="uid://b4xoyhhotgmsg" path="res://asset/helltaker/texture/entity/hero/idle/hero0022.png" id="1_4i53e"]
+[ext_resource type="Script" uid="uid://b4v5n34gensa" path="res://scene/entity/hero/hero.gd" id="1_lhnaq"]
 [ext_resource type="Texture2D" uid="uid://bkcpfadiup4w3" path="res://asset/helltaker/texture/entity/hero/win/hero0059.png" id="1_xkq87"]
 [ext_resource type="Texture2D" uid="uid://dfmpcetcddkuc" path="res://asset/helltaker/texture/entity/hero/win/hero0060.png" id="2_3prru"]
 [ext_resource type="Texture2D" uid="uid://jvsbpjfqxq5n" path="res://asset/helltaker/texture/entity/hero/idle/hero0023.png" id="2_lhnaq"]
@@ -184,6 +185,7 @@ animations = [{
 
 [node name="Hero" type="TextureRect" unique_id=1567448690]
 scale = Vector2(0.65, 0.65)
+script = ExtResource("1_lhnaq")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1951267461]
 sprite_frames = SubResource("SpriteFrames_swgvu")

@@ -23,6 +23,9 @@ Loading="*uid://dqwjyeq4ar8uu"
 SceneManager="*uid://b2n14o228wyxx"
 CcBus="*uid://dsucal642ixfr"
 ProgressManager="*uid://bc40x1fhoxs7o"
+LevelBus="*uid://r77dxahyb8fy"
+SceneHelper="*uid://dk1uudf75gl6m"
+LevelManager="*uid://dus7ufau3e7xw"
 
 [display]
 

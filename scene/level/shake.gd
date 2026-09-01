@@ -12,18 +12,18 @@ signal out_shake()
 
 # 总共震动的帧数
 var total_shake_delta: int = 0
+const HEART: int = 60 # 受伤的时候 会震动的帧数
 
 # 频率
 @export var update_interval: int = 2  # 每2帧更新一次位置
 var _frame_count: int = 0
 
-func _input(event: InputEvent) -> void:
-	if event is InputEventKey:
-		if event.is_action_pressed("ui_accept"):
-			total_shake_delta = 60
-
-func _shake() -> void:
-	_is_shaking = true
+func _ready() -> void:
+	LevelBus.hero_died.connect(
+		func(_h: Vector2):
+			shake_intensity = Vector2(4, 2) # 震动强度比踩到地刺强烈
+			_is_shaking = true
+	) # 玩家死亡信号发过来 开启震动
 
 func _process(_delta: float) -> void:
 	if _is_shaking == false and total_shake_delta <= 0:
@@ -31,7 +31,7 @@ func _process(_delta: float) -> void:
 	if _is_shaking == false:
 		total_shake_delta -= 1
 		if total_shake_delta <= 0:
-			stop_shake()
+			position = Vector2.ZERO  # 恢复固定位置 - 保证震动结束的时候会归位
 	# 频率控制
 	_frame_count += 1
 	if _frame_count % update_interval != 0:
@@ -42,7 +42,3 @@ func _process(_delta: float) -> void:
 		round(randf_range(-1.0, 1.0) * shake_intensity.y)
 	)
 	position = offset
-
-func stop_shake() -> void:
-	_is_shaking = false
-	position = Vector2.ZERO  # 恢复固定位置

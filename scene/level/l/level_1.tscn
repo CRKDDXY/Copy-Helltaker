@@ -11,5 +11,5 @@ Vector2i(8, 6): 3,
 Vector2i(9, 5): 7
 }
 
-[node name="TileMapLayer" parent="Shake" parent_id_path=PackedInt32Array(704649351) index="2" unique_id=94995104]
+[node name="TileMapLayer" parent="Shake" parent_id_path=PackedInt32Array(704649351) index="3" unique_id=94995104]
 tile_map_data = PackedByteArray("AAALAAIAAAAAAAAAAQAJAAMAAAAAAAAAAgAIAAQAAAAAAAAAAgAKAAQAAAAAAAAAAgAMAAcAAAAAAAAAAwAHAAYAAAAAAAAABAAHAAcAAAAAAAAABAAKAAYAAAAAAAAABAAJAAcAAAAAAAAABAA=")

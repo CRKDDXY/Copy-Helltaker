@@ -111,7 +111,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("41_2q385")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"die",
 "speed": 15.0
 }]
@@ -264,7 +264,6 @@ tile_set = SubResource("TileSet_jewbg")
 script = ExtResource("18_l71nc")
 
 [node name="Died" type="Control" parent="Shake" unique_id=1610623922]
-visible = false
 z_index = 102
 layout_mode = 1
 anchors_preset = 15
@@ -287,7 +286,7 @@ offset_right = 1146.5
 offset_bottom = 648.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.007843138, 0.007843138, 0.10980392, 1)
+color = Color(0.007843138, 0.007843138, 0.10980392, 0)
 
 [node name="Point" type="Control" parent="Shake/Died" unique_id=1745006091]
 anchors_preset = 0
@@ -298,11 +297,12 @@ offset_bottom = 368.5
 scale = Vector2(0.666, 0.666)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Shake/Died/Point" unique_id=1248237828]
+modulate = Color(1, 1, 1, 0)
 position = Vector2(1.5290527, -264.0817)
 sprite_frames = SubResource("SpriteFrames_swgvu")
 animation = &"die"
-autoplay = "die"
-frame = 5
+frame = 17
+frame_progress = 1.0
 
 [node name="TextTips" type="HBoxContainer" parent="." unique_id=19308899]
 layout_mode = 1
