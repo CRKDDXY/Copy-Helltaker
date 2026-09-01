@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c0tlxhpx34uve"]
 
 [ext_resource type="Texture2D" uid="uid://dsnad1d6kvikt" path="res://asset/helltaker/texture/map/background/chapterBG0001.png" id="1_a7tio"]
+[ext_resource type="Script" uid="uid://b51mktwaghhok" path="res://scene/level/shake.gd" id="1_yop17"]
 [ext_resource type="Texture2D" uid="uid://dpg18ulgt2etv" path="res://asset/helltaker/texture/map/hud/mainUIexport_bUI2.png" id="2_b76jg"]
 [ext_resource type="Texture2D" uid="uid://bffcit0oiah0q" path="res://asset/helltaker/texture/map/hud/mainUIexport_fUI0001.png" id="3_sxytk"]
 [ext_resource type="PackedScene" uid="uid://cs214xaybcsin" path="res://scene/level/decoration/fire/fire.tscn" id="4_baupm"]
@@ -17,7 +18,107 @@
 [ext_resource type="PackedScene" uid="uid://txg12ve5owtb" path="res://scene/entity/enemy/skeleton/skeleton.tscn" id="15_b76jg"]
 [ext_resource type="PackedScene" uid="uid://3gihs5j14nod" path="res://scene/entity/demon/pandemonica/pandemonica.tscn" id="16_sxytk"]
 [ext_resource type="PackedScene" uid="uid://baawbxxh78c54" path="res://scene/level/decoration/box/box.tscn" id="17_baupm"]
+[ext_resource type="Shader" uid="uid://dsos2lv42e1tn" path="res://script/shader/texture_cutoff.gdshader" id="18_d1e1k"]
 [ext_resource type="Script" uid="uid://d0131vinceeou" path="res://scene/level/tile_map_layer.gd" id="18_l71nc"]
+[ext_resource type="PackedScene" uid="uid://d2nhalk5ou45v" path="res://scene/pause_ui/pause_ui.tscn" id="19_3prru"]
+[ext_resource type="Texture2D" uid="uid://dnvqrdb8nhkdo" path="res://asset/helltaker/texture/ui/dialogue_background/dialogueBG_hell.png" id="19_lte33"]
+[ext_resource type="PackedScene" uid="uid://68aqp3iubvyf" path="res://scene/menu/side_image/side_image.tscn" id="21_une7n"]
+[ext_resource type="PackedScene" uid="uid://pgd05cr3351" path="res://scene/menu/text_content/text_content.tscn" id="22_dhxv1"]
+[ext_resource type="Texture2D" uid="uid://jgqc54e05gur" path="res://asset/helltaker/texture/entity/hero/die/death_P20001.png" id="24_eyoe4"]
+[ext_resource type="Script" uid="uid://d2qbhp85lvpo1" path="res://scene/level/died.gd" id="24_mrti8"]
+[ext_resource type="Texture2D" uid="uid://jrc3ulcegc5b" path="res://asset/helltaker/texture/entity/hero/die/death_P20002.png" id="25_mrti8"]
+[ext_resource type="Texture2D" uid="uid://gpx10l2atoea" path="res://asset/helltaker/texture/entity/hero/die/death_P20003.png" id="26_yop17"]
+[ext_resource type="Texture2D" uid="uid://catrpfjv2khi0" path="res://asset/helltaker/texture/entity/hero/die/death_P20004.png" id="27_myg24"]
+[ext_resource type="Texture2D" uid="uid://dsbjjw4a0fxlo" path="res://asset/helltaker/texture/entity/hero/die/death_P20005.png" id="28_rm4yh"]
+[ext_resource type="Texture2D" uid="uid://b3exekgyew1vb" path="res://asset/helltaker/texture/entity/hero/die/death_P20006.png" id="29_gptsr"]
+[ext_resource type="Texture2D" uid="uid://efbj6o6v1q23" path="res://asset/helltaker/texture/entity/hero/die/death_P20007.png" id="30_lf3ha"]
+[ext_resource type="Texture2D" uid="uid://dgtll556k2yvs" path="res://asset/helltaker/texture/entity/hero/die/death_P20008.png" id="31_1kecg"]
+[ext_resource type="Texture2D" uid="uid://dy72wyvab7j16" path="res://asset/helltaker/texture/entity/hero/die/death_P20009.png" id="32_al320"]
+[ext_resource type="Texture2D" uid="uid://cwwlq1niqpeg8" path="res://asset/helltaker/texture/entity/hero/die/death_P20010.png" id="33_hhnw7"]
+[ext_resource type="Texture2D" uid="uid://dqvo2p7gs2brs" path="res://asset/helltaker/texture/entity/hero/die/death_P20011.png" id="34_4ln8v"]
+[ext_resource type="Texture2D" uid="uid://dedlnq3ngvi6x" path="res://asset/helltaker/texture/entity/hero/die/death_P20012.png" id="35_nu3oo"]
+[ext_resource type="Texture2D" uid="uid://vrmkrioiwhcx" path="res://asset/helltaker/texture/entity/hero/die/death_P20013.png" id="36_im8ls"]
+[ext_resource type="Texture2D" uid="uid://b108m2pfvx63j" path="res://asset/helltaker/texture/entity/hero/die/death_P20014.png" id="37_4h7kv"]
+[ext_resource type="Texture2D" uid="uid://c4xyp7jv12omi" path="res://asset/helltaker/texture/entity/hero/die/death_P20015.png" id="38_ipx0f"]
+[ext_resource type="Texture2D" uid="uid://dlpiydug2vrv0" path="res://asset/helltaker/texture/entity/hero/die/death_P20016.png" id="39_br47u"]
+[ext_resource type="Texture2D" uid="uid://cimo68kakjdrj" path="res://asset/helltaker/texture/entity/hero/die/death_P20017.png" id="40_x037x"]
+[ext_resource type="Texture2D" uid="uid://cq6032scous4x" path="res://asset/helltaker/texture/entity/hero/die/death_P20018.png" id="41_2q385"]
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_jewbg"]
+scenes/1/scene = ExtResource("14_ekkbj")
+scenes/2/scene = ExtResource("15_b76jg")
+scenes/3/scene = ExtResource("16_sxytk")
+scenes/4/scene = ExtResource("17_baupm")
+
+[sub_resource type="TileSet" id="TileSet_jewbg"]
+tile_size = Vector2i(67, 67)
+sources/0 = SubResource("TileSetScenesCollectionSource_jewbg")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_swgvu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("24_eyoe4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_mrti8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_yop17")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_myg24")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_rm4yh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_gptsr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_lf3ha")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_1kecg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_al320")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_hhnw7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_4ln8v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_nu3oo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_im8ls")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_4h7kv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_ipx0f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_br47u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_x037x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_2q385")
+}],
+"loop": 1,
+"name": &"die",
+"speed": 15.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dhxv1"]
+shader = ExtResource("18_d1e1k")
+shader_parameter/reveal = 0.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_s8ale"]
 animations = [{
@@ -54,16 +155,6 @@ animations = [{
 "speed": 25.0
 }]
 
-[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_jewbg"]
-scenes/1/scene = ExtResource("14_ekkbj")
-scenes/2/scene = ExtResource("15_b76jg")
-scenes/3/scene = ExtResource("16_sxytk")
-scenes/4/scene = ExtResource("17_baupm")
-
-[sub_resource type="TileSet" id="TileSet_jewbg"]
-tile_size = Vector2i(67, 67)
-sources/0 = SubResource("TileSetScenesCollectionSource_jewbg")
-
 [node name="LevelBase" type="Control" unique_id=485248914]
 layout_mode = 3
 anchors_preset = 15
@@ -72,7 +163,33 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Background" type="TextureRect" parent="." unique_id=651533320]
+[node name="Shake" type="Control" parent="." unique_id=704649351]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yop17")
+shake_intensity = Vector2(2, 1.5)
+update_interval = 10
+
+[node name="HoldBack" type="ColorRect" parent="Shake" unique_id=1853533179]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1146.5
+offset_top = -648.0
+offset_right = 1146.5
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.007843138, 0.007843138, 0.10980392, 1)
+
+[node name="Background" type="TextureRect" parent="Shake" unique_id=651533320]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -83,15 +200,10 @@ texture = ExtResource("1_a7tio")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Control" type="Control" parent="." unique_id=376096577]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Decoration" type="Control" parent="Shake" unique_id=239070679]
+anchors_preset = 0
 
-[node name="TextureRect" type="TextureRect" parent="Control" unique_id=1112507578]
+[node name="TextureRect" type="TextureRect" parent="Shake/Decoration" unique_id=1112507578]
 layout_mode = 1
 offset_left = -6.0000005
 offset_top = -3.0000002
@@ -101,45 +213,14 @@ scale = Vector2(1.024, 1.024)
 texture = ExtResource("2_b76jg")
 expand_mode = 1
 
-[node name="TextureRect2" type="TextureRect" parent="Control" unique_id=1120193469]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -457.83997
-offset_right = 331.84
-offset_bottom = 10.0
-grow_vertical = 0
-scale = Vector2(0.98, 0.98)
-texture = ExtResource("3_sxytk")
-expand_mode = 1
-
-[node name="LastTips" type="Label" parent="Control/TextureRect2" unique_id=215749445]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -137.92
-offset_top = -37.977966
-offset_right = 86.07999
-offset_bottom = 186.02203
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 87
-text = "23"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="TextureRect3" type="TextureRect" parent="Control" unique_id=1308802715]
+[node name="TextureRect3" type="TextureRect" parent="Shake/Decoration" unique_id=1308802715]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -206.0
+offset_left = 1074.0
 offset_top = -3.0
-offset_right = 2.0
+offset_right = 1282.0
 offset_bottom = 374.0
 grow_horizontal = 0
 scale = Vector2(1.024, 1.024)
@@ -147,39 +228,81 @@ texture = ExtResource("2_b76jg")
 expand_mode = 1
 flip_h = true
 
-[node name="TextureRect4" type="TextureRect" parent="Control" unique_id=1856337882]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -324.8399
-offset_top = -457.83997
-offset_right = 7.0
-offset_bottom = 10.0
-grow_horizontal = 0
-grow_vertical = 0
-scale = Vector2(0.98, 0.98)
-texture = ExtResource("3_sxytk")
-expand_mode = 1
-flip_h = true
+[node name="Fire" parent="Shake/Decoration" unique_id=1404679757 instance=ExtResource("4_baupm")]
+layout_mode = 0
+offset_left = 416.0
+offset_top = 178.0
+offset_right = 470.4
+offset_bottom = 235.12
+_firing = true
 
-[node name="LevelIndex" type="Label" parent="Control/TextureRect4" unique_id=1430790589]
+[node name="Fire2" parent="Shake/Decoration" unique_id=1515987997 instance=ExtResource("4_baupm")]
+layout_mode = 0
+offset_left = 816.0
+offset_top = 343.0
+offset_right = 870.4
+offset_bottom = 400.12
+_firing = true
+
+[node name="Fire3" parent="Shake/Decoration" unique_id=1223604936 instance=ExtResource("4_baupm")]
+layout_mode = 0
+offset_left = 345.0
+offset_top = 374.0
+offset_right = 399.4
+offset_bottom = 431.12
+
+[node name="Fire4" parent="Shake/Decoration" unique_id=462588233 instance=ExtResource("4_baupm")]
+layout_mode = 0
+offset_left = 610.0
+offset_top = 107.0
+offset_right = 664.4
+offset_bottom = 164.12
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Shake" unique_id=94995104]
+position = Vector2(2, 26)
+tile_set = SubResource("TileSet_jewbg")
+script = ExtResource("18_l71nc")
+
+[node name="Died" type="Control" parent="Shake" unique_id=1610623922]
+visible = false
+z_index = 102
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 81.839966
-offset_top = 199.96246
-offset_right = -26.0
-offset_bottom = -43.877533
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 71
-text = "Ⅰ"
-horizontal_alignment = 1
-vertical_alignment = 1
+script = ExtResource("24_mrti8")
+
+[node name="Blackground" type="ColorRect" parent="Shake/Died" unique_id=821045065]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1146.5
+offset_top = -648.0
+offset_right = 1146.5
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.007843138, 0.007843138, 0.10980392, 1)
+
+[node name="Point" type="Control" parent="Shake/Died" unique_id=1745006091]
+anchors_preset = 0
+offset_left = 502.5
+offset_top = 368.5
+offset_right = 502.5
+offset_bottom = 368.5
+scale = Vector2(0.666, 0.666)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Shake/Died/Point" unique_id=1248237828]
+position = Vector2(1.5290527, -264.0817)
+sprite_frames = SubResource("SpriteFrames_swgvu")
+animation = &"die"
+autoplay = "die"
+frame = 5
 
 [node name="TextTips" type="HBoxContainer" parent="." unique_id=19308899]
 layout_mode = 1
@@ -209,38 +332,115 @@ theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 21
 text = "· 重新开始[R或者RB] ·"
 
-[node name="Decoration" type="Control" parent="." unique_id=239070679]
-anchors_preset = 0
+[node name="Help" type="Control" parent="." unique_id=296868669]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
 
-[node name="Fire" parent="Decoration" unique_id=1404679757 instance=ExtResource("4_baupm")]
-layout_mode = 0
-offset_left = 416.0
-offset_top = 178.0
-offset_right = 470.4
-offset_bottom = 235.12
-_firing = true
+[node name="BackColor" type="ColorRect" parent="Help" unique_id=118042420]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.007843138, 0.007843138, 0.105882354, 1)
 
-[node name="Fire2" parent="Decoration" unique_id=1515987997 instance=ExtResource("4_baupm")]
-layout_mode = 0
-offset_left = 816.0
-offset_top = 343.0
-offset_right = 870.4
-offset_bottom = 400.12
-_firing = true
+[node name="DialogueBack" type="TextureRect" parent="Help" unique_id=347616388]
+visible = false
+material = SubResource("ShaderMaterial_dhxv1")
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -13.0
+offset_top = -248.0
+offset_right = 12.0
+offset_bottom = 115.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("19_lte33")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="Fire3" parent="Decoration" unique_id=1223604936 instance=ExtResource("4_baupm")]
-layout_mode = 0
-offset_left = 345.0
-offset_top = 374.0
-offset_right = 399.4
-offset_bottom = 431.12
+[node name="TextureRect2" type="TextureRect" parent="Help" unique_id=1120193469]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -457.83997
+offset_right = 331.84
+offset_bottom = 10.0
+grow_vertical = 0
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("3_sxytk")
+expand_mode = 1
 
-[node name="Fire4" parent="Decoration" unique_id=462588233 instance=ExtResource("4_baupm")]
-layout_mode = 0
-offset_left = 610.0
-offset_top = 107.0
-offset_right = 664.4
-offset_bottom = 164.12
+[node name="LastTips" type="Label" parent="Help/TextureRect2" unique_id=215749445]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -137.92
+offset_top = -37.977966
+offset_right = 86.07999
+offset_bottom = 186.02203
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 87
+text = "23"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect4" type="TextureRect" parent="Help" unique_id=1856337882]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -324.8399
+offset_top = -457.83997
+offset_right = 7.0
+offset_bottom = 10.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("3_sxytk")
+expand_mode = 1
+flip_h = true
+
+[node name="LevelIndex" type="Label" parent="Help/TextureRect4" unique_id=1430790589]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 81.839966
+offset_top = 199.96246
+offset_right = -26.0
+offset_bottom = -43.877533
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 71
+text = "Ⅰ"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SideImage" parent="Help" unique_id=1729183773 instance=ExtResource("21_une7n")]
+visible = false
+layout_mode = 1
+
+[node name="TextContent" parent="Help" unique_id=123131175 instance=ExtResource("22_dhxv1")]
+visible = false
+layout_mode = 1
 
 [node name="BadEnd" type="Control" parent="." unique_id=1900453962]
 visible = false
@@ -296,7 +496,6 @@ text = "她拿出了一把棒槌,好像要完......"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=94995104]
-position = Vector2(2, 26)
-tile_set = SubResource("TileSet_jewbg")
-script = ExtResource("18_l71nc")
+[node name="PauseUi" parent="." unique_id=2126577789 instance=ExtResource("19_3prru")]
+visible = false
+layout_mode = 1

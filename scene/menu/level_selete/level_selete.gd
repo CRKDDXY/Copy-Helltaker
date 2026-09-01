@@ -26,20 +26,25 @@ var _working: bool = false
 
 # 初始化
 func _ready() -> void:
-	for child in levels.get_children():
-		if child is TextureRect:
-			child.modulate.a = 0.35
-			child.get_node("TextureRect").hide()
-	_change_selete.call_deferred(1)
+	_reset.call_deferred()
 
 func _input(event: InputEvent) -> void:
 	if _working == false:
 		return
 	if event is InputEventKey:
 		if event.is_action_pressed("ui_left"):
-			_change_selete.call_deferred(-1)
+			_change_selete(-1)
 		elif event.is_action_pressed("ui_right"):
-			_change_selete.call_deferred(1)
+			_change_selete(1)
+
+# 重置到选中第一个
+func _reset() -> void:
+	index = 0
+	for child in levels.get_children():
+		if child is TextureRect:
+			child.modulate.a = 0.35
+			child.get_node("TextureRect").hide()
+	_change_selete(1)
 
 # 查找下一个正确的格子位置
 func _look_for_level_slot(dir: int) -> void:

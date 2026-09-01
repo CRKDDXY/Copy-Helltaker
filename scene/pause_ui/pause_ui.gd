@@ -18,22 +18,24 @@ const UN_SELTE: Color = Color(0.396, 0.239, 0.282)
 const SELETE_TEXT: Color = Color(1.0, 1.0, 1.0, 1.0)
 const UN_SELETE_TEXT: Color = Color(0.714, 0.616, 0.651)
 
+func _ready() -> void:
+	visibility_changed.connect(_active_change) # 显隐发生变化
+
 func _input(event: InputEvent) -> void:
-	if visible == false:
-		return
 	if event is InputEventKey:
-		if event.is_action_pressed("ui_up"):
-			_change(-1)
-		elif event.is_action_pressed("ui_down"):
-			_change(1)
-		elif event.is_action_pressed("ui_left"):
-			_change_value(-1)
-		elif event.is_action_pressed("ui_right"):
-			_change_value(1)
-		elif event.is_action_pressed("ui_accept"): # 确认
-			_ui_accept()
-		elif event.is_action_pressed("ui_cancel"): # 隐藏
-			hide()
+		if visible:
+			if event.is_action_pressed("ui_up"):
+				_change(-1)
+			elif event.is_action_pressed("ui_down"):
+				_change(1)
+			elif event.is_action_pressed("ui_left"):
+				_change_value(-1)
+			elif event.is_action_pressed("ui_right"):
+				_change_value(1)
+			elif event.is_action_pressed("ui_accept"): # 确认
+				_ui_accept()
+		if event.is_action_pressed("ui_cancel"): # 显隐修改
+			visible = !visible
 
 # 找下一个正确的选项位置
 func _look_for_next_selete(dir: int) -> int:
@@ -136,5 +138,14 @@ func _change_value(dir: int) -> void:
 # 空格确认
 func _ui_accept() -> void:
 	match index:
-		0: pass
-		6: SceneManager.change_scene_async("res://scene/menu/menu.tscn", true)
+		0: hide()
+		6: 
+			hide() # 解除暂停
+			SceneManager.change_scene_async("res://scene/menu/menu.tscn", true)
+
+# 自身隐藏
+func _active_change() -> void:
+	if visible:
+		get_tree().paused = true # 开始暂停
+	else:
+		get_tree().paused = false # 解除暂停

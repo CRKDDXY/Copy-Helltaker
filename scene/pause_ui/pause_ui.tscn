@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dv10yk3gmviki" path="res://asset/helltaker/texture/ui/pause/button_small.png" id="4_tex68"]
 
 [node name="PauseUi" type="Control" unique_id=2126577789]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,6 +17,15 @@ grow_vertical = 2
 script = ExtResource("1_srt8n")
 metadata/_edit_lock_ = true
 metadata/_edit_vertical_guides_ = [480.0, 458.0]
+
+[node name="Blackground" type="ColorRect" parent="." unique_id=1810941075]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.007843138, 0.007843138, 0.10980392, 0.8901961)
 
 [node name="Title" type="Label" parent="." unique_id=1985448899]
 modulate = Color(0.9019608, 0.3019608, 0.31764707, 1)

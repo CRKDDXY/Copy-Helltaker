@@ -28,12 +28,19 @@ var _ui_pfing: bool = false
 
 var _this_menu_end: bool = false # 此菜单结束
 
+# 一些'神奇'的硬编码
 func _ready() -> void:
 	_in_game()
 	if ProgressManager.first_entered_game:
 		_this_time_content = [preload("res://resource/cc_data/menu/first_entered_game/first_entered_game.tres")]
 	else:
-		_this_time_content = []
+		_this_time_content = [
+			preload("res://resource/cc_data/menu/return_from_level/return_from_level.tres"),
+			preload("res://resource/cc_data/menu/return_from_level/pp.tres")
+		]
+		_normal_talk()
+		await get_tree().create_timer(0.3).timeout
+		_normal_talk()
 
 # 进入游戏的时候 -> 拉开帷幕
 func _in_game() -> void:
@@ -143,6 +150,7 @@ func _selete_choosed() -> void:
 			_content.hide()
 			selete_buttons.hide()
 			anima_tip.hide()
+			level_selete._reset() # 重置到选中第一个
 			level_selete.offset_transform_position = Vector2(0, 200)
 			level_selete.show() # 显示关卡选项条
 			_tween = TweenHelper.reset(self, _tween)
