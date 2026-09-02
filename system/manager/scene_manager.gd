@@ -17,10 +17,14 @@ func _ready() -> void:
 func _load_finish(scene: PackedScene) -> void:
 	get_tree().change_scene_to_packed(scene) # 切换
 	if is_need_loading:
-		Loading._out_loading() # 拉下黑幕过后再释放标志位
+		await Loading._out_loading() # 拉下黑幕过后再释放标志位
+	is_scene_changing = false
 
 # 切换场景
 func change_scene_async(goal_scene_path: String, need_loading: bool = false):
+	# 控制场景切换的频率
+	if is_scene_changing:
+		return
 	# 标志位设置
 	scene_path = goal_scene_path
 	is_scene_changing = true
@@ -41,7 +45,6 @@ func _process(_delta: float) -> void:
 			ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 				pass # 加载中
 			ResourceLoader.THREAD_LOAD_LOADED:
-				is_scene_changing = false
 				thread_load_finished.emit(ResourceLoader.load_threaded_get(scene_path)) # 加载完成 场景切换
 			ResourceLoader.THREAD_LOAD_FAILED:
 				push_error("加载失败")

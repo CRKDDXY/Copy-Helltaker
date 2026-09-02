@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://dlx35o4uue2dx"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_f7v44"]
+[ext_resource type="Texture2D" uid="uid://c3dgjs85pmll5" path="res://asset/helltaker/texture/entity/demon/beelzebub/beel_fly.png" id="2_s8uo8"]
+
+[resource]
+script = ExtResource("1_f7v44")
+side_image = ExtResource("2_s8uo8")
+talker_name = "•  别西卜, 苍蝇女王  •"
+content = "而我,无论我多可爱,我只是个讲故事的."
+metadata/_custom_type_script = "uid://blily6d647468"

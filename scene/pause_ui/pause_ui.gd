@@ -35,7 +35,7 @@ func _input(event: InputEvent) -> void:
 			elif event.is_action_pressed("ui_accept"): # 确认
 				_ui_accept()
 		if event.is_action_pressed("ui_cancel"): # 显隐修改
-			if LevelManager.game_state != LevelManager.GAME_STATE.DIE:
+			if LevelManager.game_state != LevelManager.GAME_STATE.DIE: # 死亡状态下不可以暂停
 				visible = !visible
 
 # 找下一个正确的选项位置
@@ -151,4 +151,4 @@ func _active_change() -> void:
 		LevelManager.call_deferred("_set_game_state", LevelManager.GAME_STATE.SET)
 	else:
 		get_tree().paused = false # 解除暂停
-		LevelManager.call_deferred("_set_game_state", LevelManager.GAME_STATE.NORMAL)
+		LevelManager.call_deferred("_repast_game_state")

@@ -1,4 +1,4 @@
-extends Control
+class_name SideImage extends Control
 
 # 立绘控制节点
 # 出现 / 表情变化
@@ -21,11 +21,12 @@ func _hide() -> void:
 
 # 出现
 func _appear(side_image: Texture) -> void:
+	_a_change(0.0)
 	image.texture = side_image
 	_fade = TweenHelper.reset(self, _fade) # 停止并重置
 	# 两端快 中间慢
-	_fade.tween_method(_pos_change, base_pos + Vector2(150, 0), base_pos, 0.1).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_LINEAR)
-	_fade.parallel().tween_method(_a_change, 0.0, 1.0, 0.2)
+	_fade.tween_method(_pos_change, base_pos + Vector2(150, 0), base_pos, 0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
+	_fade.parallel().tween_method(_a_change, 0.0, 1.0, 0.2).set_ease(Tween.EASE_IN)
 
 # 切换
 func _change(side_image: Texture) -> void:

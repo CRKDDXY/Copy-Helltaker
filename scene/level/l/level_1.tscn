@@ -2,6 +2,17 @@
 
 [ext_resource type="PackedScene" uid="uid://c0tlxhpx34uve" path="res://scene/level/level_base.tscn" id="1_yx7xd"]
 [ext_resource type="Script" uid="uid://ba0igxo0d4jwq" path="res://scene/level/level.gd" id="2_ab7p8"]
+[ext_resource type="Script" uid="uid://cvasi607gl2n" path="res://scene/level/l/help.gd" id="3_p1quh"]
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="3_y1ji2"]
+[ext_resource type="Resource" uid="uid://b8xt217gnotms" path="res://resource/cc_data/level/1/help/1.tres" id="4_1tgtw"]
+[ext_resource type="Shader" uid="uid://dsos2lv42e1tn" path="res://script/shader/texture_cutoff.gdshader" id="4_vtcl4"]
+[ext_resource type="Resource" uid="uid://dwykj52lqyehb" path="res://resource/cc_data/level/1/help/2.tres" id="5_5pvly"]
+[ext_resource type="Resource" uid="uid://dlx35o4uue2dx" path="res://resource/cc_data/level/1/help/3.tres" id="6_ep8ht"]
+[ext_resource type="Resource" uid="uid://bjoks3m7ged57" path="res://resource/cc_data/level/1/help/4.tres" id="7_rvkk6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1xjby"]
+shader = ExtResource("4_vtcl4")
+shader_parameter/reveal = 0.0
 
 [node name="Level1" unique_id=485248914 instance=ExtResource("1_yx7xd")]
 script = ExtResource("2_ab7p8")
@@ -10,6 +21,33 @@ Vector2i(6, 6): 2,
 Vector2i(8, 6): 3,
 Vector2i(9, 5): 7
 }
+help_cc = Array[ExtResource("3_y1ji2")]([ExtResource("4_1tgtw"), ExtResource("5_5pvly"), ExtResource("6_ep8ht"), ExtResource("7_rvkk6")])
 
 [node name="TileMapLayer" parent="Shake" parent_id_path=PackedInt32Array(704649351) index="3" unique_id=94995104]
 tile_map_data = PackedByteArray("AAALAAIAAAAAAAAAAQAJAAMAAAAAAAAAAgAIAAQAAAAAAAAAAgAKAAQAAAAAAAAAAgAMAAcAAAAAAAAAAwAHAAYAAAAAAAAABAAHAAcAAAAAAAAABAAKAAYAAAAAAAAABAAJAAcAAAAAAAAABAA=")
+
+[node name="Help" parent="." index="1" unique_id=296868669]
+script = ExtResource("3_p1quh")
+
+[node name="BackColor" parent="Help" index="1" unique_id=118042420]
+visible = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -821.0
+offset_top = -484.5
+offset_right = 821.0
+offset_bottom = 484.5
+color = Color(0.007843138, 0.007843138, 0.105882354, 0)
+
+[node name="DialogueBack" parent="Help" index="2" unique_id=347616388]
+visible = true
+material = SubResource("ShaderMaterial_1xjby")
+
+[node name="Left" parent="Help" index="3" unique_id=1120193469]
+offset_bottom = 10.000122
+
+[node name="Right" parent="Help" index="4" unique_id=1856337882]
+offset_right = 6.999756

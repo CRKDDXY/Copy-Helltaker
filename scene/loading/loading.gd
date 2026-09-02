@@ -17,6 +17,7 @@ func _in_loading() -> void:
 	out_helper.hide()
 	in_helper.show()
 	# 开始位移
+	_image_pos_change(Vector2(0.0, 840.0)) # 重置位置
 	image.texture = _in_full[0]
 	_tween = TweenHelper.reset(self, _tween)
 	_tween.tween_method(_image_pos_change, Vector2(0, 840), Vector2.ZERO , 0.04 * 3)

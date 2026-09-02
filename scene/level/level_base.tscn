@@ -304,7 +304,16 @@ animation = &"die"
 frame = 17
 frame_progress = 1.0
 
-[node name="TextTips" type="HBoxContainer" parent="." unique_id=19308899]
+[node name="Help" type="Control" parent="." unique_id=296868669]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="TextTips" type="HBoxContainer" parent="Help" unique_id=19308899]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -320,26 +329,17 @@ grow_vertical = 0
 theme_override_constants/separation = 120
 alignment = 1
 
-[node name="Tip" type="Label" parent="TextTips" unique_id=1409416490]
+[node name="Tip" type="Label" parent="Help/TextTips" unique_id=1409416490]
 layout_mode = 2
 theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 21
 text = "· 提示[L或者LB] ·"
 
-[node name="ReLevel" type="Label" parent="TextTips" unique_id=2038515439]
+[node name="ReLevel" type="Label" parent="Help/TextTips" unique_id=2038515439]
 layout_mode = 2
 theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 21
 text = "· 重新开始[R或者RB] ·"
-
-[node name="Help" type="Control" parent="." unique_id=296868669]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-metadata/_edit_lock_ = true
 
 [node name="BackColor" type="ColorRect" parent="Help" unique_id=118042420]
 visible = false
@@ -369,7 +369,7 @@ texture = ExtResource("19_lte33")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="TextureRect2" type="TextureRect" parent="Help" unique_id=1120193469]
+[node name="Left" type="TextureRect" parent="Help" unique_id=1120193469]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -382,7 +382,7 @@ scale = Vector2(0.98, 0.98)
 texture = ExtResource("3_sxytk")
 expand_mode = 1
 
-[node name="LastTips" type="Label" parent="Help/TextureRect2" unique_id=215749445]
+[node name="LastTips" type="Label" parent="Help/Left" unique_id=215749445]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -400,7 +400,7 @@ text = "23"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TextureRect4" type="TextureRect" parent="Help" unique_id=1856337882]
+[node name="Right" type="TextureRect" parent="Help" unique_id=1856337882]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -418,7 +418,7 @@ texture = ExtResource("3_sxytk")
 expand_mode = 1
 flip_h = true
 
-[node name="LevelIndex" type="Label" parent="Help/TextureRect4" unique_id=1430790589]
+[node name="LevelIndex" type="Label" parent="Help/Right" unique_id=1430790589]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -435,7 +435,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="SideImage" parent="Help" unique_id=1729183773 instance=ExtResource("21_une7n")]
-visible = false
 layout_mode = 1
 
 [node name="TextContent" parent="Help" unique_id=123131175 instance=ExtResource("22_dhxv1")]

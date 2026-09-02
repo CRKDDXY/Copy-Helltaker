@@ -2,10 +2,16 @@ class_name Level extends Control
 
 # 关卡统一复用脚本
 
+@export var level_index: int # 关卡编号
 @export var stoen: Dictionary # 石头纹理编码
+
+@export var help_cc: Array[CcData] # 提示部分
+@export var end_cc: Array[CcData] # 关卡完成部分
 
 @onready var tile_map: GameMap = $Shake/TileMapLayer # 地图
 @onready var pause_ui: PauseUi = $PauseUi # 暂停界面
+
+@onready var _help: HelpOrEnd = $Help
 
 # 初始的时候需要设置格子
 func _ready() -> void:
@@ -14,8 +20,10 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey:
-		if event.is_action_pressed("ui_accept"):
-			_died()
+		if event.is_action_pressed("ui_regame"): # R键盘 这里切记要禁止连着按 不然异步加载界面会出问题 加个小延迟
+			SceneHelper._reto_level(level_index)
+		elif event.is_action_pressed("ui_help"):
+			_help._normal(help_cc) # 获取提示语 -> 这里不会切换状态 依旧可以吃SET状态 -> 正好不与help下的对话冲突 且适配暂停
 
 func _died() -> void:
 	if LevelManager.game_state != LevelManager.GAME_STATE.SET:

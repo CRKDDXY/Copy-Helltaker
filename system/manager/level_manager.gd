@@ -6,12 +6,19 @@ extends Node
 enum GAME_STATE{
 	NORMAL, # 常态
 	SET, # 设置界面
-	DIE # 死亡
+	DIE, # 死亡
+	DIALOGUE # 对话
 }
 
 var game_state: GAME_STATE = GAME_STATE.NORMAL # 初始常态
+var past_state: GAME_STATE # 上一个状态
 var hero: Hero # 玩家对象 - 死亡演绎传递个位置
 
-# 用于延迟设置
+# 对外的设置方法
 func _set_game_state(state: GAME_STATE) -> void:
+	past_state = game_state
 	game_state = state
+
+# 恢复方法 -> 主要是对于暂停界面的
+func _repast_game_state() -> void:
+	game_state = past_state

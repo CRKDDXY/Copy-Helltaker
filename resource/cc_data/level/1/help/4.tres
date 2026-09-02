@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://bjoks3m7ged57"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_bwhfe"]
+[ext_resource type="Texture2D" uid="uid://c3dgjs85pmll5" path="res://asset/helltaker/texture/entity/demon/beelzebub/beel_fly.png" id="2_sibg1"]
+
+[resource]
+script = ExtResource("1_bwhfe")
+side_image = ExtResource("2_sibg1")
+talker_name = "•  别西卜, 苍蝇女王  •"
+content = "去攻略更多的恶魔,他们会给你更多提示."
+metadata/_custom_type_script = "uid://blily6d647468"
