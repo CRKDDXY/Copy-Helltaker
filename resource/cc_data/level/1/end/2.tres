@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://bxu1t0s1givbu"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_romsm"]
+[ext_resource type="Texture2D" uid="uid://b3abek2uwmxtf" path="res://asset/helltaker/texture/entity/demon/pandemonica/pand_idle.png" id="2_romsm"]
+
+[resource]
+script = ExtResource("1_romsm")
+side_image = ExtResource("2_romsm")
+talker_name = "•  潘德莫妮卡, 疲倦恶魔  •"
+content = "我的名字是潘德莫妮卡，地狱的客服.
+我能帮你些什么?"
+answer_index = 1
+selete = Array[String](["不如先和我回家，我们慢慢想.", "也许您可以试试让我为您服务?"])
+metadata/_custom_type_script = "uid://blily6d647468"

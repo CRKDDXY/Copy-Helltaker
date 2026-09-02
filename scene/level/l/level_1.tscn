@@ -5,23 +5,49 @@
 [ext_resource type="Script" uid="uid://cvasi607gl2n" path="res://scene/level/l/help.gd" id="3_p1quh"]
 [ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="3_y1ji2"]
 [ext_resource type="Resource" uid="uid://b8xt217gnotms" path="res://resource/cc_data/level/1/help/1.tres" id="4_1tgtw"]
-[ext_resource type="Shader" uid="uid://dsos2lv42e1tn" path="res://script/shader/texture_cutoff.gdshader" id="4_vtcl4"]
 [ext_resource type="Resource" uid="uid://dwykj52lqyehb" path="res://resource/cc_data/level/1/help/2.tres" id="5_5pvly"]
 [ext_resource type="Resource" uid="uid://dlx35o4uue2dx" path="res://resource/cc_data/level/1/help/3.tres" id="6_ep8ht"]
 [ext_resource type="Resource" uid="uid://bjoks3m7ged57" path="res://resource/cc_data/level/1/help/4.tres" id="7_rvkk6"]
+[ext_resource type="Resource" uid="uid://b8h501n1k1tq7" path="res://resource/cc_data/level/1/end/1.tres" id="8_rvkk6"]
+[ext_resource type="Resource" uid="uid://bxu1t0s1givbu" path="res://resource/cc_data/level/1/end/2.tres" id="9_mtn31"]
+[ext_resource type="Resource" uid="uid://t55mhebv8lo0" path="res://resource/cc_data/level/1/end/3.tres" id="10_7e560"]
+[ext_resource type="Resource" uid="uid://c5b2m6owjfw6h" path="res://resource/cc_data/level/1/end/4.tres" id="11_q65qe"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_1xjby"]
-shader = ExtResource("4_vtcl4")
+[sub_resource type="Shader" id="Shader_mtn31"]
+code = "shader_type canvas_item;
+
+uniform float reveal : hint_range(0.0, 1.0) = 0.0;
+
+void fragment() {
+    // 将 UV 原点移到中心，范围变为 -0.5 到 0.5
+    vec2 centered_uv = UV - vec2(0.5, 0.5);
+    
+    // 计算当前展开高度占整个纹理的比例
+    float half_height = reveal * 0.5;
+    
+    // 如果当前像素的纵向位置在展开范围外，则丢弃（透明）
+    if (abs(centered_uv.y) > half_height) {
+        discard;
+    }
+    
+    // 在展开范围内的像素正常采样纹理
+    COLOR = texture(TEXTURE, UV);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7e560"]
+shader = SubResource("Shader_mtn31")
 shader_parameter/reveal = 0.0
 
 [node name="Level1" unique_id=485248914 instance=ExtResource("1_yx7xd")]
 script = ExtResource("2_ab7p8")
+level_index = 1
 stoen = {
 Vector2i(6, 6): 2,
 Vector2i(8, 6): 3,
 Vector2i(9, 5): 7
 }
 help_cc = Array[ExtResource("3_y1ji2")]([ExtResource("4_1tgtw"), ExtResource("5_5pvly"), ExtResource("6_ep8ht"), ExtResource("7_rvkk6")])
+end_cc = Array[ExtResource("3_y1ji2")]([ExtResource("8_rvkk6"), ExtResource("9_mtn31"), ExtResource("10_7e560"), ExtResource("11_q65qe")])
 
 [node name="TileMapLayer" parent="Shake" parent_id_path=PackedInt32Array(704649351) index="3" unique_id=94995104]
 tile_map_data = PackedByteArray("AAALAAIAAAAAAAAAAQAJAAMAAAAAAAAAAgAIAAQAAAAAAAAAAgAKAAQAAAAAAAAAAgAMAAcAAAAAAAAAAwAHAAYAAAAAAAAABAAHAAcAAAAAAAAABAAKAAYAAAAAAAAABAAJAAcAAAAAAAAABAA=")
@@ -44,7 +70,7 @@ color = Color(0.007843138, 0.007843138, 0.105882354, 0)
 
 [node name="DialogueBack" parent="Help" index="2" unique_id=347616388]
 visible = true
-material = SubResource("ShaderMaterial_1xjby")
+material = SubResource("ShaderMaterial_7e560")
 
 [node name="Left" parent="Help" index="3" unique_id=1120193469]
 offset_bottom = 10.000122

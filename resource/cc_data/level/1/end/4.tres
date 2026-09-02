@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://c5b2m6owjfw6h"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_iovrf"]
+[ext_resource type="Texture2D" uid="uid://c3prwi6te1srv" path="res://asset/helltaker/texture/entity/demon/pandemonica/pand_flust.png" id="2_5k8m1"]
+
+[resource]
+script = ExtResource("1_iovrf")
+side_image = ExtResource("2_5k8m1")
+talker_name = "•  潘德莫妮卡, 疲倦恶魔  •"
+content = "你可真贴心啊.... 我现在很想喝一杯咖啡.
+没了咖啡，我就不是我了."
+success = true
+metadata/_custom_type_script = "uid://blily6d647468"

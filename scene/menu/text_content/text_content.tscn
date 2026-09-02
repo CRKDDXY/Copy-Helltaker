@@ -35,6 +35,7 @@
 [ext_resource type="Texture2D" uid="uid://dqhloug6phfpr" path="res://asset/helltaker/texture/ui/booper/booper0027.png" id="32_gmoeg"]
 [ext_resource type="Texture2D" uid="uid://ccjpau2ramjom" path="res://asset/helltaker/texture/ui/booper/booper0028.png" id="33_fp7qb"]
 [ext_resource type="Texture2D" uid="uid://da21reh8rmmy" path="res://asset/helltaker/texture/success0001.png" id="34_x8nlc"]
+[ext_resource type="Script" uid="uid://dnn86005u2lp1" path="res://scene/menu/other/success.gd" id="35_3jxx3"]
 [ext_resource type="Texture2D" uid="uid://cg8ok75bllifr" path="res://asset/helltaker/texture/success0002.png" id="35_qccly"]
 [ext_resource type="Texture2D" uid="uid://b1brx10pj1pd" path="res://asset/helltaker/texture/success0003.png" id="36_rhldt"]
 [ext_resource type="Texture2D" uid="uid://oisejs0p6e6s" path="res://asset/helltaker/texture/success0004.png" id="37_krf81"]
@@ -273,11 +274,11 @@ y_sort_enabled = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 6
+offset_transform_enabled = true
+script = ExtResource("35_3jxx3")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="VBoxContainer/Success" unique_id=126484499]
-z_index = -1
-y_sort_enabled = true
-position = Vector2(0, -7)
+position = Vector2(0, -406)
 scale = Vector2(0.67, 0.67)
 sprite_frames = SubResource("SpriteFrames_tvk1c")
 animation = &"success"

@@ -7,15 +7,26 @@ class_name TextContent extends Control
 @onready var selete_buttons: SeleteButtons = $VBoxContainer/SeleteButtons # 选项
 @onready var level_selete: LevelSelete = $VBoxContainer/LevelSelete # 关卡选项
 @onready var anima_tip: Control = $VBoxContainer/AnimaTip # 对话提示标
+@onready var success: SuccessAnima = $VBoxContainer/Success # 成功
 
 @onready var cg: CG = $Cg # cg
 
+var _tween: Tween # 补间
+
 # 刷新对话内容
-func _update_size_and_sentence(cc: CcData) -> void:
+func _update_size_and_sentence(cc: CcData, end: int = 1) -> void:
+	# 名称部分
 	CcBus.talker_name_change.emit(cc.talker_name)
-	CcBus.next_sentence.emit(cc.content)
-	#if cc.hide_back:
-		#background.hide()
+
+	# 选项部分
+	if cc.selete.size() == 0:
+		selete_buttons.hide()
+		CcBus.next_sentence.emit(cc.content)
+	else:
+		# 给与选项
+		_into_selete(cc.selete)
+
+	# 立绘部分
 	if cc.is_appear:
 		SideImageBus.side_image_appear.emit(cc.side_image)
 	else:
@@ -27,3 +38,33 @@ func _update_size_and_sentence(cc: CcData) -> void:
 		cg._appear(cc.cg_image, cc.cg_back) # 显示
 	else:
 		cg.hide()
+
+	# 成功的小动画
+	if end == 0:
+		anima_tip.hide()
+		success._anima_play()
+	else:
+		success.hide()
+
+# 展示功能选项按钮
+func _into_selete(selete: Array[String]) -> void:
+	_name.show()
+	_content.show()
+	selete_buttons.show()
+	anima_tip.show()
+	# 要对选项进行初始化
+	selete_buttons._init_config(selete.size(), selete)
+	_content.text += "\n\n\n\n\n\n\n\n\n\n\n"
+	selete_buttons.offset_transform_position = Vector2.ZERO
+	selete_buttons.show()
+	_tween = TweenHelper.reset(self, _tween)
+	_tween.tween_property(selete_buttons, "offset_transform_position", Vector2(0, -280), 0.2)
+	_tween.tween_callback(func(): selete_buttons._button_update(0)).set_delay(0.05)
+
+# 判定是否在选项状态中 这里会让出一次来自空格的确认
+func _in_selete() -> bool:
+	return selete_buttons.visible
+
+# 获取选中的选项下标
+func _get_selete_index() -> int:
+	return selete_buttons.index

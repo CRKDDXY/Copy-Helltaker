@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://t55mhebv8lo0"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_eggfs"]
+[ext_resource type="Texture2D" uid="uid://b3abek2uwmxtf" path="res://asset/helltaker/texture/entity/demon/pandemonica/pand_idle.png" id="2_eggfs"]
+
+[resource]
+script = ExtResource("1_eggfs")
+side_image = ExtResource("2_eggfs")
+talker_name = "•  潘德莫妮卡, 疲倦恶魔  •"
+content = "你可以活着离开地狱? 白日梦."
+error = true
+metadata/_custom_type_script = "uid://blily6d647468"

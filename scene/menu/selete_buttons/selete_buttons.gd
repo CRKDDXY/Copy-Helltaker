@@ -52,7 +52,7 @@ func _button_update(dir: int) -> void:
 	# 大小有一定渐变效果
 	_tween = TweenHelper.reset(self, _tween)
 	_tween.tween_property(old_selete, "scale", Vector2.ONE, 0.1)
-	_tween.parallel().tween_property(new_selete, "scale", Vector2.ONE * 1.08, 0.1)
+	_tween.parallel().tween_property(new_selete, "scale", Vector2.ONE * 1.06, 0.1)
 
 # 重置某条选项
 func _un_selete(i: int) -> TextureRect:

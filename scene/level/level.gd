@@ -17,14 +17,18 @@ class_name Level extends Control
 func _ready() -> void:
 	LevelManager.game_state = LevelManager.GAME_STATE.NORMAL # 重置状态
 	tile_map._set_box_type.call_deferred(stoen) # 修改石头纹理
+	LevelBus.level_pass.connect(func(): _help._normal.call_deferred(end_cc)) # 跳过本关
+	
+	LevelManager.level_index = level_index # 设置对应关卡编号 判定选项的时候会用到
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey:
 		if event.is_action_pressed("ui_regame"): # R键盘 这里切记要禁止连着按 不然异步加载界面会出问题 加个小延迟
-			SceneHelper._reto_level(level_index)
+			SceneHelper._reto_level(level_index) # 重新开始本局
 		elif event.is_action_pressed("ui_help"):
 			_help._normal(help_cc) # 获取提示语 -> 这里不会切换状态 依旧可以吃SET状态 -> 正好不与help下的对话冲突 且适配暂停
 
+# 死亡
 func _died() -> void:
 	if LevelManager.game_state != LevelManager.GAME_STATE.SET:
 		LevelBus.hero_died.emit(LevelManager.hero.position)

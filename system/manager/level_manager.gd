@@ -10,6 +10,7 @@ enum GAME_STATE{
 	DIALOGUE # 对话
 }
 
+var level_index: int # 关卡编号
 var game_state: GAME_STATE = GAME_STATE.NORMAL # 初始常态
 var past_state: GAME_STATE # 上一个状态
 var hero: Hero # 玩家对象 - 死亡演绎传递个位置
@@ -22,3 +23,16 @@ func _set_game_state(state: GAME_STATE) -> void:
 # 恢复方法 -> 主要是对于暂停界面的
 func _repast_game_state() -> void:
 	game_state = past_state
+
+# 选项对照表 (关卡 当前选中的下标)
+func _selete_answer_judge(ui : HelpOrEnd ,selete_index: int) -> void:
+	match level_index:
+		1: 
+			if selete_index == 0: ui._set_state(false)
+			else: ui._set_state(true) # 其他后续/成功后续
+
+# 获取死亡演绎界面的提示文本
+func _get_bad_end_tip() -> String:
+	match level_index:
+		1: return "她用双手摸着你的脸,然后扭断了你的脖子."
+		_: return "?"

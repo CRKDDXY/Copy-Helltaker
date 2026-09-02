@@ -30,6 +30,7 @@ var _this_menu_end: bool = false # 此菜单结束
 
 # 一些'神奇'的硬编码
 func _ready() -> void:
+	LevelBus.choose_level_first.connect(_selete_choosed) # 选择了关卡1
 	_in_game()
 	if ProgressManager.first_entered_game:
 		_this_time_content = [preload("res://resource/cc_data/menu/first_entered_game/first_entered_game.tres")]
@@ -134,15 +135,24 @@ func _into_new_game() -> void:
 		_update_size_and_sentence(_this_time_content.pop_front())
 	else:
 		_this_menu_end = true
-		SceneManager.change_scene_async("res://scene/level/l/level_1.tscn", true)
+		SceneHelper._reto_level(1) # 向关卡1跳转
 
 # 选择了某个选项
 func _selete_choosed() -> void:
-	match selete_buttons.index:
+	var index: int = selete_buttons.index
+	if _in_level:
+		index = 0
+	match index:
 		0: # 进入新游戏 -> 单向一次性的
-			_this_time_content = new_game_ccdata
+			_this_time_content = new_game_ccdata # 对话数据类
 			_in_new_game = true
+			_in_level = false
+			# 注意此处一坨
+			_name.show()
+			_content.show()
 			selete_buttons.hide() # 选项条隐藏掉
+			anima_tip.show() # 对话提示开启
+			level_selete.hide() # 关卡选择关闭
 			_into_new_game() # 直接向对话跳转
 		1: # 选择章节
 			# 前面的都需要hide掉 防止占位

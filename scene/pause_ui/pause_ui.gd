@@ -39,6 +39,7 @@ func _input(event: InputEvent) -> void:
 				visible = !visible
 
 # 找下一个正确的选项位置
+# 在对话状态下不能选中 1 - 跳过本关
 func _look_for_next_selete(dir: int) -> int:
 	index += dir
 	
@@ -49,15 +50,22 @@ func _look_for_next_selete(dir: int) -> int:
 		index = 0
 	
 	if seletes.get_child(index) is HBoxContainer:
+		if LevelManager.past_state == LevelManager.GAME_STATE.DIALOGUE and index == 1:
+			return _look_for_next_selete(dir)
 		return index
 	else:
 		return _look_for_next_selete(dir)
 
 # 切换选中
-func _change(dir: int) -> void:
+func _change(dir: int, reset: bool = false) -> void:
 	var old_index: int = index # 记录旧对象
 	var old_selete: HBoxContainer = _release(index) # 释放旧的
-	var new_selete: HBoxContainer = _selete(_look_for_next_selete(dir)) # 选中新的 -> 方法内会修改 index 所以先调用原本的index方法为先
+	var new_selete: HBoxContainer # 新选中
+	if reset:
+		index = 0
+		new_selete = _selete(0)
+	else:
+		new_selete = _selete(_look_for_next_selete(dir)) # 选中新的 -> 方法内会修改 index 所以先调用原本的index方法为先
 	_tween = TweenHelper.reset(self, _tween)
 	# 这里很快 但并不是直接设置为目标值 大概有一两帧收扩的样子 所以还是用补间去实现
 	_tween.tween_method(_change_separation.bind(old_selete), _get_selete_sep(old_index), _get_un_selete_sep(old_index), 0.01)
@@ -140,6 +148,9 @@ func _change_value(dir: int) -> void:
 func _ui_accept() -> void:
 	match index:
 		0: hide()
+		1: 
+			hide()
+			LevelBus.level_pass.emit() # 跳过本关
 		6: 
 			hide() # 解除暂停
 			SceneManager.change_scene_async("res://scene/menu/menu.tscn", true)
@@ -147,6 +158,8 @@ func _ui_accept() -> void:
 # 自身隐藏
 func _active_change() -> void:
 	if visible:
+		# 重置选中选项1
+		_change(0, true)
 		get_tree().paused = true # 开始暂停
 		LevelManager.call_deferred("_set_game_state", LevelManager.GAME_STATE.SET)
 	else:

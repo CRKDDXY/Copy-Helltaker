@@ -16,27 +16,65 @@ var shader: ShaderMaterial
 
 @onready var down_tips: HBoxContainer = $TextTips # 提示语
 
+# 状态位
+enum Answer{
+	NULL,
+	SUCCESS,
+	ERROR
+}
+var state: Answer = Answer.NULL # 选项后的状态 -> 触发选项后一般是死了或者结束 会向特殊状态跳转
+
 var this_c: Array[CcData] # 本次对话的数据
 var state_helper: bool = false # 状态辅助
 var _tween: Tween # 通用补间
 
 func _ready() -> void:
+	dialogue_back.material = dialogue_back.material.duplicate(true) # 深拷贝一次 让资源单一化 防止重置场景吃到之前的设置
 	shader = dialogue_back.material # 获取背景板的shader
+	# 成功结局
+	LevelBus.true_end.connect(_end)
 
+# 关卡内控制下一句的
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey:
 		if event.is_action_pressed("ui_accept"):
-			_next_c(this_c.pop_front())
+			if text_content._in_selete() == false: # 保证在对话状态内 -> 增加对对话选项的判定
+				_next_c(this_c.pop_front())
+			else: # 给与选项一次接收输入的机会 -> 这里会返回一个全局标志位
+				LevelManager._selete_answer_judge(self, text_content._get_selete_index()) # -> 进去过后会修改 state
+				_next_c(this_c.pop_front())
+
+# 选项过后对标志位的修改
+func _set_state(answer: bool) -> void:
+	if answer:
+		state = Answer.SUCCESS
+	else:
+		state = Answer.ERROR
 
 # 下一句对话
 func _next_c(c: CcData) -> void:
-	if LevelManager.game_state == LevelManager.GAME_STATE.DIALOGUE:
-		if c:
-			text_content._update_size_and_sentence(c) # 二次调用 但是本场景上也要留接口
-		else:
-			# 穿了个空的 结束对话部分 -> 这里有特殊条件
+	if LevelManager.game_state == LevelManager.GAME_STATE.DIALOGUE: # 首先判定全局状态是否在对话中
+		if c: # 其次判定是否带有数据
+			if state != Answer.NULL:
+				if state == Answer.SUCCESS and c.error: # 成功状态 但是 是错误结局的
+					_next_c(this_c.pop_front())
+					return
+				elif state == Answer.ERROR and c.success: # 错误状态 但是 是成功结局的
+					_next_c(this_c.pop_front())
+					return
+			text_content._update_size_and_sentence(c, this_c.size()) # 二次调用 但是本场景上也要留接口
+		else: # 为空
+			# 穿了个空的 结束对话部分 -> 这里有特殊条件判定 也就是最后一句话过后
 			if state_helper:
-				_end()
+				state_helper = false
+				if state != Answer.NULL:
+					if state == Answer.ERROR:
+						LevelBus.bad_end.emit(LevelManager._get_bad_end_tip()) # 调死亡演绎
+					else:
+						# 成功部分 -> 这里直接全局状态为最终状态 阻止后续输入直到关卡跳转重置
+						LevelBus.true_end.emit() # 调用最后成功的演绎效果
+				else:
+					_end() # 向正常游戏状态返回 -> 这里一般是提示对话的结束才会调用
 
 func _normal(cs: Array[CcData]) -> void:
 	if LevelManager.game_state == LevelManager.GAME_STATE.DIALOGUE: # 防止多次
@@ -46,8 +84,8 @@ func _normal(cs: Array[CcData]) -> void:
 	this_c = cs.duplicate(true) # 储存本次对话的数据 深拷贝一个 提示一局可以用多次
 	side_image.modulate.a = 1.0
 	_tween = TweenHelper.reset(self, _tween)
-	_tween.tween_property(left, "position", Vector2(-241.0, 589.0), 0.25)
-	_tween.parallel().tween_property(right, "position", Vector2(1196.0, 589.0), 0.25)
+	_tween.tween_property(left, "position", Vector2(-241.0, 589.0), 0.25).set_ease(Tween.EASE_OUT)
+	_tween.parallel().tween_property(right, "position", Vector2(1196.0, 589.0), 0.25).set_ease(Tween.EASE_OUT)
 	_tween.parallel().tween_property(backcolor, "color:a", 1.0, 0.25)
 	_tween.parallel().tween_method(_dialogue_shader_set, 0.0, 1.0, 0.3).set_ease(Tween.EASE_OUT) # 比左右装饰略慢
 	_tween.parallel().tween_callback(_next_c.bind(this_c.pop_front())).set_delay(0.25) # 设置一个小延迟
@@ -57,10 +95,9 @@ func _normal(cs: Array[CcData]) -> void:
 
 # 帮助对话结束 或者 关卡以成功的方式结束
 func _end() -> void:
-	state_helper = false
 	_tween = TweenHelper.reset(self, _tween)
-	_tween.tween_property(left, "position", Vector2(0.0, 262.16), 0.25)
-	_tween.parallel().tween_property(right, "position", Vector2(955.16, 262.16), 0.25)
+	_tween.tween_property(left, "position", Vector2(0.0, 262.16), 0.25).set_ease(Tween.EASE_IN)
+	_tween.parallel().tween_property(right, "position", Vector2(955.16, 262.16), 0.25).set_ease(Tween.EASE_IN)
 	_tween.parallel().tween_property(backcolor, "color:a", 0.0, 0.25)
 	_tween.parallel().tween_method(_dialogue_shader_set, 1.0, 0.0, 0.3).set_ease(Tween.EASE_OUT) # 比左右装饰略慢
 	_tween.parallel().tween_property(side_image, "modulate:a", 0.0, 0.125)

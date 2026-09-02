@@ -7,7 +7,7 @@ class_name LevelSelete extends Control
 
 var index: int = 0 # 从正确的格子开始
 var titles: Array[String] = [
-	"", # 占位
+	"", # 占位 0
 	"第一章 - 疲倦恶魔",
 	"第二章 - 魅魔",
 	"第三章 - 三头犬",
@@ -18,7 +18,7 @@ var titles: Array[String] = [
 	"第八章 - 地狱CEO",
 	"第九章 - 审判",
 	"第十章 - 结局",
-	"", # 占位
+	"", # 占位 11
 	"奖励章 - 地狱考试王"
 ]
 
@@ -36,6 +36,18 @@ func _input(event: InputEvent) -> void:
 			_change_selete(-1)
 		elif event.is_action_pressed("ui_right"):
 			_change_selete(1)
+		elif event.is_action_pressed("ui_accept"):
+			_working = false
+			# 跳转的时候注意减去占位的
+			if index < 11:
+				if index == 1:
+					await get_tree().process_frame # 因为menu里面会直接调用对话 所以和这个空格输入隔开
+					LevelBus.choose_level_first.emit() # 这里进去会调一段对话
+				else:
+					SceneHelper._reto_level(index)
+			elif index == 12:
+				SceneHelper._reto_level(index - 1)
+				
 
 # 重置到选中第一个
 func _reset() -> void:
