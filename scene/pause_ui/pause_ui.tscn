@@ -16,7 +16,6 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_srt8n")
 metadata/_edit_lock_ = true
-metadata/_edit_vertical_guides_ = [480.0, 458.0]
 
 [node name="Blackground" type="ColorRect" parent="." unique_id=1810941075]
 layout_mode = 1

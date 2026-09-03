@@ -77,3 +77,6 @@ offset_bottom = 10.000122
 
 [node name="Right" parent="Help" index="4" unique_id=1856337882]
 offset_right = 6.999756
+
+[node name="PauseUi" parent="." index="3" unique_id=2126577789]
+metadata/_edit_vertical_guides_ = [480.0, 458.0]

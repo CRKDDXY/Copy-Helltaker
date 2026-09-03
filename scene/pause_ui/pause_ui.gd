@@ -35,7 +35,8 @@ func _input(event: InputEvent) -> void:
 			elif event.is_action_pressed("ui_accept"): # 确认
 				_ui_accept()
 		if event.is_action_pressed("ui_cancel"): # 显隐修改
-			if LevelManager.game_state != LevelManager.GAME_STATE.DIE: # 死亡状态下不可以暂停
+			# 死亡/跳关状态下不可以暂停
+			if LevelManager.game_state != LevelManager.GAME_STATE.DIE and LevelManager.game_state != LevelManager.GAME_STATE.TONEXT:
 				visible = !visible
 
 # 找下一个正确的选项位置

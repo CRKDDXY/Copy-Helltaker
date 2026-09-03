@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cidewdkuopm0g" path="res://scene/entity/hero/hero.tscn" id="1_eftkh"]
 [ext_resource type="Texture2D" uid="uid://dqtoxuc051mip" path="res://asset/helltaker/texture/entity/demon/pandemonica/pandemonica_finalModel0001.png" id="2_nk7bb"]
+[ext_resource type="Shader" uid="uid://brqr6hwvjvi4l" path="res://script/shader/white.gdshader" id="2_opvmm"]
 [ext_resource type="Texture2D" uid="uid://bf4s257ixif4w" path="res://asset/helltaker/texture/entity/demon/pandemonica/pandemonica_finalModel0002.png" id="3_hqhdw"]
 [ext_resource type="Texture2D" uid="uid://cooso4doxbrec" path="res://asset/helltaker/texture/entity/demon/pandemonica/pandemonica_finalModel0003.png" id="4_uyo8w"]
 [ext_resource type="Texture2D" uid="uid://k2apm3sms1ld" path="res://asset/helltaker/texture/entity/demon/pandemonica/pandemonica_finalModel0004.png" id="5_opvmm"]
@@ -14,6 +15,11 @@
 [ext_resource type="Texture2D" uid="uid://3757n3kp6owk" path="res://asset/helltaker/texture/entity/demon/pandemonica/pandemonica_finalModel0011.png" id="12_s0vy1"]
 [ext_resource type="Texture2D" uid="uid://dij5snfycmrra" path="res://asset/helltaker/texture/entity/demon/pandemonica/pandemonica_finalModel0012.png" id="13_epfx3"]
 [ext_resource type="Texture2D" uid="uid://yl7fdo55y7k5" path="res://asset/helltaker/texture/lovesign.png" id="14_hqhdw"]
+[ext_resource type="PackedScene" uid="uid://blffmbtvjxckx" path="res://scene/level/true_end/true_end.tscn" id="15_uyo8w"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uyo8w"]
+shader = ExtResource("2_opvmm")
+shader_parameter/white_blend = 1.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_eftkh"]
 animations = [{
@@ -101,6 +107,7 @@ _data = {
 script = null
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1951267461]
+material = SubResource("ShaderMaterial_uyo8w")
 position = Vector2(0, -32.307693)
 sprite_frames = SubResource("SpriteFrames_eftkh")
 frame_progress = 0.5528757
@@ -112,3 +119,17 @@ texture = ExtResource("14_hqhdw")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="2" unique_id=1647126841]
 libraries/ = SubResource("AnimationLibrary_opvmm")
 autoplay = &"LoveSign"
+
+[node name="TrueEnd" parent="." index="3" unique_id=1046896384 node_paths=PackedStringArray("anima", "love_sign") instance=ExtResource("15_uyo8w")]
+layout_mode = 1
+offset_right = 0.0
+offset_bottom = 0.0
+anima = NodePath("../AnimatedSprite2D")
+love_sign = NodePath("../Lovesign")
+
+[node name="AnimatedSprite2D" parent="TrueEnd" index="0" unique_id=773025855]
+position = Vector2(1.5384612, -18.461548)
+scale = Vector2(1.179, 1.179)
+frame = 14
+
+[editable path="TrueEnd"]

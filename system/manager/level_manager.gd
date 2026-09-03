@@ -7,7 +7,8 @@ enum GAME_STATE{
 	NORMAL, # 常态
 	SET, # 设置界面
 	DIE, # 死亡
-	DIALOGUE # 对话
+	DIALOGUE, # 对话
+	TONEXT # 跳关状态/占位 - 不接收任何输入
 }
 
 var level_index: int # 关卡编号
