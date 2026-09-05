@@ -31,8 +31,6 @@ var _tween: Tween # 通用补间
 func _ready() -> void:
 	dialogue_back.material = dialogue_back.material.duplicate(true) # 深拷贝一次 让资源单一化 防止重置场景吃到之前的设置
 	shader = dialogue_back.material # 获取背景板的shader
-	# 成功结局
-	LevelBus.true_end.connect(_end)
 
 # 关卡内控制下一句的
 func _input(event: InputEvent) -> void:
@@ -72,6 +70,7 @@ func _next_c(c: CcData) -> void:
 						LevelBus.bad_end.emit(LevelManager._get_bad_end_tip()) # 调死亡演绎
 					else:
 						# 成功部分 -> 这里直接全局状态为最终状态 阻止后续输入直到关卡跳转重置
+						await _end()
 						LevelBus.true_end.emit() # 调用最后成功的演绎效果
 				else:
 					_end() # 向正常游戏状态返回 -> 这里一般是提示对话的结束才会调用
@@ -103,8 +102,8 @@ func _end() -> void:
 	_tween.parallel().tween_property(side_image, "modulate:a", 0.0, 0.125)
 	_tween.parallel().tween_callback(text_content.hide).set_delay(0.1)
 	_tween.parallel().tween_callback(func(): down_tips.modulate.a = 1.0).set_delay(0.3) # 下方文本显示
-	await _tween.finished
-	_next_c(preload("res://resource/cc_data/menu/return_from_level/pp.tres"))
+	await _tween.finished # 此等待触发说明对话部分收起结束
+	_next_c(preload("res://resource/cc_data/menu/return_from_level/pp.tres")) # 占位数据
 	LevelManager._set_game_state(LevelManager.GAME_STATE.NORMAL) # 恢复为正常状态
 
 # 背景板画面大小控制

@@ -67,7 +67,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"love",
-"speed": 20.0
+"speed": 10.0
 }]
 
 [node name="TrueEnd" type="Control" unique_id=1046896384]
@@ -83,6 +83,14 @@ grow_vertical = 2
 script = ExtResource("1_pkd88")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=773025855]
+z_index = 1
 scale = Vector2(1.48, 1.48)
 sprite_frames = SubResource("SpriteFrames_swgvu")
 animation = &"love"
+
+[node name="Timer" type="Timer" parent="." unique_id=503023153]
+one_shot = true
+ignore_time_scale = true
+
+[connection signal="frame_changed" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_frame_changed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

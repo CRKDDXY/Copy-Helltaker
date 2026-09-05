@@ -19,7 +19,7 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_uyo8w"]
 shader = ExtResource("2_opvmm")
-shader_parameter/white_blend = 1.0
+shader_parameter/white_blend = 0.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_eftkh"]
 animations = [{
@@ -121,15 +121,16 @@ libraries/ = SubResource("AnimationLibrary_opvmm")
 autoplay = &"LoveSign"
 
 [node name="TrueEnd" parent="." index="3" unique_id=1046896384 node_paths=PackedStringArray("anima", "love_sign") instance=ExtResource("15_uyo8w")]
+visible = false
 layout_mode = 1
+offset_top = -24.615383
 offset_right = 0.0
-offset_bottom = 0.0
+offset_bottom = -24.615383
 anima = NodePath("../AnimatedSprite2D")
 love_sign = NodePath("../Lovesign")
 
 [node name="AnimatedSprite2D" parent="TrueEnd" index="0" unique_id=773025855]
-position = Vector2(1.5384612, -18.461548)
-scale = Vector2(1.179, 1.179)
-frame = 14
+visible = false
+metadata/_edit_lock_ = true
 
 [editable path="TrueEnd"]
