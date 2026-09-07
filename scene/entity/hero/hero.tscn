@@ -141,7 +141,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"win",
-"speed": 15.0
+"speed": 30.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -177,10 +177,43 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("1_xkq87")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_3prru")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_8owdf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_825yf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_y3cy1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_sn0yh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ubv77")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_kopg2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_8v6kp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ufnky")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_fhrhq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_rtdhr")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"win_put_hand",
-"speed": 5.0
+"speed": 60.0
 }]
 
 [node name="Hero" type="TextureRect" unique_id=1567448690]
@@ -189,6 +222,7 @@ script = ExtResource("1_lhnaq")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1951267461]
 sprite_frames = SubResource("SpriteFrames_swgvu")
-animation = &"idle"
+animation = &"win_put_hand"
 autoplay = "idle"
-frame_progress = 0.18870439
+frame = 11
+frame_progress = 1.0

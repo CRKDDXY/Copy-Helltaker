@@ -7,4 +7,8 @@ signal choose_level_first() # 关卡选择的时候选择了第一关
 signal hero_died(hero_pos: Vector2)
 signal level_pass() # 设置界面 - 跳过本关
 signal bad_end(tip_content: String) # 选错选项 演绎匕首刺穿心脏的CG
-signal true_end() # 正确结局
+
+signal true_end() # 正确结局 -> 举手
+signal true_end_shake() # 复用地刺震动
+# 动作衔接部分
+signal true_stage_change(value: int) # 放手

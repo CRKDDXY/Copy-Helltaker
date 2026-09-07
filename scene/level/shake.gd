@@ -10,7 +10,7 @@ signal out_shake()
 @export var shake_intensity: Vector2 = Vector2.ONE  # 震动强度（像素）
 @export var _is_shaking: bool = false
 
-# 总共震动的帧数
+# 总共震动的帧数 -> 这种是踩到地刺了或者收录动画的震动
 var total_shake_delta: int = 0
 const HEART: int = 60 # 受伤的时候 会震动的帧数
 
@@ -19,7 +19,8 @@ const HEART: int = 60 # 受伤的时候 会震动的帧数
 var _frame_count: int = 0
 
 func _ready() -> void:
-	LevelBus.hero_died.connect(
+	LevelBus.true_end_shake.connect(func(): total_shake_delta = HEART) # 震动
+	LevelBus.hero_died.connect( # 玩家死亡的震动
 		func(_h: Vector2):
 			shake_intensity = Vector2(4, 2) # 震动强度比踩到地刺强烈
 			_is_shaking = true

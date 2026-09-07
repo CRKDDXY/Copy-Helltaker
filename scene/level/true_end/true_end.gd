@@ -26,7 +26,8 @@ func _start() -> void:
 	# 先是星星靠近和本体变白
 	_spawn_stars()
 	_tween = TweenHelper.reset(self, _tween)
-	_tween.tween_method(_gradually_white, 0.0, 1.0, 0.015 * 20 + 0.6) # 时间上保证需要比星星更慢
+	_tween.tween_method(_gradually_white, 0.0, 1.0, 0.015 * 20 + 0.4) # 时间上保证需要比星星更慢
+	_tween.tween_interval(0.2) # 显示白色短暂的时间
 	await _tween.finished
 	self_anima.show()
 	self_anima.play("love")
@@ -60,9 +61,11 @@ func _gradually_white(value: float) -> void:
 
 # 播放的帧数变化
 func _on_animated_sprite_2d_frame_changed() -> void:
-	if self_anima.frame == 6:
+	if self_anima.frame == 2: # 提前一个动画帧开始震动
+		LevelBus.true_end_shake.emit()
+	if self_anima.frame == 3:
 		$Timer.start()
-		Engine.time_scale = 0.5 # 设置游戏速率减速
+		Engine.time_scale = 0.3 # 设置游戏速率减速
 
 # 接触慢速运行并且同时添加向四周发散的纹理效果
 func _on_timer_timeout() -> void:
@@ -92,13 +95,27 @@ func _spawn_loves_and_starts() -> void:
 		var radius: float = randf_range(160, 350)
 		var direction: Vector2 = Vector2(cos(angle), sin(angle)) # 移动方向
 		# 启动时间也是对轴的一部分
-		# 第一段突然出现的移动
-		t_tween.tween_property(t, "position", direction * radius * 0.9, 0.11).set_ease(Tween.EASE_OUT) # 向外扩散
-		t_tween.parallel().tween_property(t, 'modulate:a', randf_range(0.6, 0.8), 0.1) # 给与一个时间显示 -> 这里会直接过滤掉一部分移动 直接从外圆环出现
 		
+		# 第一段突然出现的移动
+		t.position = direction * radius * 0.95 # 直接设置
+		if i == 0:
+			LevelBus.true_stage_change.emit(1)
+			t_tween.tween_interval(0.7) # 添加一个前置延迟 保证动画手部落下的时候能和后续绽放对上轴
+		
+		
+		t_tween.tween_property(t, 'modulate:a', randf_range(0.6, 0.8), 0.1) # 给与一个时间显示 -> 这里会直接过滤掉一部分移动 直接从外圆环出现
 		# 第二段特别慢的缓动
 		t_tween.tween_property(t, "position", direction * radius, 1.5).set_ease(Tween.EASE_OUT) # 向外扩散
-		t_tween.parallel().tween_property(t, 'modulate:a', 0.0, 0.1).set_delay(1.65)
-		t_tween.tween_callback(func(): t.queue_free()) # 回调中释放
+		t_tween.parallel().tween_property(t, 'modulate:a', 0.0, 0.1).set_delay(1.60)
 		
+		if i == 0:
+			t_tween.parallel().tween_callback(func(): LevelBus.true_stage_change.emit(2)).set_delay(0.4) # 延迟插手
+		
+		t_tween.tween_callback(func(): t.queue_free()) # 回调中释放
 		await get_tree().create_timer(0.005).timeout # 添加一个极短的时间差营造出星星远远不断而不是同时向中心移动
+	
+	# 最后保持大笑
+	await get_tree().create_timer(1.4).timeout
+	LevelBus.true_stage_change.emit(3)
+	await get_tree().create_timer(0.5).timeout
+	SceneManager.change_scene_async("res://scene/menu/menu.tscn", true)
