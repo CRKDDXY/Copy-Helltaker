@@ -282,6 +282,7 @@ frame = 17
 frame_progress = 1.0
 
 [node name="Help" type="Control" parent="." unique_id=296868669]
+process_mode = 3
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -419,6 +420,7 @@ visible = false
 layout_mode = 1
 
 [node name="BadEnd" parent="." unique_id=842050136 instance=ExtResource("34_iypv0")]
+process_mode = 3
 visible = false
 layout_mode = 1
 

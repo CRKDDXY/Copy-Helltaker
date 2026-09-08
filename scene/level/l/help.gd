@@ -18,9 +18,9 @@ var shader: ShaderMaterial
 
 # 状态位
 enum Answer{
-	NULL,
-	SUCCESS,
-	ERROR
+	NULL, # 0
+	SUCCESS, # 1
+	ERROR # 2
 }
 var state: Answer = Answer.NULL # 选项后的状态 -> 触发选项后一般是死了或者结束 会向特殊状态跳转
 
@@ -60,7 +60,7 @@ func _next_c(c: CcData) -> void:
 				elif state == Answer.ERROR and c.success: # 错误状态 但是 是成功结局的
 					_next_c(this_c.pop_front())
 					return
-			text_content._update_size_and_sentence(c, this_c.size()) # 二次调用 但是本场景上也要留接口
+			text_content._update_size_and_sentence(c, state) # 二次调用 但是本场景上也要留接口
 		else: # 为空
 			# 穿了个空的 结束对话部分 -> 这里有特殊条件判定 也就是最后一句话过后
 			if state_helper:

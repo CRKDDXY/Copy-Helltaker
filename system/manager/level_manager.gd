@@ -12,7 +12,17 @@ enum GAME_STATE{
 }
 
 var level_index: int # 关卡编号
-var game_state: GAME_STATE = GAME_STATE.NORMAL # 初始常态
+
+# 状态全局控制 从单个状态控制里面提炼出来
+var game_state: GAME_STATE = GAME_STATE.NORMAL: # 初始常态
+	set(value):
+		game_state = value
+		if game_state == GAME_STATE.SET or game_state == GAME_STATE.DIALOGUE:
+			get_tree().paused = true
+		else:
+			get_tree().paused = false
+
+
 var past_state: GAME_STATE # 上一个状态
 var hero: Hero # 玩家对象 - 死亡演绎传递个位置
 

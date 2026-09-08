@@ -117,5 +117,5 @@ func _spawn_loves_and_starts() -> void:
 	# 最后保持大笑
 	await get_tree().create_timer(1.4).timeout
 	LevelBus.true_stage_change.emit(3)
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.6).timeout
 	SceneManager.change_scene_async("res://scene/menu/menu.tscn", true)

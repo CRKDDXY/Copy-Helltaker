@@ -27,6 +27,7 @@
 [ext_resource type="Texture2D" uid="uid://blm3v5ctxrb1" path="res://asset/helltaker/texture/ui/loading/transition0028.png" id="28_8c15x"]
 
 [node name="Loading" type="CanvasLayer" unique_id=165244382]
+process_mode = 3
 layer = 10086
 script = ExtResource("1_02n5o")
 _in_full = Array[Texture]([ExtResource("3_05373"), ExtResource("7_p77bk"), ExtResource("8_0cevm"), ExtResource("9_gj8qo"), ExtResource("10_05h7f"), ExtResource("11_1ilpc"), ExtResource("12_ujpdj"), ExtResource("13_vafra"), ExtResource("14_lov7k"), ExtResource("15_pycl4"), ExtResource("16_nbohy"), ExtResource("17_n8xjr"), ExtResource("18_kgsrj"), ExtResource("19_qhxsj"), ExtResource("20_ofqfv"), ExtResource("21_ukvt8")])

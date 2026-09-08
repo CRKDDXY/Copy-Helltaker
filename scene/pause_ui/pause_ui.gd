@@ -37,7 +37,7 @@ func _input(event: InputEvent) -> void:
 		if event.is_action_pressed("ui_cancel"): # 显隐修改
 			# 死亡/跳关状态下不可以暂停
 			if LevelManager.game_state != LevelManager.GAME_STATE.DIE and LevelManager.game_state != LevelManager.GAME_STATE.TONEXT:
-				visible = !visible
+				visible = !visible # 触发可视变化
 
 # 找下一个正确的选项位置
 # 在对话状态下不能选中 1 - 跳过本关
@@ -161,8 +161,6 @@ func _active_change() -> void:
 	if visible:
 		# 重置选中选项1
 		_change(0, true)
-		get_tree().paused = true # 开始暂停
 		LevelManager.call_deferred("_set_game_state", LevelManager.GAME_STATE.SET)
 	else:
-		get_tree().paused = false # 解除暂停
 		LevelManager.call_deferred("_repast_game_state")

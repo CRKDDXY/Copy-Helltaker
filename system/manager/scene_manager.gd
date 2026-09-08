@@ -22,6 +22,7 @@ func _load_finish(scene: PackedScene) -> void:
 
 # 切换场景
 func change_scene_async(goal_scene_path: String, need_loading: bool = false):
+	LevelManager.game_state = LevelManager.GAME_STATE.NORMAL # 重置状态 主要是解除暂停
 	# 控制场景切换的频率
 	if is_scene_changing:
 		return

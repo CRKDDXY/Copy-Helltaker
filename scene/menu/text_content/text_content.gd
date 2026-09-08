@@ -40,10 +40,11 @@ func _update_size_and_sentence(cc: CcData, end: int = 1) -> void:
 		cg.hide()
 
 	# 成功的小动画
-	if end == 0:
+	if end == 1: # Answer.SUCCESS 枚举传过来是1
 		anima_tip.hide()
 		success._anima_play()
 	else:
+		anima_tip.show()
 		success.hide()
 
 # 展示功能选项按钮
