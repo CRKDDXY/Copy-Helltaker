@@ -2,6 +2,11 @@ class_name HelpOrEnd extends Control
 
 # 提示或者结束对话界面
 
+@onready var step_number: Label = $Left/StepNumber # 剩余步数
+var _step_tween: Tween # 单独用一个补间
+
+@onready var level_tag: Label = $Right/LevelTag # 关卡罗马数字
+
 @onready var backcolor: ColorRect = $BackColor # 纯色背景板
 
 @onready var dialogue_back: TextureRect = $DialogueBack # 对话背景板
@@ -109,3 +114,17 @@ func _end() -> void:
 # 背景板画面大小控制
 func _dialogue_shader_set(value: float) -> void:
 	shader.set_shader_parameter("reveal", value)
+
+# 修改编号 每个关卡一次性的
+func _set_level_tag(tag: String) -> void:
+	level_tag.text = tag
+
+# 修改剩余步数
+func _set_step(step: int) -> void:
+	if step > 0:
+		step_number.text = str(step)
+	else:
+		step_number.text = "X"
+	_step_tween = TweenHelper.reset(self, _step_tween)
+	_step_tween.tween_property(step_number, "scale", Vector2.ONE * 1.1, 0.4)
+	_step_tween.tween_property(step_number, "scale", Vector2.ONE, 0.4)

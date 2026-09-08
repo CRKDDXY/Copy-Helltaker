@@ -12,3 +12,5 @@ signal true_end() # 正确结局 -> 举手
 signal true_end_shake() # 复用地刺震动
 # 动作衔接部分
 signal true_stage_change(value: int) # 放手
+
+signal move(dir: Vector2) # 移动 -> 由输入触发 会带动判定 四向

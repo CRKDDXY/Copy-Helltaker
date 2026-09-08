@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dpg18ulgt2etv" path="res://asset/helltaker/texture/map/hud/mainUIexport_bUI2.png" id="2_b76jg"]
 [ext_resource type="Texture2D" uid="uid://bffcit0oiah0q" path="res://asset/helltaker/texture/map/hud/mainUIexport_fUI0001.png" id="3_sxytk"]
 [ext_resource type="PackedScene" uid="uid://cs214xaybcsin" path="res://scene/level/decoration/fire/fire.tscn" id="4_baupm"]
+[ext_resource type="PackedScene" uid="uid://d3o64iywmfs7f" path="res://scene/level/decoration/air/air.tscn" id="9_iypv0"]
 [ext_resource type="PackedScene" uid="uid://cidewdkuopm0g" path="res://scene/entity/hero/hero.tscn" id="14_ekkbj"]
 [ext_resource type="PackedScene" uid="uid://txg12ve5owtb" path="res://scene/entity/enemy/skeleton/skeleton.tscn" id="15_b76jg"]
 [ext_resource type="PackedScene" uid="uid://3gihs5j14nod" path="res://scene/entity/demon/pandemonica/pandemonica.tscn" id="16_sxytk"]
@@ -40,6 +41,7 @@ scenes/1/scene = ExtResource("14_ekkbj")
 scenes/2/scene = ExtResource("15_b76jg")
 scenes/3/scene = ExtResource("16_sxytk")
 scenes/4/scene = ExtResource("17_baupm")
+scenes/5/scene = ExtResource("9_iypv0")
 
 [sub_resource type="TileSet" id="TileSet_jewbg"]
 tile_size = Vector2i(67, 67)
@@ -360,7 +362,7 @@ scale = Vector2(0.98, 0.98)
 texture = ExtResource("3_sxytk")
 expand_mode = 1
 
-[node name="LastTips" type="Label" parent="Help/Left" unique_id=215749445]
+[node name="StepNumber" type="Label" parent="Help/Left" unique_id=215749445]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -396,7 +398,7 @@ texture = ExtResource("3_sxytk")
 expand_mode = 1
 flip_h = true
 
-[node name="LevelIndex" type="Label" parent="Help/Right" unique_id=1430790589]
+[node name="LevelTag" type="Label" parent="Help/Right" unique_id=1430790589]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

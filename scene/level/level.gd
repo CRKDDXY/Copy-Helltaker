@@ -4,6 +4,8 @@ class_name Level extends Control
 
 @export var level_index: int # 关卡编号
 @export var stoen: Dictionary # 石头纹理编码
+@export var steps: int # 关卡步数
+@export var level_tag: String # 关卡罗马编号
 
 @export var help_cc: Array[CcData] # 提示部分
 @export var end_cc: Array[CcData] # 关卡完成部分
@@ -16,10 +18,15 @@ class_name Level extends Control
 # 初始的时候需要设置格子
 func _ready() -> void:
 	LevelManager.game_state = LevelManager.GAME_STATE.NORMAL # 重置状态
-	tile_map._set_box_type.call_deferred(stoen) # 修改石头纹理
-	LevelBus.level_pass.connect(func(): _help._normal.call_deferred(end_cc)) # 跳过本关
 	
+	LevelManager.game_map = tile_map # 放到全局去管理
+	tile_map._set_box_type.call_deferred(stoen) # 修改石头纹理
+	
+	LevelBus.level_pass.connect(func(): _help._normal.call_deferred(end_cc)) # 跳过本关
 	LevelManager.level_index = level_index # 设置对应关卡编号 判定选项的时候会用到
+	
+	_help._set_step.call_deferred(steps) # 设置起始步数
+	_help._set_level_tag.call_deferred(level_tag) # 设置编号
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey:

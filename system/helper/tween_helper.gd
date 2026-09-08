@@ -1,6 +1,11 @@
 extends Node
 
 # 补间辅助
+# 一些封装
+
+# 判定补间是否结束了
+func is_valid(tween: Tween) -> bool:
+	return tween and tween.is_valid()
 
 # 终止
 func kill(tween: Tween) -> void:

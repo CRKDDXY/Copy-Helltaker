@@ -24,6 +24,8 @@ var game_state: GAME_STATE = GAME_STATE.NORMAL: # 初始常态
 
 
 var past_state: GAME_STATE # 上一个状态
+
+var game_map: GameMap # 地图
 var hero: Hero # 玩家对象 - 死亡演绎传递个位置
 
 # 对外的设置方法
@@ -47,3 +49,7 @@ func _get_bad_end_tip() -> String:
 	match level_index:
 		1: return "她用双手摸着你的脸,然后扭断了你的脖子."
 		_: return "?"
+
+# 玩家是否能移动
+func _can_hero_action() -> bool:
+	return game_state == GAME_STATE.NORMAL # 仅普通状态下玩家可以移动
