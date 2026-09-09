@@ -10,7 +10,6 @@ func _ready() -> void:
 func _init_entity_map() -> void:
 	for child in get_children():
 		_entity_map_change(child) # 初始到双表内
-		print(child.name,"-",entity_map[child])
 
 # 改石头纹理的 - 预设硬编码 {坐标: 纹理}
 # 当然还是得加上一些校验
@@ -30,7 +29,6 @@ func _entity_map_change(node: Node) -> void:
 		return
 	# 更新正向映射
 	entity_map[node] = new_coord # 设置正表的新坐标
-	
 	# 反向表处理
 	# 从旧坐标移除
 	if old_coord != null:
@@ -48,6 +46,8 @@ func _get_entities_at(coord: Vector2i) -> Array:
 # 获取该坐标的对应格子位置 此处封装给关卡管理器用
 func _try_move(pos: Vector2, dir: Vector2i) -> bool:
 	var goal_pos: Vector2i = local_to_map(pos) + dir # 获取目标位置: 玩家位置+移动方向
-	for node in _get_entities_at(goal_pos):
-		print(node.name) # 可能出现 骷髅 + 地刺 等组合
-	return entity_map.get(goal_pos) == null
+	# _get_entities_at(goal_pos) 获取该位置上的对象组
+	var occupy: Array = _get_entities_at(goal_pos)
+	#for node in _get_entities_at(goal_pos):
+		#print(node.name) # 可能出现 骷髅 + 地刺 等组合
+	return occupy.size() == 0

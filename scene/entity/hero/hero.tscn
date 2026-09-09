@@ -104,7 +104,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"move",
-"speed": 15.0
+"speed": 18.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -230,7 +230,7 @@ script = ExtResource("1_lhnaq")
 position = Vector2(50, 70.00001)
 scale = Vector2(0.65, 0.65)
 sprite_frames = SubResource("SpriteFrames_swgvu")
-animation = &"win_put_hand"
+animation = &"move"
 autoplay = "idle"
-frame = 11
+frame = 5
 frame_progress = 1.0

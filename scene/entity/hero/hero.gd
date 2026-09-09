@@ -4,10 +4,14 @@ class_name Hero extends TextureRect
 
 var _tween: Tween # 主要用于移动的补间
 
+const MOVE_BUBBLE: PackedScene = preload("res://scene/level/decoration/move_bubble/move_bubble.tscn") # 移动气泡
+
 func _ready() -> void:
 	LevelManager.hero = self
 	LevelBus.true_end.connect(_stage_begin)
 	LevelBus.true_stage_change.connect(_stage_next)
+	
+	anima.animation_finished.connect(_anima_finished)
 
 func _stage_begin() -> void:
 	anima.play_backwards("win_put_hand")
@@ -40,10 +44,24 @@ func _try_move(dir: Vector2) -> void:
 	# 转向不受移动影响
 	if dir.x == -1:
 		anima.flip_h = true
-	else:
+	elif dir.x == 1:
 		anima.flip_h = false
 	# 移动判定
 	if LevelManager.game_map._try_move(position, dir): # 传过去判定是否能移动
-		pass
-	else:
-		pass
+		# 可通行
+		anima.play("move")
+		# 气泡
+		var move_bubble: MoveBubble = MOVE_BUBBLE.instantiate()
+		get_parent().add_child(move_bubble)
+		move_bubble.position = position # 旧位置
+		move_bubble._start() # 播放气泡
+		_tween = TweenHelper.reset(self, _tween)
+		_tween.tween_property(self, "position", position + dir * Vector2.ONE * 67, 0.1).set_ease(Tween.EASE_OUT)
+		# 对应的更改自身在地图表中的位置 此处装在回调内是因为更新是依靠坐标来的 所以得等到移动到位后才能继续移动
+		_tween.tween_callback(func(): LevelManager.game_map._entity_map_change(self))
+		_tween.tween_interval(0.05) # 操作死区
+	# else: 有障碍物的情况 不做处理
+
+func _anima_finished() -> void:
+	if anima.animation == "move":
+		anima.play("idle")
