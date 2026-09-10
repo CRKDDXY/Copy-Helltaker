@@ -7,7 +7,7 @@ extends Control
 @onready var self_anima: AnimatedSprite2D = $AnimatedSprite2D
 
 const START: Texture = preload("res://asset/helltaker/texture/particle0010.png") # 白色的星
-const LOVE: Texture = preload("res://asset/helltaker/texture/particle0009.png") # 白色的爱心
+const LOVE: Texture = preload("res://asset/helltaker/texture/particle0011.png") # 白色的爱心
 
 var _tween: Tween
 var white_shader: ShaderMaterial
@@ -83,7 +83,7 @@ func _spawn_loves_and_starts() -> void:
 		else:
 			t.texture = LOVE
 			t.modulate = Color(0.863, 0.078, 0.298, 1.0)
-			t.scale = Vector2.ONE * randf_range(0.8, 4)
+			t.scale = Vector2.ONE * randf_range(0.8, 4) * 0.245 # 这里后面乘的是因为换了更大一点的贴图
 		add_child(t)
 		
 		t.modulate.a = 0.0 # 开始隐藏 - 由设置a值而不是hide

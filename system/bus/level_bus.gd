@@ -4,13 +4,17 @@ extends Node
 
 @warning_ignore_start("UNUSED_SIGNAL")
 signal choose_level_first() # 关卡选择的时候选择了第一关
-signal hero_died(hero_pos: Vector2)
+signal hero_died(hero_pos: Vector2) # 玩家死亡
 signal level_pass() # 设置界面 - 跳过本关
-signal bad_end(tip_content: String) # 选错选项 演绎匕首刺穿心脏的CG
 
+# 结局部分
+signal bad_end(tip_content: String) # 选错选项 演绎匕首刺穿心脏的CG
 signal true_end() # 正确结局 -> 举手
 signal true_end_shake() # 复用地刺震动
-# 动作衔接部分
-signal true_stage_change(value: int) # 放手
+signal true_stage_change(value: int) # 动作衔接
 
-signal move(dir: Vector2) # 移动 -> 由输入触发 会带动判定 四向
+# 使用步数移动
+signal step_change()
+
+# 判定位置
+signal judge_success()

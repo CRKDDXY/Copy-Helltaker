@@ -1,4 +1,4 @@
-class_name MoveBubble extends TextureRect
+class_name MoveBubble extends Vfx
 
 # hero 移动遗留的气泡
 

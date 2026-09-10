@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://cidewdkuopm0g" path="res://scene/entity/hero/hero.tscn" id="1_eftkh"]
 [ext_resource type="Texture2D" uid="uid://dqtoxuc051mip" path="res://asset/helltaker/texture/entity/demon/pandemonica/pandemonica_finalModel0001.png" id="2_nk7bb"]
 [ext_resource type="Shader" uid="uid://brqr6hwvjvi4l" path="res://script/shader/white.gdshader" id="2_opvmm"]
-[ext_resource type="Texture2D" uid="uid://bxi3kjki15oix" path="res://asset/helltaker/texture/map/box/boxExport0001.png" id="2_tugbw"]
 [ext_resource type="Texture2D" uid="uid://bf4s257ixif4w" path="res://asset/helltaker/texture/entity/demon/pandemonica/pandemonica_finalModel0002.png" id="3_hqhdw"]
 [ext_resource type="Texture2D" uid="uid://cooso4doxbrec" path="res://asset/helltaker/texture/entity/demon/pandemonica/pandemonica_finalModel0003.png" id="4_uyo8w"]
 [ext_resource type="Texture2D" uid="uid://k2apm3sms1ld" path="res://asset/helltaker/texture/entity/demon/pandemonica/pandemonica_finalModel0004.png" id="5_opvmm"]
@@ -80,7 +79,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(4, 3), Vector2(4, 11)]
+"values": [Vector2(30, 49), Vector2(30, 40)]
 }
 
 [sub_resource type="Animation" id="Animation_hqhdw"]
@@ -105,23 +104,16 @@ _data = {
 }
 
 [node name="Pandemonica" unique_id=1567448690 instance=ExtResource("1_eftkh")]
-self_modulate = Color(1, 1, 1, 0)
-offset_left = -32.0
-offset_top = -45.0
-offset_right = 68.0
-offset_bottom = 95.0
 scale = Vector2(0.65, 0.65)
-texture = ExtResource("2_tugbw")
 script = null
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1951267461]
 material = SubResource("ShaderMaterial_uyo8w")
-position = Vector2(49.230774, 39.999992)
+position = Vector2(76.769226, 77.6923)
 scale = Vector2(1, 1)
 sprite_frames = SubResource("SpriteFrames_eftkh")
 animation = &"idle"
-frame = 0
-frame_progress = 0.5528757
+frame_progress = 0.13715953
 
 [node name="Lovesign" type="Sprite2D" parent="." index="1" unique_id=2123616046]
 position = Vector2(14, 29)
@@ -138,10 +130,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -6.153839
-offset_top = -18.461502
-offset_right = -6.153839
-offset_bottom = -18.461502
+offset_left = 21.38462
+offset_top = 19.230812
+offset_right = 21.38462
+offset_bottom = 19.230812
 anima = NodePath("../AnimatedSprite2D")
 love_sign = NodePath("../Lovesign")
 

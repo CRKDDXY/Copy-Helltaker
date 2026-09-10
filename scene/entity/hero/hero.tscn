@@ -32,13 +32,26 @@
 [ext_resource type="Texture2D" uid="uid://bwk51rqweyo3g" path="res://asset/helltaker/texture/entity/hero/idle/assets100V20054.png" id="14_rl5sm"]
 [ext_resource type="Texture2D" uid="uid://ca1mh2lr21apv" path="res://asset/helltaker/texture/entity/hero/win/hero0073.png" id="15_74e7n"]
 [ext_resource type="Texture2D" uid="uid://snq3orn2kg1a" path="res://asset/helltaker/texture/entity/hero/idle/assets100V20055.png" id="15_lorf8"]
+[ext_resource type="Texture2D" uid="uid://deiu7vhoideee" path="res://asset/helltaker/texture/entity/hero/idle/hero0040.png" id="15_n6xxs"]
 [ext_resource type="Texture2D" uid="uid://d4lmg610jy8uw" path="res://asset/helltaker/texture/entity/hero/idle/assets100V20056.png" id="16_n6xxs"]
+[ext_resource type="Texture2D" uid="uid://btcam1k17d2qx" path="res://asset/helltaker/texture/entity/hero/idle/hero0041.png" id="16_po272"]
 [ext_resource type="Texture2D" uid="uid://bcfvfub1c3ji8" path="res://asset/helltaker/texture/entity/hero/win/hero0074.png" id="16_srogv"]
+[ext_resource type="Texture2D" uid="uid://jjj8c4q3xi4f" path="res://asset/helltaker/texture/entity/hero/idle/hero0042.png" id="17_4iaq4"]
 [ext_resource type="Texture2D" uid="uid://ctncesr0f7joa" path="res://asset/helltaker/texture/entity/hero/idle/assets100V20057.png" id="17_po272"]
 [ext_resource type="Texture2D" uid="uid://bca1maur0fdal" path="res://asset/helltaker/texture/entity/hero/win/hero0075.png" id="17_vssrd"]
+[ext_resource type="Texture2D" uid="uid://oyrug2vl5cne" path="res://asset/helltaker/texture/entity/hero/idle/hero0043.png" id="18_0uxqt"]
 [ext_resource type="Texture2D" uid="uid://bm501thictrjn" path="res://asset/helltaker/texture/entity/hero/idle/assets100V20058.png" id="18_4iaq4"]
 [ext_resource type="Texture2D" uid="uid://bmmysjdbowlx5" path="res://asset/helltaker/texture/entity/hero/win/hero0076.png" id="18_khc4p"]
 [ext_resource type="Texture2D" uid="uid://dgs64d02xibdm" path="res://asset/helltaker/texture/entity/hero/win/hero0077.png" id="19_4i53e"]
+[ext_resource type="Texture2D" uid="uid://biqo07mtk4m46" path="res://asset/helltaker/texture/entity/hero/idle/hero0044.png" id="19_yctsg"]
+[ext_resource type="Texture2D" uid="uid://hg5p6wwmojma" path="res://asset/helltaker/texture/entity/hero/idle/hero0045.png" id="20_q82wq"]
+[ext_resource type="Texture2D" uid="uid://t7ibp4d8imo3" path="res://asset/helltaker/texture/entity/hero/idle/hero0046.png" id="21_45sqj"]
+[ext_resource type="Texture2D" uid="uid://df1tywf3rx0sd" path="res://asset/helltaker/texture/entity/hero/idle/hero0047.png" id="22_er1vh"]
+[ext_resource type="Texture2D" uid="uid://dr8bidqum5h0v" path="res://asset/helltaker/texture/entity/hero/idle/hero0048.png" id="23_xv5vw"]
+[ext_resource type="Texture2D" uid="uid://84cyvcggegby" path="res://asset/helltaker/texture/entity/hero/idle/hero0049.png" id="24_143r1"]
+[ext_resource type="Texture2D" uid="uid://bnbnqfw14eh7i" path="res://asset/helltaker/texture/entity/hero/idle/hero0050.png" id="25_54n6h"]
+[ext_resource type="Texture2D" uid="uid://7ptcv1echplq" path="res://asset/helltaker/texture/entity/hero/idle/hero0051.png" id="26_xtlp2"]
+[ext_resource type="Texture2D" uid="uid://23x4anf6jbk4" path="res://asset/helltaker/texture/entity/hero/idle/hero0052.png" id="27_lvm5k"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_swgvu"]
 animations = [{
@@ -85,6 +98,50 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("15_n6xxs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_po272")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_4iaq4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_0uxqt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_yctsg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_q82wq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_45sqj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_er1vh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_xv5vw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_143r1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_54n6h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_xtlp2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_lvm5k")
+}],
+"loop": 0,
+"name": &"kick",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("13_0g1ph")
 }, {
 "duration": 1.0,
@@ -104,7 +161,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"move",
-"speed": 18.0
+"speed": 20.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -230,7 +287,6 @@ script = ExtResource("1_lhnaq")
 position = Vector2(50, 70.00001)
 scale = Vector2(0.65, 0.65)
 sprite_frames = SubResource("SpriteFrames_swgvu")
-animation = &"move"
+animation = &"idle"
 autoplay = "idle"
-frame = 5
-frame_progress = 1.0
+frame_progress = 0.7133512

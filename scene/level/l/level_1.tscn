@@ -50,9 +50,20 @@ steps = 23
 level_tag = "Ⅰ"
 help_cc = Array[ExtResource("3_y1ji2")]([ExtResource("4_1tgtw"), ExtResource("5_5pvly"), ExtResource("6_ep8ht"), ExtResource("7_rvkk6")])
 end_cc = Array[ExtResource("3_y1ji2")]([ExtResource("8_rvkk6"), ExtResource("9_mtn31"), ExtResource("10_7e560"), ExtResource("11_q65qe")])
+success_pos = Array[Vector2i]([Vector2i(10, 6)])
 
 [node name="TileMapLayer" parent="Shake" parent_id_path=PackedInt32Array(704649351) index="3" unique_id=94995104]
 tile_map_data = PackedByteArray("AAAJAAMAAAAAAAAAAgAIAAQAAAAAAAAAAgAKAAQAAAAAAAAAAgAMAAcAAAAAAAAAAwAHAAYAAAAAAAAABAAHAAcAAAAAAAAABAAKAAYAAAAAAAAABAAJAAcAAAAAAAAABAAMAAgAAAAAAAAABQALAAgAAAAAAAAABQAKAAgAAAAAAAAABQAJAAgAAAAAAAAABQAIAAgAAAAAAAAABQAHAAgAAAAAAAAABQAGAAgAAAAAAAAABQAFAAcAAAAAAAAABQAFAAYAAAAAAAAABQAFAAUAAAAAAAAABQAGAAQAAAAAAAAABQAGAAMAAAAAAAAABQAHAAIAAAAAAAAABQAIAAIAAAAAAAAABQAJAAIAAAAAAAAABQAKAAEAAAAAAAAABQALAAEAAAAAAAAABQAMAAIAAAAAAAAABQAMAAMAAAAAAAAABQAIAAUAAAAAAAAABQAJAAUAAAAAAAAABQAKAAUAAAAAAAAABQALAAUAAAAAAAAABQAMAAYAAAAAAAAABQANAAcAAAAAAAAABQALAAQAAAAAAAAABQALAAIAAAAAAAAAAQA=")
+
+[node name="Point" parent="Shake/Died" parent_id_path=PackedInt32Array(1610623922) index="1" unique_id=1745006091]
+offset_left = 770.5
+offset_top = 182.0
+offset_right = 770.5
+offset_bottom = 182.0
+
+[node name="AnimatedSprite2D" parent="Shake/Died/Point" index="0" unique_id=1248237828]
+frame = 0
+frame_progress = 0.0
 
 [node name="Help" parent="." index="1" unique_id=296868669]
 script = ExtResource("3_p1quh")

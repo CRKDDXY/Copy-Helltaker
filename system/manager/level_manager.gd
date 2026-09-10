@@ -17,7 +17,7 @@ var level_index: int # 关卡编号
 var game_state: GAME_STATE = GAME_STATE.NORMAL: # 初始常态
 	set(value):
 		game_state = value
-		if game_state == GAME_STATE.SET or game_state == GAME_STATE.DIALOGUE:
+		if [GAME_STATE.SET].find(game_state) != -1: # 需要暂停的状态
 			get_tree().paused = true
 		else:
 			get_tree().paused = false
@@ -26,6 +26,7 @@ var game_state: GAME_STATE = GAME_STATE.NORMAL: # 初始常态
 var past_state: GAME_STATE # 上一个状态
 
 var game_map: GameMap # 地图
+var game_steps: int # 当前关卡的步数
 var hero: Hero # 玩家对象 - 死亡演绎传递个位置
 
 # 对外的设置方法

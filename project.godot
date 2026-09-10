@@ -17,15 +17,13 @@ boot_splash/image="uid://ch1yno0du8052"
 
 [autoload]
 
-SideImageBus="*uid://cx5fki3g6rx2q"
-TweenHelper="*uid://bhmt3umbvhv8h"
-Loading="*uid://dqwjyeq4ar8uu"
 SceneManager="*uid://b2n14o228wyxx"
-CcBus="*uid://dsucal642ixfr"
-ProgressManager="*uid://bc40x1fhoxs7o"
-LevelBus="*uid://r77dxahyb8fy"
-SceneHelper="*uid://dk1uudf75gl6m"
 LevelManager="*uid://dus7ufau3e7xw"
+ProgressManager="*uid://bc40x1fhoxs7o"
+SideImageBus="*uid://cx5fki3g6rx2q"
+CcBus="*uid://dsucal642ixfr"
+LevelBus="*uid://r77dxahyb8fy"
+Loading="*uid://dqwjyeq4ar8uu"
 
 [display]
 

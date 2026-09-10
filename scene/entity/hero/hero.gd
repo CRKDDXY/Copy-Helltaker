@@ -8,16 +8,16 @@ const MOVE_BUBBLE: PackedScene = preload("res://scene/level/decoration/move_bubb
 
 func _ready() -> void:
 	LevelManager.hero = self
+	
 	LevelBus.true_end.connect(_stage_begin)
 	LevelBus.true_stage_change.connect(_stage_next)
 	
 	anima.animation_finished.connect(_anima_finished)
 
-func _stage_begin() -> void:
+# 胜利动画部分
+func _stage_begin() -> void: # 放手
 	anima.play_backwards("win_put_hand")
- 
-# 举手
-func _stage_next(value: int) -> void:
+func _stage_next(value: int) -> void: # 举手
 	match value:
 		1: anima.play("win")
 		2: anima.play("win_begin_haha")
@@ -41,27 +41,71 @@ func _input(event: InputEvent) -> void:
 func _try_move(dir: Vector2) -> void:
 	if TweenHelper.is_valid(_tween): # 上次移动没结束就不接收本次输入
 		return
+	# 判定有没有步数可以用
+	if LevelManager.game_steps == 0:
+		LevelBus.step_change.emit()
+		return
 	# 转向不受移动影响
 	if dir.x == -1:
 		anima.flip_h = true
 	elif dir.x == 1:
 		anima.flip_h = false
 	# 移动判定
-	if LevelManager.game_map._try_move(position, dir): # 传过去判定是否能移动
-		# 可通行
-		anima.play("move")
-		# 气泡
-		var move_bubble: MoveBubble = MOVE_BUBBLE.instantiate()
-		get_parent().add_child(move_bubble)
-		move_bubble.position = position # 旧位置
-		move_bubble._start() # 播放气泡
-		_tween = TweenHelper.reset(self, _tween)
-		_tween.tween_property(self, "position", position + dir * Vector2.ONE * 67, 0.1).set_ease(Tween.EASE_OUT)
+	var goal_pos_entity: Array = LevelHelper._try_move(position, dir)  # 传过去获取目标位置上的对象们
+	_tween = TweenHelper.reset(self, _tween) # 初始统一补间
+	var used_step: bool = true
+	if goal_pos_entity.size() == 0: # 对象位置为空 直接行动即可
+		_anima_change("move") # 设置动画
+		LevelHelper._vfx_add(position, MOVE_BUBBLE) # 添加移动气泡
+		# 移动部分
+		_tween.tween_method(_entity_move.bind(self), position, position + dir * Vector2.ONE * 67, 0.08).set_ease(Tween.EASE_OUT_IN)
 		# 对应的更改自身在地图表中的位置 此处装在回调内是因为更新是依靠坐标来的 所以得等到移动到位后才能继续移动
-		_tween.tween_callback(func(): LevelManager.game_map._entity_map_change(self))
-		_tween.tween_interval(0.05) # 操作死区
-	# else: 有障碍物的情况 不做处理
+		_tween.tween_callback(
+			func():
+				LevelHelper._updata_map(self)
+				LevelBus.judge_success.emit() # 判定位置在移动结束后
+		)
+	else:
+		# 骷髅和石头互斥 不会同时在一个格子上
+		var sk: Sk = LevelHelper._has_type(goal_pos_entity, Sk) # 是否有骷髅
+		var box: Box = LevelHelper._has_type(goal_pos_entity, Box) # 是否有石头
+		if sk != null:
+			_anima_change("kick")
+			if sk._is_live(sk.position, dir): # 把目标位置传过去 再加方向
+				_tween.tween_method(_entity_move.bind(sk), sk.position, sk.position + dir * Vector2.ONE * 67, 0.08).set_ease(Tween.EASE_OUT_IN)
+				_tween.tween_callback(func(): LevelHelper._updata_map(sk)) # 没死亡才更新位置
+				sk._get_hurt(dir) # 传递收击方向
+			else:
+				# 骷髅死亡
+				sk._get_die()
+				_tween.tween_callback(func(): LevelHelper._delete_map(sk)) # 如果是死亡那么删除表中对象位置
+		elif box != null: # 石头应该是没有被提烂的情况 只有移动和摇晃
+			_anima_change("kick")
+			if box._can_move(box.position, dir):
+				_tween.tween_method(_entity_move.bind(box), box.position, box.position + dir * Vector2.ONE * 67, 0.08).set_ease(Tween.EASE_OUT_IN)
+				_tween.tween_callback( # 踹移动了
+					func():
+						LevelHelper._updata_map(box)
+						box._save_base_pos() # 重新记录位置
+				)
+				box._move()
+			else:
+				box._shake()
+				TweenHelper.kill(_tween)
+		else:
+			TweenHelper.kill(_tween)
+			used_step = false # 没有任何移动或者踢东西的操作
+	if used_step:
+		LevelBus.step_change.emit()
 
+# 对象移动
+func _entity_move(value: Vector2, entity: Node) -> void:
+	entity.position = value
+
+# 动画控制
+func _anima_change(anima_name: String) -> void:
+	anima.stop() # 先重置 避免两段位移用同一个移动动画
+	anima.play(anima_name)
 func _anima_finished() -> void:
-	if anima.animation == "move":
+	if ["move", "kick"].find(anima.animation) != -1: # 不存在的时候返回-1
 		anima.play("idle")

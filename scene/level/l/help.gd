@@ -124,7 +124,7 @@ func _set_step(step: int) -> void:
 	if step > 0:
 		step_number.text = str(step)
 	else:
-		step_number.text = "X"
+		step_number.text = "X" # 这是等于 0
 	_step_tween = TweenHelper.reset(self, _step_tween)
-	_step_tween.tween_property(step_number, "scale", Vector2.ONE * 1.1, 0.4)
-	_step_tween.tween_property(step_number, "scale", Vector2.ONE, 0.4)
+	_step_tween.tween_property(step_number, "scale", Vector2.ONE * 1.2, 0.1)
+	_step_tween.tween_property(step_number, "scale", Vector2.ONE, 0.1)

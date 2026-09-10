@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://txg12ve5owtb" path="res://scene/entity/enemy/skeleton/skeleton.tscn" id="15_b76jg"]
 [ext_resource type="PackedScene" uid="uid://3gihs5j14nod" path="res://scene/entity/demon/pandemonica/pandemonica.tscn" id="16_sxytk"]
 [ext_resource type="PackedScene" uid="uid://baawbxxh78c54" path="res://scene/level/decoration/box/box.tscn" id="17_baupm"]
-[ext_resource type="Script" uid="uid://d0131vinceeou" path="res://scene/level/tile_map_layer.gd" id="18_l71nc"]
+[ext_resource type="Script" uid="uid://d0131vinceeou" path="res://scene/level/game_tile_map.gd" id="18_l71nc"]
 [ext_resource type="PackedScene" uid="uid://d2nhalk5ou45v" path="res://scene/pause_ui/pause_ui.tscn" id="19_3prru"]
 [ext_resource type="Texture2D" uid="uid://dnvqrdb8nhkdo" path="res://asset/helltaker/texture/ui/dialogue_background/dialogueBG_hell.png" id="19_lte33"]
 [ext_resource type="PackedScene" uid="uid://68aqp3iubvyf" path="res://scene/menu/side_image/side_image.tscn" id="21_une7n"]

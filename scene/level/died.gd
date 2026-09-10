@@ -15,11 +15,12 @@ func _hero_died(hero_pos: Vector2) -> void:
 	LevelManager._set_game_state(LevelManager.GAME_STATE.DIE) # 立马切换到死亡状态
 	anima_point.global_position = hero_pos # 这里得用全局
 	anima.show()
+	anima.stop() # 重置
 	anima.play("die")
 	_tween = TweenHelper.reset(self, _tween)
 	_tween.tween_property(anima, "modulate:a", 1.0, 0.01)
 	_tween.parallel().tween_property(blackground, "color:a", 1.0, 0.01) # 很快 但并不是直接出现
 	_tween.parallel().tween_callback(
 		func():
-			SceneHelper._reto_level(0)
+			SceneHelper._reto_level(1)
 	).set_delay(0.7)

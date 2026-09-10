@@ -10,6 +10,7 @@ func _ready() -> void:
 func _init_entity_map() -> void:
 	for child in get_children():
 		_entity_map_change(child) # 初始到双表内
+		# print(child.name, "  ", entity_map[child])
 
 # 改石头纹理的 - 预设硬编码 {坐标: 纹理}
 # 当然还是得加上一些校验
@@ -22,6 +23,8 @@ func _set_box_type(box: Dictionary) -> void:
 
 # 修改对象的本地坐标映射
 func _entity_map_change(node: Node) -> void:
+	if node == null: # 先要判定这个对象是否存在
+		return
 	var old_coord: Variant = entity_map.get(node)  # 获取传入节点的老坐标 显性为Vector2i
 	var new_coord: Vector2i = local_to_map(node.position) # 获取对象新的本地坐标
 	# 如果新老坐标一样
@@ -38,16 +41,33 @@ func _entity_map_change(node: Node) -> void:
 	var entities_at_new: Array = coord_to_entities.get_or_add(new_coord, [])
 	entities_at_new.append(node)
 
+# 从双表中移除节点
+func _entity_unmap(node: Node) -> void:
+	if node == null:
+		return
+	# 从正向表取旧坐标（顺便移除）
+	if not entity_map.has(node):
+		return
+	var old_coord: Vector2i = entity_map[node]
+	entity_map.erase(node)
+	# 从反向表对应坐标的数组里移除
+	if coord_to_entities.has(old_coord):
+		var arr: Array = coord_to_entities[old_coord]
+		arr.erase(node)
+		# 数组空了就删掉这个 key，避免反向表堆积空数组
+		if arr.is_empty():
+			coord_to_entities.erase(old_coord)
+
 # 获取某个tile坐标下的所有对象
 func _get_entities_at(coord: Vector2i) -> Array:
 	return coord_to_entities.get(coord, [])
 
 # hero/玩家专用部分
 # 获取该坐标的对应格子位置 此处封装给关卡管理器用
-func _try_move(pos: Vector2, dir: Vector2i) -> bool:
+func _try_move(pos: Vector2, dir: Vector2i) -> Array:
 	var goal_pos: Vector2i = local_to_map(pos) + dir # 获取目标位置: 玩家位置+移动方向
-	# _get_entities_at(goal_pos) 获取该位置上的对象组
-	var occupy: Array = _get_entities_at(goal_pos)
-	#for node in _get_entities_at(goal_pos):
-		#print(node.name) # 可能出现 骷髅 + 地刺 等组合
-	return occupy.size() == 0
+	return _get_entities_at(goal_pos) # 返回过去用同一个补间操作 避免分开
+
+# 返回某个对象当前的位置
+func _get_map_loacl(node: Node) -> Vector2i:
+	return entity_map.get(node)

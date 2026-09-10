@@ -10,6 +10,8 @@ class_name Level extends Control
 @export var help_cc: Array[CcData] # 提示部分
 @export var end_cc: Array[CcData] # 关卡完成部分
 
+@export var success_pos: Array[Vector2i] # 本关的胜利位置
+
 @onready var tile_map: GameMap = $Shake/TileMapLayer # 地图
 @onready var pause_ui: PauseUi = $PauseUi # 暂停界面
 
@@ -18,15 +20,18 @@ class_name Level extends Control
 # 初始的时候需要设置格子
 func _ready() -> void:
 	LevelManager.game_state = LevelManager.GAME_STATE.NORMAL # 重置状态
-	
 	LevelManager.game_map = tile_map # 放到全局去管理
-	tile_map._set_box_type.call_deferred(stoen) # 修改石头纹理
-	
-	LevelBus.level_pass.connect(func(): _help._normal.call_deferred(end_cc)) # 跳过本关
+	LevelManager.game_steps = steps # 记录初始步数
 	LevelManager.level_index = level_index # 设置对应关卡编号 判定选项的时候会用到
 	
+	LevelBus.step_change.connect(_step_updata) # 步数减1
+	LevelBus.level_pass.connect(func(): _help._normal.call_deferred(end_cc)) # 跳过本关
+	LevelBus.judge_success.connect(_judge_success) # 判定是否成功了
+	
+	tile_map._set_box_type.call_deferred(stoen) # 修改石头纹理
 	_help._set_step.call_deferred(steps) # 设置起始步数
 	_help._set_level_tag.call_deferred(level_tag) # 设置编号
+
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey:
@@ -35,7 +40,20 @@ func _input(event: InputEvent) -> void:
 		elif event.is_action_pressed("ui_help"):
 			_help._normal(help_cc) # 获取提示语 -> 这里不会切换状态 依旧可以吃SET状态 -> 正好不与help下的对话冲突 且适配暂停
 
-# 死亡
+# 步数更新
+func _step_updata() -> void:
+	steps -= 1
+	LevelManager.game_steps = steps # 记录新步数 其他地方可以需要调用
+	if steps < 0:
+		_died() # 玩家死亡
+	else:
+		_help._set_step(steps)
+
+# 玩家死亡
 func _died() -> void:
-	if LevelManager.game_state != LevelManager.GAME_STATE.SET:
-		LevelBus.hero_died.emit(LevelManager.hero.position)
+	LevelBus.hero_died.emit(LevelManager.hero.global_position + LevelManager.hero.size / 2 - Vector2(0, 10)) # 依旧是神秘的对位置硬编码
+
+func _judge_success() -> void:
+	var hero_pos: Vector2i = LevelHelper._get_map_loacl(LevelManager.hero) # 获取玩家位置
+	if success_pos.find(hero_pos) != -1: # 玩家在能获胜的位置
+		_help._normal(end_cc)
