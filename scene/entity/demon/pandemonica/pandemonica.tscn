@@ -112,7 +112,6 @@ material = SubResource("ShaderMaterial_uyo8w")
 position = Vector2(76.769226, 77.6923)
 scale = Vector2(1, 1)
 sprite_frames = SubResource("SpriteFrames_eftkh")
-animation = &"idle"
 frame_progress = 0.13715953
 
 [node name="Lovesign" type="Sprite2D" parent="." index="1" unique_id=2123616046]

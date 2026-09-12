@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://csfeen4q5h2t7"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_ohjhi"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_1ocws"]
+load_path = "res://.godot/imported/pand_flust.png-9cecab1caa8cc84939e75de660a2a8c9.ctex"
+
+[resource]
+script = ExtResource("1_ohjhi")
+is_appear = true
+side_image = SubResource("CompressedTexture2D_1ocws")
+talker_name = "•  潘徳莫妮卡,疲倦恶魔  •"
+content = "既然我和你一起走了,我也应该做好我的老本行."
+metadata/_custom_type_script = "uid://blily6d647468"

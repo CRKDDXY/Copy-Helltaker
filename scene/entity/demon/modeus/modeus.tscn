@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://jpo35r7o4u0"]
+
+[ext_resource type="PackedScene" uid="uid://3gihs5j14nod" path="res://scene/entity/demon/pandemonica/pandemonica.tscn" id="1_ngab7"]
+[ext_resource type="Texture2D" uid="uid://rwoslmq6xn12" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0001.png" id="2_b6u15"]
+[ext_resource type="Texture2D" uid="uid://bpxvo72g4i6jf" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0002.png" id="3_ow5hu"]
+[ext_resource type="Texture2D" uid="uid://boe4nvq01rm5x" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0003.png" id="4_87v8r"]
+[ext_resource type="Texture2D" uid="uid://b83nybwcek0jf" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0004.png" id="5_fa2l8"]
+[ext_resource type="Texture2D" uid="uid://jwbgbip4ep8h" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0005.png" id="6_hoi81"]
+[ext_resource type="Texture2D" uid="uid://dudbe15gdxrp0" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0006.png" id="7_a7gua"]
+[ext_resource type="Texture2D" uid="uid://b2hciptbs07er" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0007.png" id="8_ejehk"]
+[ext_resource type="Texture2D" uid="uid://bv2p722yw1u2q" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0008.png" id="9_oe3bi"]
+[ext_resource type="Texture2D" uid="uid://1x7xqa6mtjl8" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0009.png" id="10_bkkvu"]
+[ext_resource type="Texture2D" uid="uid://b36sbkyym82ix" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0010.png" id="11_47qh4"]
+[ext_resource type="Texture2D" uid="uid://cvhjqbjtydpvj" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0011.png" id="12_ihnal"]
+[ext_resource type="Texture2D" uid="uid://3oiycot5uxbp" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0012.png" id="13_uugqi"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ngab7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_b6u15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ow5hu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_87v8r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_fa2l8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_hoi81")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_a7gua")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ejehk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_oe3bi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_bkkvu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_47qh4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_ihnal")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_uugqi")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 15.0
+}]
+
+[node name="Modeus" unique_id=1567448690 instance=ExtResource("1_ngab7")]
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1951267461]
+sprite_frames = SubResource("SpriteFrames_ngab7")
+frame_progress = 0.9835049
+
+[editable path="TrueEnd"]

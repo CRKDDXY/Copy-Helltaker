@@ -30,8 +30,10 @@ enum Answer{
 var state: Answer = Answer.NULL # 选项后的状态 -> 触发选项后一般是死了或者结束 会向特殊状态跳转
 
 var this_c: Array[CcData] # 本次对话的数据
-var state_helper: bool = false # 状态辅助
+var _dialogue_active: bool = false # 状态辅助
 var _tween: Tween # 通用补间
+
+const PH_DATA: CcData = preload("res://resource/cc_data/menu/return_from_level/pp.tres") # 占位对话数据
 
 func _ready() -> void:
 	dialogue_back.material = dialogue_back.material.duplicate(true) # 深拷贝一次 让资源单一化 防止重置场景吃到之前的设置
@@ -39,6 +41,8 @@ func _ready() -> void:
 
 # 关卡内控制下一句的
 func _input(event: InputEvent) -> void:
+	if LevelManager._is_in_state(LevelManager.GAME_STATE.DIALOGUE) == false: # 首先判定全局状态是否在对话中
+		return
 	if event is InputEventKey:
 		if event.is_action_pressed("ui_accept"):
 			if text_content._in_selete() == false: # 保证在对话状态内 -> 增加对对话选项的判定
@@ -56,34 +60,30 @@ func _set_state(answer: bool) -> void:
 
 # 下一句对话
 func _next_c(c: CcData) -> void:
-	if LevelManager.game_state == LevelManager.GAME_STATE.DIALOGUE: # 首先判定全局状态是否在对话中
-		if c: # 其次判定是否带有数据
-			if state != Answer.NULL:
-				if state == Answer.SUCCESS and c.error: # 成功状态 但是 是错误结局的
-					_next_c(this_c.pop_front())
-					return
-				elif state == Answer.ERROR and c.success: # 错误状态 但是 是成功结局的
-					_next_c(this_c.pop_front())
-					return
-			text_content._update_size_and_sentence(c, state) # 二次调用 但是本场景上也要留接口
-		else: # 为空
-			# 穿了个空的 结束对话部分 -> 这里有特殊条件判定 也就是最后一句话过后
-			if state_helper:
-				state_helper = false
-				if state != Answer.NULL:
-					if state == Answer.ERROR:
-						LevelBus.bad_end.emit(LevelManager._get_bad_end_tip()) # 调死亡演绎
-					else:
-						# 成功部分 -> 这里直接全局状态为最终状态 阻止后续输入直到关卡跳转重置
-						await _end()
-						LevelBus.true_end.emit() # 调用最后成功的演绎效果
-				else:
-					_end() # 向正常游戏状态返回 -> 这里一般是提示对话的结束才会调用
+	if c: # 其次判定是否带有数据
+		if state == Answer.SUCCESS and c.error: # 成功状态 但是 是错误结局的
+			_next_c(this_c.pop_front())
+			return
+		elif state == Answer.ERROR and c.success: # 错误状态 但是 是成功结局的
+			_next_c(this_c.pop_front())
+			return
+		text_content._update_size_and_sentence(c, state) # 二次调用 但是本场景上也要留接口
+	else: # 为空
+		# 穿了个空的 结束对话部分 -> 这里有特殊条件判定 也就是最后一句话过后
+		if _dialogue_active:
+			_dialogue_active = false
+			if state == Answer.ERROR:
+				LevelBus.bad_end.emit(LevelManager._get_bad_end_tip()) # 调死亡演绎
+			else:
+				# 成功部分 -> 这里直接全局状态为最终状态 阻止后续输入直到关卡跳转重置
+				await _end()
+				if state == Answer.SUCCESS:
+					LevelBus.true_end.emit() # 调用最后成功的演绎效果
 
 func _normal(cs: Array[CcData]) -> void:
 	if LevelManager.game_state == LevelManager.GAME_STATE.DIALOGUE: # 防止多次
 		return
-	state_helper = true
+	_dialogue_active = true # 进入对话状态
 	LevelManager.game_state = LevelManager.GAME_STATE.DIALOGUE # 设置状态
 	this_c = cs.duplicate(true) # 储存本次对话的数据 深拷贝一个 提示一局可以用多次
 	side_image.modulate.a = 1.0
@@ -108,7 +108,7 @@ func _end() -> void:
 	_tween.parallel().tween_callback(text_content.hide).set_delay(0.1)
 	_tween.parallel().tween_callback(func(): down_tips.modulate.a = 1.0).set_delay(0.3) # 下方文本显示
 	await _tween.finished # 此等待触发说明对话部分收起结束
-	_next_c(preload("res://resource/cc_data/menu/return_from_level/pp.tres")) # 占位数据
+	_next_c(PH_DATA) # 占位数据
 	LevelManager._set_game_state(LevelManager.GAME_STATE.NORMAL) # 恢复为正常状态
 
 # 背景板画面大小控制
@@ -119,12 +119,17 @@ func _dialogue_shader_set(value: float) -> void:
 func _set_level_tag(tag: String) -> void:
 	level_tag.text = tag
 
-# 修改剩余步数
-func _set_step(step: int) -> void:
+# 修改剩余步数 传递一下本次花费的步数
+# 移动过后至少保留为 0
+func _set_step(step: int, cost: int) -> void:
 	if step > 0:
 		step_number.text = str(step)
 	else:
 		step_number.text = "X" # 这是等于 0
 	_step_tween = TweenHelper.reset(self, _step_tween)
 	_step_tween.tween_property(step_number, "scale", Vector2.ONE * 1.2, 0.1)
+	if cost > 1:
+		_step_tween.parallel().tween_property(step_number, "modulate", Color(0.956, 0.225, 0.0, 1.0), 0.1)
 	_step_tween.tween_property(step_number, "scale", Vector2.ONE, 0.1)
+	if cost > 1:
+		_step_tween.parallel().tween_property(step_number, "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.1)

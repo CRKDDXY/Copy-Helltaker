@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://btyub1wf6wfdl"]
+
+[ext_resource type="Texture2D" uid="uid://bxi3kjki15oix" path="res://asset/helltaker/texture/map/box/boxExport0001.png" id="1_xbaxw"]
+[ext_resource type="Texture2D" uid="uid://n57ligbh43nd" path="res://asset/helltaker/texture/map/caltrop/assets100V20116.png" id="2_j0tro"]
+[ext_resource type="Script" uid="uid://bq4n0e876p6ib" path="res://scene/level/decoration/caltrop/caltrop.gd" id="2_tcj6q"]
+[ext_resource type="Texture2D" uid="uid://bwcnfx8vsca1y" path="res://asset/helltaker/texture/map/caltrop/assets100V20117.png" id="3_0rhjl"]
+[ext_resource type="Texture2D" uid="uid://dbebsldlarvad" path="res://asset/helltaker/texture/map/caltrop/assets100V20118.png" id="4_jx5pm"]
+[ext_resource type="Texture2D" uid="uid://clic7f2d6xv71" path="res://asset/helltaker/texture/map/caltrop/assets100V20119.png" id="5_ytk22"]
+[ext_resource type="Texture2D" uid="uid://vp418fnkvgkk" path="res://asset/helltaker/texture/map/caltrop/assets100V20120.png" id="6_tcj6q"]
+[ext_resource type="Texture2D" uid="uid://d4gw375hm1bhu" path="res://asset/helltaker/texture/map/caltrop/assets100V20121.png" id="7_ytk22"]
+[ext_resource type="Texture2D" uid="uid://bif5gj6q3j6xi" path="res://asset/helltaker/texture/map/caltrop/assets100V20122.png" id="8_tcj6q"]
+[ext_resource type="Texture2D" uid="uid://dkemfqbt85tlh" path="res://asset/helltaker/texture/map/caltrop/assets100V20123.png" id="9_x7wrt"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xbaxw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_j0tro")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_0rhjl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_jx5pm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ytk22")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_tcj6q")
+}],
+"loop": 0,
+"name": &"hide",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_j0tro")
+}],
+"loop": 0,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_tcj6q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ytk22")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_tcj6q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_x7wrt")
+}],
+"loop": 0,
+"name": &"show",
+"speed": 15.0
+}]
+
+[node name="Caltrop" type="TextureRect" unique_id=1063954873]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = -50.0
+offset_top = -70.0
+offset_right = 50.0
+offset_bottom = 70.0
+texture = ExtResource("1_xbaxw")
+script = ExtResource("2_tcj6q")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1274335724]
+position = Vector2(50, 70)
+scale = Vector2(0.66, 0.66)
+sprite_frames = SubResource("SpriteFrames_xbaxw")
+animation = &"idle"
+autoplay = "idle"

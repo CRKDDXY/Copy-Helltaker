@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://kn24smby1hgj"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_xqsgm"]
+[ext_resource type="Texture2D" uid="uid://b3abek2uwmxtf" path="res://asset/helltaker/texture/entity/demon/pandemonica/pand_idle.png" id="2_ijx6v"]
+
+[resource]
+script = ExtResource("1_xqsgm")
+side_image = ExtResource("2_ijx6v")
+talker_name = "•  潘徳莫妮卡,疲倦恶魔  •"
+content = "你有没有发现你每走一步都会消耗意志?在地狱,
+如果耗尽了意志,你就会归西."
+metadata/_custom_type_script = "uid://blily6d647468"

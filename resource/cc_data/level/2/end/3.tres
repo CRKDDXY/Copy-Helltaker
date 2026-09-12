@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://deck8euflqs2e"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_hqsf4"]
+[ext_resource type="Texture2D" uid="uid://bglcd36s4xweo" path="res://asset/helltaker/texture/entity/demon/modeus/mod_idle.png" id="2_moex2"]
+
+[resource]
+script = ExtResource("1_hqsf4")
+side_image = ExtResource("2_moex2")
+talker_name = "•  莫迪奥斯,魅魔  •"
+content = "他们总是这么说,也总是把我拒之门外.
+我会把你的膝盖直接打碎,这样你就不会跑了."
+error = true
+metadata/_custom_type_script = "uid://blily6d647468"

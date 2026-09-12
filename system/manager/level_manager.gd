@@ -28,11 +28,15 @@ var past_state: GAME_STATE # 上一个状态
 var game_map: GameMap # 地图
 var game_steps: int # 当前关卡的步数
 var hero: Hero # 玩家对象 - 死亡演绎传递个位置
+var will_die: bool = false # 下一步会死了
 
 # 对外的设置方法
 func _set_game_state(state: GAME_STATE) -> void:
 	past_state = game_state
 	game_state = state
+# 设置进入下一关
+func _set_to_next() -> void:
+	_set_game_state(GAME_STATE.TONEXT)
 
 # 恢复方法 -> 主要是对于暂停界面的
 func _repast_game_state() -> void:
@@ -44,13 +48,27 @@ func _selete_answer_judge(ui : HelpOrEnd ,selete_index: int) -> void:
 		1: 
 			if selete_index == 0: ui._set_state(false)
 			else: ui._set_state(true) # 其他后续/成功后续
+		2:
+			if selete_index == 0: ui._set_state(false)
+			else: ui._set_state(true) # 其他后续/成功后续
 
 # 获取死亡演绎界面的提示文本
 func _get_bad_end_tip() -> String:
 	match level_index:
 		1: return "她用双手摸着你的脸,然后扭断了你的脖子."
+		2: return "她拿出了一把棒槌,好像要完......"
 		_: return "?"
 
 # 玩家是否能移动
 func _can_hero_action() -> bool:
 	return game_state == GAME_STATE.NORMAL # 仅普通状态下玩家可以移动
+# 判定是否能开关设置界面
+func _can_open_set() -> bool:
+	return [GAME_STATE.DIE, GAME_STATE.TONEXT].find(game_state) == -1 # 死亡和进入下一关的时候不能开关设置界面
+func _can_reset_game() -> bool:
+	return _can_open_set() # 其实和设置界面是一样的 但是还是根据语义做一个接口调用
+func _can_get_help() -> bool:
+	return _can_open_set() # 同上
+# 判定是否处于某种状态下
+func _is_in_state(state: GAME_STATE) -> bool:
+	return game_state == state

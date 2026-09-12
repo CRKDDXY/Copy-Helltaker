@@ -14,7 +14,8 @@ signal true_end_shake() # 复用地刺震动
 signal true_stage_change(value: int) # 动作衔接
 
 # 使用步数移动
-signal step_change()
+signal step_change(cost: int)
+signal hero_get_hurt() # 角色受伤
 
 # 判定位置
 signal judge_success()

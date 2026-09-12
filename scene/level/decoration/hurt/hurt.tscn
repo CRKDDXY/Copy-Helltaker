@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://5neuncv6lt4t"]
+
+[ext_resource type="Texture2D" uid="uid://cmc7hhgptivl5" path="res://asset/helltaker/texture/map/decoration/hurt/huge_vfx0010.png" id="1_b28ll"]
+[ext_resource type="Texture2D" uid="uid://bxi3kjki15oix" path="res://asset/helltaker/texture/map/box/boxExport0001.png" id="1_wudeu"]
+[ext_resource type="Texture2D" uid="uid://toysyds171uy" path="res://asset/helltaker/texture/map/decoration/hurt/huge_vfx0011.png" id="2_wudeu"]
+[ext_resource type="Texture2D" uid="uid://vudj817frdkg" path="res://asset/helltaker/texture/map/decoration/hurt/huge_vfx0012.png" id="3_so2pm"]
+[ext_resource type="Texture2D" uid="uid://ycubq3c3e5eg" path="res://asset/helltaker/texture/map/decoration/hurt/huge_vfx0013.png" id="4_7vsxt"]
+[ext_resource type="Texture2D" uid="uid://djbp6uaas5s4r" path="res://asset/helltaker/texture/map/decoration/hurt/huge_vfx0014.png" id="5_h2qm0"]
+[ext_resource type="Texture2D" uid="uid://c6tb6orw7xts2" path="res://asset/helltaker/texture/map/decoration/hurt/huge_vfx0015.png" id="6_gqt2u"]
+[ext_resource type="Texture2D" uid="uid://dd311yfagmhef" path="res://asset/helltaker/texture/map/decoration/hurt/huge_vfx0016.png" id="7_qpt2i"]
+[ext_resource type="Texture2D" uid="uid://13fpue2hss86" path="res://asset/helltaker/texture/map/decoration/hurt/huge_vfx0017.png" id="8_6wjd1"]
+[ext_resource type="Texture2D" uid="uid://bmh2n7eo84nfb" path="res://asset/helltaker/texture/map/decoration/hurt/huge_vfx0018.png" id="9_em15n"]
+[ext_resource type="Texture2D" uid="uid://m7i2wm6ya5n5" path="res://asset/helltaker/texture/map/decoration/hurt/huge_vfx0019.png" id="10_l5i5y"]
+[ext_resource type="Texture2D" uid="uid://eto2cn5vc07t" path="res://asset/helltaker/texture/map/decoration/hurt/huge_vfx0020.png" id="11_w3wxx"]
+[ext_resource type="Texture2D" uid="uid://b7orsil4biqso" path="res://asset/helltaker/texture/map/decoration/hurt/huge_vfx0021.png" id="12_iqrmm"]
+[ext_resource type="Texture2D" uid="uid://25xgiin0rui6" path="res://asset/helltaker/texture/map/decoration/hurt/huge_vfx0022.png" id="13_3ayti"]
+[ext_resource type="Texture2D" uid="uid://bhndf2wsc4jwj" path="res://asset/helltaker/texture/map/decoration/hurt/huge_vfx0023.png" id="14_2m20h"]
+[ext_resource type="Texture2D" uid="uid://b6pe4tiehl3jp" path="res://asset/helltaker/texture/map/decoration/hurt/huge_vfx0024.png" id="15_2bh6l"]
+[ext_resource type="Texture2D" uid="uid://fpge6bmqfem8" path="res://asset/helltaker/texture/map/decoration/hurt/huge_vfx0025.png" id="16_bh2id"]
+[ext_resource type="Texture2D" uid="uid://dauantmjahhgs" path="res://asset/helltaker/texture/map/decoration/hurt/huge_vfx0026.png" id="17_av020"]
+[ext_resource type="Texture2D" uid="uid://cqq30wptagy5g" path="res://asset/helltaker/texture/map/decoration/hurt/huge_vfx0027.png" id="18_cjvmm"]
+[ext_resource type="Script" uid="uid://clr8qvjl23nyt" path="res://scene/level/decoration/hurt/hurt.gd" id="19_057gt"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n6xxs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_b28ll")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_wudeu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_so2pm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_7vsxt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_h2qm0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_gqt2u")
+}],
+"loop": 0,
+"name": &"type1",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_qpt2i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_6wjd1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_em15n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_l5i5y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_w3wxx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_iqrmm")
+}],
+"loop": 0,
+"name": &"type2",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_3ayti")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_2m20h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_2bh6l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_bh2id")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_av020")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_cjvmm")
+}],
+"loop": 0,
+"name": &"type3",
+"speed": 15.0
+}]
+
+[node name="Hurt" type="TextureRect" unique_id=1263018631]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = -50.0
+offset_top = -70.0
+offset_right = 50.0
+offset_bottom = 70.0
+texture = ExtResource("1_wudeu")
+script = ExtResource("19_057gt")
+
+[node name="Anima" type="AnimatedSprite2D" parent="." unique_id=1206019676]
+z_index = 2
+position = Vector2(50, 70)
+scale = Vector2(0.65, 0.65)
+sprite_frames = SubResource("SpriteFrames_n6xxs")
+animation = &"type2"

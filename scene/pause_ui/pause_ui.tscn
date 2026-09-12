@@ -8,6 +8,7 @@
 
 [node name="PauseUi" type="Control" unique_id=2126577789]
 process_mode = 3
+z_index = 2
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

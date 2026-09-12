@@ -3,6 +3,11 @@ class_name GameMap extends TileMapLayer
 var entity_map: Dictionary # 初始放置的格子的坐标 {对象: 位置} -> 不是位置-对象 是因为可以适配同一地块不只一个对象的情况
 var coord_to_entities: Dictionary # 反向映射表 {位置: [对象数组]}
 
+# 某个地块的正确坐标(9, 3) 正确坐标系
+const REF_WORLD := Vector2(654.5, 230.5) # 一个正确坐标用于校准
+
+const TILE_SIZE := 67.0 # 地块大小
+
 func _ready() -> void:
 	_init_entity_map.call_deferred() # 获取全部瓦片地址并且创建映射字典
 
@@ -20,6 +25,26 @@ func _set_box_type(box: Dictionary) -> void:
 			if entity is Box:
 				entity.type = box[coord]
 				break
+
+# 坐标校准
+func corrected_map_to_local(local_pos: Vector2i) -> Vector2:
+	var raw: Vector2 = map_to_local(local_pos)
+	var dx: float = round((raw.x - REF_WORLD.x) / TILE_SIZE) * TILE_SIZE + REF_WORLD.x
+	var dy: float = round((raw.y - REF_WORLD.y) / TILE_SIZE) * TILE_SIZE + REF_WORLD.y
+	return Vector2(dx, dy)
+# 地刺类型的添加 需要设定地刺的状态 -> 是否会因为步数变化而起落
+func _is_caltrop(pos: Vector2, caltrop: Caltrop) -> void:
+	add_child(caltrop)
+	caltrop.position = pos
+# 在代码这边向某个地块添加对象
+func _entity_add(local_pos: Vector2i, entity: PackedScene) -> void:
+	var e: Node = entity.instantiate()
+	if e is Caltrop: # 地刺类型的添加 - 设置状态
+		_is_caltrop(corrected_map_to_local(local_pos), e)
+		return
+	e.position = corrected_map_to_local(local_pos) # 坐标校准
+	add_child(e)
+	_entity_map_change(e) # 实例完过后并且向双表中添加它
 
 # 修改对象的本地坐标映射
 func _entity_map_change(node: Node) -> void:

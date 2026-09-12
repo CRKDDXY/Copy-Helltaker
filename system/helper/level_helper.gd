@@ -3,6 +3,10 @@ class_name LevelHelper
 const SK_HURT: PackedScene = preload("res://scene/level/decoration/skeleton_hurt/skeleton_hurt.tscn") # 大受击效果
 const SMALL_HURT: PackedScene = preload("res://scene/level/decoration/box/small_hurt/small_hurt.tscn") # 小受击效果
 const MOVE_BUBBLE: PackedScene = preload("res://scene/level/decoration/move_bubble/move_bubble.tscn") # 移动气泡
+const HERO_HURT: PackedScene = preload("res://scene/level/decoration/hurt/hurt.tscn") # 角色受伤的血液
+
+const BOX: PackedScene = preload("res://scene/level/decoration/box/box.tscn") # 石头
+const CALTROP: PackedScene = preload("res://scene/level/decoration/caltrop/caltrop.tscn") # 地刺
 
 # 判定并且返回某个位置上是否有某个对象
 static func _has_type(entitys: Array, type) -> Node:
@@ -15,6 +19,7 @@ static func _has_type(entitys: Array, type) -> Node:
 static func _vfx_add(pos: Vector2, vfx: PackedScene) -> void:
 	var v: Vfx = vfx.instantiate()
 	LevelManager.game_map.add_child(v)
+	v.z_index = 2 # 设置图层
 	v.position = pos # 设置位置
 	v._start() # 开始播放 - 该方法播放结束会直接回收
 
@@ -30,3 +35,12 @@ static func _delete_map(node: Node) -> void:
 # 获取某个对象的位置 一般是玩家用
 static func _get_map_loacl(node: Node) -> Vector2i:
 	return LevelManager.game_map._get_map_loacl(node)
+# 在代码这边向某个地块添加对象
+static func _add_entity_at_map(local_pos: Vector2i, entity: PackedScene) -> void:
+	LevelManager.game_map._entity_add(local_pos, entity)
+
+# 判断玩家脚下是否有地刺
+static func _stand_on_caltrop(hero: TextureRect) -> bool:
+	var hero_local: Vector2i = _get_map_loacl(hero) # 获取玩家本地位置
+	var hero_stand_array: Array = LevelManager.game_map._get_entities_at(hero_local)
+	return _has_type(hero_stand_array, Caltrop) != null # 判定移动结束后玩家是否踩在地刺上

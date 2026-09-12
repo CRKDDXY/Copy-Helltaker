@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://cjcwks2jdohoj"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_w8x06"]
+[ext_resource type="Texture2D" uid="uid://b3abek2uwmxtf" path="res://asset/helltaker/texture/entity/demon/pandemonica/pand_idle.png" id="2_qpdid"]
+
+[resource]
+script = ExtResource("1_w8x06")
+side_image = ExtResource("2_qpdid")
+talker_name = "•  潘徳莫妮卡,疲倦恶魔  •"
+content = "对您的服务已结束,请对本次为您服务的客服打分."
+metadata/_custom_type_script = "uid://blily6d647468"

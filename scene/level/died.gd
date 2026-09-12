@@ -22,5 +22,5 @@ func _hero_died(hero_pos: Vector2) -> void:
 	_tween.parallel().tween_property(blackground, "color:a", 1.0, 0.01) # 很快 但并不是直接出现
 	_tween.parallel().tween_callback(
 		func():
-			SceneHelper._reto_level(1)
+			SceneHelper._reto_level(LevelManager.level_index) # 死亡过后向当前关卡跳跃重置
 	).set_delay(0.7)

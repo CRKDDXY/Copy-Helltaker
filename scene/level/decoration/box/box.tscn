@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://bd0nav0r25lgg" path="res://asset/helltaker/texture/map/box/boxExport0011.png" id="12_8jtt8"]
 
 [node name="Box" type="TextureRect" unique_id=1120071796]
+z_index = 1
 offset_left = -49.000004
 offset_top = -71.0
 offset_right = 50.999996

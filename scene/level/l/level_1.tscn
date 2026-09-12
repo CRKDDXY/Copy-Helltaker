@@ -69,7 +69,6 @@ frame_progress = 0.0
 script = ExtResource("3_p1quh")
 
 [node name="BackColor" parent="Help" index="1" unique_id=118042420]
-visible = true
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -79,7 +78,6 @@ offset_left = -821.0
 offset_top = -484.5
 offset_right = 821.0
 offset_bottom = 484.5
-color = Color(0.007843138, 0.007843138, 0.105882354, 0)
 
 [node name="DialogueBack" parent="Help" index="2" unique_id=347616388]
 visible = true
@@ -87,9 +85,6 @@ material = SubResource("ShaderMaterial_7e560")
 
 [node name="Left" parent="Help" index="3" unique_id=1120193469]
 offset_bottom = 10.000122
-
-[node name="StepNumber" parent="Help/Left" index="0" unique_id=215749445]
-pivot_offset = Vector2(112, 112)
 
 [node name="Right" parent="Help" index="4" unique_id=1856337882]
 offset_right = 6.999756

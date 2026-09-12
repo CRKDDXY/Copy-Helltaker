@@ -22,7 +22,12 @@ func _save_base_pos() -> void:
 
 # 判定本次移动过后是否还存活 也就是是否被踢到墙上了
 func _can_move(pos: Vector2, dir: Vector2i) -> bool:
-	return LevelHelper._try_move(pos, dir).size() == 0
+	var entitys: Array = LevelHelper._try_move(pos, dir)
+	if entitys.size() == 0:
+		return true
+	elif entitys.size() == 1 and LevelHelper._has_type(entitys, Caltrop): # 也可以往地刺上推
+		return true
+	return false
 
 # 被踹移动了
 func _move() -> void:

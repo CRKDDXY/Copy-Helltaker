@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://dx460n4kta5u2"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_6rc4k"]
+[ext_resource type="Texture2D" uid="uid://c3prwi6te1srv" path="res://asset/helltaker/texture/entity/demon/pandemonica/pand_flust.png" id="2_0jid4"]
+
+[resource]
+script = ExtResource("1_6rc4k")
+side_image = ExtResource("2_0jid4")
+talker_name = "•  潘徳莫妮卡,疲倦恶魔  •"
+content = "感谢您的反馈,期待您的下次来电."
+metadata/_custom_type_script = "uid://blily6d647468"

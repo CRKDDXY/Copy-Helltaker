@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://d1aeyj4okstjf"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_urgs6"]
+[ext_resource type="Texture2D" uid="uid://bglcd36s4xweo" path="res://asset/helltaker/texture/entity/demon/modeus/mod_idle.png" id="2_yas7g"]
+
+[resource]
+script = ExtResource("1_urgs6")
+side_image = ExtResource("2_yas7g")
+talker_name = "•  莫迪奥斯,魅魔  •"
+content = "我的名字是潘德莫妮卡，地狱的客服.
+我能帮你些什么?"
+answer_index = 1
+selete = Array[String](["现在没有任何人来打扰我们,真是好极了.", "我现在没空,我忙着攻略其他恶魔."])
+metadata/_custom_type_script = "uid://blily6d647468"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://c1c71khcjhqxh"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_otyap"]
+[ext_resource type="Texture2D" uid="uid://hpbq2h2bk7fd" path="res://asset/helltaker/texture/entity/demon/modeus/mod_close.png" id="2_imjyw"]
+
+[resource]
+script = ExtResource("1_otyap")
+side_image = ExtResource("2_imjyw")
+talker_name = "•  莫迪奥斯,魅魔  •"
+content = "恶魔后宫?真是个蠢材!她们会把你慢慢地撕成碎片,
+而我就等着看戏."
+success = true
+metadata/_custom_type_script = "uid://blily6d647468"
