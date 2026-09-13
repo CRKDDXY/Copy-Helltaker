@@ -72,3 +72,6 @@ func _can_get_help() -> bool:
 # 判定是否处于某种状态下
 func _is_in_state(state: GAME_STATE) -> bool:
 	return game_state == state
+# 判定是否不在某个状态中
+func _is_un_state(state: GAME_STATE) -> bool:
+	return game_state != state

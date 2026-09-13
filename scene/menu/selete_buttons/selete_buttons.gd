@@ -29,7 +29,7 @@ func _init_config(show_size: int, content: Array[String]) -> void:
 func _input(event: InputEvent) -> void:
 	if _working == false:
 		return
-	elif LevelManager._is_in_state(LevelManager.GAME_STATE.DIALOGUE) == false:
+	elif LevelManager._is_un_state(LevelManager.GAME_STATE.SET) == false:
 		return
 	# 吃上下
 	if event is InputEventKey:

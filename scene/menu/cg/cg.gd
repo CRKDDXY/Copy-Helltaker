@@ -7,7 +7,16 @@ class_name CG extends Control
 
 var _tween: Tween
 
+# 接口提炼
+func _processor(cg_image: Texture, cg_back: bool) -> void:
+	if cg_image != null:
+		_appear(cg_image, cg_back) # 显示
+	else:
+		hide()
+
+# cg出现
 func _appear(cg_image: Texture, cg_back: bool) -> void:
+	show()
 	cg.texture = cg_image # 设置图片
 	if cg_back:
 		back.rotation_degrees = -2

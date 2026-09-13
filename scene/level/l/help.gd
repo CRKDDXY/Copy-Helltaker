@@ -38,6 +38,8 @@ const PH_DATA: CcData = preload("res://resource/cc_data/menu/return_from_level/p
 func _ready() -> void:
 	dialogue_back.material = dialogue_back.material.duplicate(true) # 深拷贝一次 让资源单一化 防止重置场景吃到之前的设置
 	shader = dialogue_back.material # 获取背景板的shader
+	
+	CcBus.help_content_additional.connect(_content_additional) # 内容追加/附加 - 类似于给分支用的一个接口
 
 # 关卡内控制下一句的
 func _input(event: InputEvent) -> void:
@@ -133,3 +135,8 @@ func _set_step(step: int, cost: int) -> void:
 	_step_tween.tween_property(step_number, "scale", Vector2.ONE, 0.1)
 	if cost > 1:
 		_step_tween.parallel().tween_property(step_number, "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.1)
+
+# 内容附加
+func _content_additional(c :CcData) -> void:
+	print("内容追加")
+	this_c.append(c) # 向末尾附加

@@ -10,10 +10,12 @@
 [ext_resource type="Resource" uid="uid://jtvrj7ugh5vc" path="res://resource/cc_data/level/2/help/3.tres" id="6_6wlm3"]
 [ext_resource type="Resource" uid="uid://orjm51gngwjg" path="res://resource/cc_data/level/2/help/4.tres" id="7_xybll"]
 [ext_resource type="Resource" uid="uid://cjcwks2jdohoj" path="res://resource/cc_data/level/2/help/5.tres" id="8_tpft2"]
+[ext_resource type="Resource" uid="uid://dlcfnkc1g8asi" path="res://resource/cc_data/level/2/help/8.tres" id="9_wdlru"]
 [ext_resource type="Resource" uid="uid://b7o2m6ymesqwh" path="res://resource/cc_data/level/2/end/1.tres" id="9_xybll"]
 [ext_resource type="Resource" uid="uid://d1aeyj4okstjf" path="res://resource/cc_data/level/2/end/2.tres" id="10_tpft2"]
 [ext_resource type="Resource" uid="uid://deck8euflqs2e" path="res://resource/cc_data/level/2/end/3.tres" id="11_wdlru"]
 [ext_resource type="Resource" uid="uid://c1c71khcjhqxh" path="res://resource/cc_data/level/2/end/4.tres" id="12_5hsly"]
+[ext_resource type="PackedScene" uid="uid://bimefoxvr30uw" path="res://scene/level/decoration/rating/rating.tscn" id="15_tpft2"]
 
 [node name="Level2" unique_id=485248914 instance=ExtResource("1_gui13")]
 script = ExtResource("2_slis1")
@@ -29,7 +31,7 @@ Vector2i(10, 3): 0
 }
 steps = 24
 level_tag = "Ⅱ"
-help_cc = Array[ExtResource("3_qcl7r")]([ExtResource("4_ktixw"), ExtResource("5_yju21"), ExtResource("6_6wlm3"), ExtResource("7_xybll"), ExtResource("8_tpft2")])
+help_cc = Array[ExtResource("3_qcl7r")]([ExtResource("4_ktixw"), ExtResource("5_yju21"), ExtResource("6_6wlm3"), ExtResource("7_xybll"), ExtResource("8_tpft2"), ExtResource("9_wdlru")])
 end_cc = Array[ExtResource("3_qcl7r")]([ExtResource("9_xybll"), ExtResource("10_tpft2"), ExtResource("11_wdlru"), ExtResource("12_5hsly")])
 success_pos = Array[Vector2i]([Vector2i(9, 5)])
 
@@ -66,6 +68,9 @@ script = ExtResource("3_ijrml")
 
 [node name="DialogueBack" parent="Help" index="2" unique_id=347616388]
 visible = true
+
+[node name="Rating" parent="Help" index="7" unique_id=500910133 instance=ExtResource("15_tpft2")]
+layout_mode = 1
 
 [node name="BadEnd" parent="." index="2" unique_id=842050136]
 z_index = 3

@@ -20,3 +20,6 @@ class_name CcData extends Resource
 # 成功
 @export var success: bool # 选对了 -> 这里会调一个小动画
 @export var error: bool # 选错了 -> 下一步跳转死亡演绎
+
+# 特殊部分
+@export var spe_bus: LevelBus.SPEBUS = LevelBus.SPEBUS.NONE # 默认为空

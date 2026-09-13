@@ -19,3 +19,10 @@ signal hero_get_hurt() # 角色受伤
 
 # 判定位置
 signal judge_success()
+
+# 特殊演绎信号 单独服务于某ui脚本
+enum SPEBUS{
+	NONE, # 空
+	RATING # 第二关帮助部分的服务评分
+}
+signal server_rating()

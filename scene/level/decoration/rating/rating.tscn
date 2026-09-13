@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://bimefoxvr30uw"]
+
+[ext_resource type="Script" uid="uid://dds755y7jkqjc" path="res://scene/level/decoration/rating/rating.gd" id="1_m64wa"]
+[ext_resource type="Texture2D" uid="uid://bj85xwsluydbo" path="res://asset/helltaker/texture/ui/rating/W_selection.png" id="1_u1eeb"]
+
+[node name="Rating" type="Control" unique_id=500910133]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_m64wa")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=439550144]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -140.5
+offset_top = -20.0
+offset_right = 140.5
+offset_bottom = 174.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 31
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer" unique_id=1740972099]
+modulate = Color(0.9019608, 0.3019608, 0.31764707, 1)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -10)
+offset_transform_scale = Vector2(0.67, 0.67)
+texture = ExtResource("1_u1eeb")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=361132297]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 110
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/Label" unique_id=67493658]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 110
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect2" type="TextureRect" parent="HBoxContainer" unique_id=552491809]
+modulate = Color(0.9174943, 0.3354571, 0.34434277, 1)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -10)
+offset_transform_scale = Vector2(0.67, 0.67)
+texture = ExtResource("1_u1eeb")
+stretch_mode = 5
+flip_h = true

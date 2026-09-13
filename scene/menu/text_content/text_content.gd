@@ -15,6 +15,12 @@ var _tween: Tween # 补间
 
 # 刷新对话内容
 func _update_size_and_sentence(cc: CcData, end: int = 1) -> void:
+	
+	# 特殊信号的释放为单独服务向
+	if cc.spe_bus != LevelBus.SPEBUS.NONE:
+		_sep_bus_handle(cc.spe_bus)
+		return
+	
 	# 名称部分
 	CcBus.talker_name_change.emit(cc.talker_name)
 
@@ -33,19 +39,13 @@ func _update_size_and_sentence(cc: CcData, end: int = 1) -> void:
 		SideImageBus.side_image_change.emit(cc.side_image)
 	if cc.side_image == null:
 		SideImageBus.side_image_hide.emit()
-	if cc.cg_image != null:
-		cg.show()
-		cg._appear(cc.cg_image, cc.cg_back) # 显示
-	else:
-		cg.hide()
+	
+	# cg部分
+	cg._processor(cc.cg_image, cc.cg_back)
 
 	# 成功的小动画
-	if end == 1: # Answer.SUCCESS 枚举传过来是1
-		anima_tip.hide()
-		success._anima_play()
-	else:
-		anima_tip.show()
-		success.hide()
+	anima_tip.visible = (end != 1) # Answer.SUCCESS 枚举传过来是1
+	success._processor(end)
 
 # 展示功能选项按钮
 func _into_selete(selete: Array[String]) -> void:
@@ -69,3 +69,8 @@ func _in_selete() -> bool:
 # 获取选中的选项下标
 func _get_selete_index() -> int:
 	return selete_buttons.index
+
+# 特殊演绎信号
+func _sep_bus_handle(type: LevelBus.SPEBUS) -> void:
+	match type:
+		LevelBus.SPEBUS.RATING: LevelBus.server_rating.emit()

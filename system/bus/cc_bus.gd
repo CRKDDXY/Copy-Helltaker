@@ -7,3 +7,5 @@ signal next_sentence(content: String)
 signal talker_name_change(talker_name: String)
 signal anima_tip_show()
 signal anima_tip_hide()
+
+signal help_content_additional(c: CcData) # 内容附加
