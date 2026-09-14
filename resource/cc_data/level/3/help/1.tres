@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://bt0o1fx72yd4x"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_mtvl0"]
+[ext_resource type="Texture2D" uid="uid://bglcd36s4xweo" path="res://asset/helltaker/texture/entity/demon/modeus/mod_idle.png" id="2_r2pmi"]
+
+[resource]
+script = ExtResource("1_mtvl0")
+is_appear = true
+side_image = ExtResource("2_r2pmi")
+talker_name = "•  莫迪奥斯,魅魔  •"
+content = "提示?简单的很,每关都跳过!集齐所有恶魔!
+和你的后宫们做羞羞的事情....."
+metadata/_custom_type_script = "uid://blily6d647468"

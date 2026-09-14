@@ -5,4 +5,5 @@ static func _reto_level(index: int) -> void:
 	match index:
 		1: SceneManager.change_scene_async("res://scene/level/l/level_1.tscn", true)
 		2: SceneManager.change_scene_async("res://scene/level/l/level_2.tscn", true)
+		3: SceneManager.change_scene_async("res://scene/level/l/level_3.tscn", true)
 		_: SceneManager.change_scene_async("res://scene/menu/menu.tscn", true) # 错误的关卡号默认向主菜单跳转

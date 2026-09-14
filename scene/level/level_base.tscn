@@ -5,9 +5,12 @@
 [ext_resource type="Texture2D" uid="uid://dpg18ulgt2etv" path="res://asset/helltaker/texture/map/hud/mainUIexport_bUI2.png" id="2_b76jg"]
 [ext_resource type="Texture2D" uid="uid://bffcit0oiah0q" path="res://asset/helltaker/texture/map/hud/mainUIexport_fUI0001.png" id="3_sxytk"]
 [ext_resource type="PackedScene" uid="uid://cs214xaybcsin" path="res://scene/level/decoration/fire/fire.tscn" id="4_baupm"]
+[ext_resource type="PackedScene" uid="uid://c6y4a2qcmu5tf" path="res://scene/entity/demon/cerberus/cerberus.tscn" id="6_eyoe4"]
 [ext_resource type="PackedScene" uid="uid://d3o64iywmfs7f" path="res://scene/level/decoration/air/air.tscn" id="9_iypv0"]
 [ext_resource type="PackedScene" uid="uid://btyub1wf6wfdl" path="res://scene/level/decoration/caltrop/caltrop.tscn" id="10_e8ukr"]
 [ext_resource type="PackedScene" uid="uid://jpo35r7o4u0" path="res://scene/entity/demon/modeus/modeus.tscn" id="11_huv15"]
+[ext_resource type="PackedScene" uid="uid://csjfmkej06bp0" path="res://scene/level/decoration/key/Key.tscn" id="12_oe86g"]
+[ext_resource type="PackedScene" uid="uid://chyh2twnv2ado" path="res://scene/level/decoration/door/door.tscn" id="13_bhkwa"]
 [ext_resource type="PackedScene" uid="uid://cidewdkuopm0g" path="res://scene/entity/hero/hero.tscn" id="14_ekkbj"]
 [ext_resource type="PackedScene" uid="uid://txg12ve5owtb" path="res://scene/entity/enemy/skeleton/skeleton.tscn" id="15_b76jg"]
 [ext_resource type="PackedScene" uid="uid://3gihs5j14nod" path="res://scene/entity/demon/pandemonica/pandemonica.tscn" id="16_sxytk"]
@@ -27,6 +30,7 @@
 [ext_resource type="Texture2D" uid="uid://efbj6o6v1q23" path="res://asset/helltaker/texture/entity/hero/die/death_P20007.png" id="30_lf3ha"]
 [ext_resource type="Texture2D" uid="uid://dgtll556k2yvs" path="res://asset/helltaker/texture/entity/hero/die/death_P20008.png" id="31_1kecg"]
 [ext_resource type="Texture2D" uid="uid://dy72wyvab7j16" path="res://asset/helltaker/texture/entity/hero/die/death_P20009.png" id="32_al320"]
+[ext_resource type="Script" uid="uid://cvasi607gl2n" path="res://scene/level/l/help.gd" id="32_lmovj"]
 [ext_resource type="Texture2D" uid="uid://cwwlq1niqpeg8" path="res://asset/helltaker/texture/entity/hero/die/death_P20010.png" id="33_hhnw7"]
 [ext_resource type="Texture2D" uid="uid://dqvo2p7gs2brs" path="res://asset/helltaker/texture/entity/hero/die/death_P20011.png" id="34_4ln8v"]
 [ext_resource type="PackedScene" uid="uid://cm5imtq2hvcvf" path="res://scene/level/bad_end/bad_end.tscn" id="34_iypv0"]
@@ -46,6 +50,9 @@ scenes/4/scene = ExtResource("17_baupm")
 scenes/5/scene = ExtResource("9_iypv0")
 scenes/6/scene = ExtResource("10_e8ukr")
 scenes/7/scene = ExtResource("11_huv15")
+scenes/8/scene = ExtResource("12_oe86g")
+scenes/9/scene = ExtResource("13_bhkwa")
+scenes/10/scene = ExtResource("6_eyoe4")
 
 [sub_resource type="TileSet" id="TileSet_jewbg"]
 tile_size = Vector2i(67, 67)
@@ -296,6 +303,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("32_lmovj")
 metadata/_edit_lock_ = true
 
 [node name="TextTips" type="HBoxContainer" parent="Help" unique_id=19308899]
@@ -336,7 +344,6 @@ grow_vertical = 2
 color = Color(0.007843138, 0.007843138, 0.105882354, 0)
 
 [node name="DialogueBack" type="TextureRect" parent="Help" unique_id=347616388]
-visible = false
 material = SubResource("ShaderMaterial_iypv0")
 layout_mode = 1
 anchors_preset = 14

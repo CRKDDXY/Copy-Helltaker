@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://csjfmkej06bp0"]
+
+[ext_resource type="Texture2D" uid="uid://bxi3kjki15oix" path="res://asset/helltaker/texture/map/box/boxExport0001.png" id="1_5n57o"]
+[ext_resource type="Script" uid="uid://d1litmr4raqpy" path="res://scene/level/decoration/key/key.gd" id="1_vrc1i"]
+[ext_resource type="Texture2D" uid="uid://dapopaf5kde75" path="res://asset/helltaker/texture/key/assets100V20104.png" id="2_lcfmu"]
+[ext_resource type="Texture2D" uid="uid://bwva7tf1ovjhd" path="res://asset/helltaker/texture/key/assets100V20105.png" id="3_5n57o"]
+[ext_resource type="Texture2D" uid="uid://dlm6msderg621" path="res://asset/helltaker/texture/key/assets100V20106.png" id="4_ovxi7"]
+[ext_resource type="Texture2D" uid="uid://cwcjh3nmsdvtx" path="res://asset/helltaker/texture/key/assets100V20107.png" id="5_vnefs"]
+[ext_resource type="Texture2D" uid="uid://b0hs8r5htdhi6" path="res://asset/helltaker/texture/key/assets100V20108.png" id="6_diupf"]
+[ext_resource type="Texture2D" uid="uid://rj0okfmqk6p0" path="res://asset/helltaker/texture/key/assets100V20109.png" id="7_4bx3v"]
+[ext_resource type="Texture2D" uid="uid://c71duvxx0hnl2" path="res://asset/helltaker/texture/key/assets100V20110.png" id="8_ks3eb"]
+[ext_resource type="Texture2D" uid="uid://bkgg1lsxmtmy8" path="res://asset/helltaker/texture/key/assets100V20111.png" id="9_tywm0"]
+[ext_resource type="Texture2D" uid="uid://br23bspq68xpd" path="res://asset/helltaker/texture/key/assets100V20112.png" id="10_q113r"]
+[ext_resource type="Texture2D" uid="uid://bonc7de20aeju" path="res://asset/helltaker/texture/key/assets100V20113.png" id="11_ojciy"]
+[ext_resource type="Texture2D" uid="uid://cw8k4ugtbt44p" path="res://asset/helltaker/texture/key/assets100V20114.png" id="12_48feu"]
+[ext_resource type="Texture2D" uid="uid://c2ed0obpw1ddp" path="res://asset/helltaker/texture/key/assets100V20115.png" id="13_vekus"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_swgvu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_lcfmu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_5n57o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ovxi7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_vnefs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_diupf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_4bx3v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ks3eb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_tywm0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_q113r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_ojciy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_48feu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_vekus")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 16.0
+}]
+
+[node name="Key" type="TextureRect" unique_id=1982601731]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = -50.0
+offset_top = -70.0
+offset_right = 50.0
+offset_bottom = 70.0
+texture = ExtResource("1_5n57o")
+script = ExtResource("1_vrc1i")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1553218954]
+position = Vector2(51, 68)
+scale = Vector2(0.65, 0.65)
+sprite_frames = SubResource("SpriteFrames_swgvu")
+autoplay = "default"
+frame_progress = 0.9240263

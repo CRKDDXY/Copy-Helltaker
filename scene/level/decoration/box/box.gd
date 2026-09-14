@@ -1,4 +1,4 @@
-class_name Box extends TextureRect
+class_name Box extends Obstacle
 
 @export var box_type: Array[Texture] # 贴图
 
@@ -57,3 +57,16 @@ func _process(_delta: float) -> void:
 		round(MathHelper.randf_no_middle(-1.0, 1.0, -0.5, 0.5) * shake_intensity.y)
 	)
 	position = base_pos + offset
+
+func _handle(dir: Vector2, _tween: Tween) -> void:
+	if _can_move(position, dir):
+		_tween.tween_method(LevelHelper._entity_move.bind(self), position, position + dir * Vector2.ONE * 67, 0.08).set_ease(Tween.EASE_OUT_IN)
+		_tween.tween_callback( # 踹移动了
+			func():
+				LevelHelper._updata_map(self)
+				_save_base_pos() # 重新记录位置
+		)
+		_move()
+	else:
+		_tween.tween_callback(func(): pass)
+		_shake() # 晃动 + vfx效果

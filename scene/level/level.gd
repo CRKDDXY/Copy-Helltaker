@@ -32,12 +32,11 @@ func _ready() -> void:
 	LevelBus.step_change.connect(_step_updata) # 步数减1
 	LevelBus.level_pass.connect(func(): _help._normal.call_deferred(end_cc)) # 跳过本关
 	LevelBus.judge_success.connect(_judge_success) # 判定是否成功了
-	
+	LevelBus.hero_already.connect(_add_caltrop) # 添加地刺
+	 
 	tile_map._set_box_type.call_deferred(stoen) # 修改石头纹理
 	_help._set_step.call_deferred(steps, 0) # 设置起始步数
 	_help._set_level_tag.call_deferred(level_tag) # 设置编号
-	
-	_add_caltrop() # 这里添加地刺的时候不能延迟 不然会出错 设置图层来区分先后就好
 
 # 添加地刺部分
 func _add_caltrop() -> void:

@@ -1,13 +1,20 @@
 class_name Hero extends TextureRect
 
+# hero脚本 + 移动处理器
+# 本质移动操作处理器 hero并没有多少个体的东西
+
 @onready var anima: AnimatedSprite2D = $AnimatedSprite2D
 
 var _tween: Tween # 主要用于移动的补间
 var _blood_tween: Tween # 角色闪红补间 不用之前的统一补间 保持之前调好的手感
 
+var cost: int = 0 # 本次移动调用的步数
+
 func _ready() -> void:
 	LevelManager.hero = self
+	LevelManager.have_key = false
 	
+	LevelBus.hero_already.emit()
 	LevelBus.true_end.connect(_stage_begin)
 	LevelBus.true_stage_change.connect(_stage_next)
 	
@@ -49,70 +56,28 @@ func _try_move(dir: Vector2) -> void:
 		anima.flip_h = dir.x < 0
 	# 移动判定
 	var goal_pos_entity: Array = LevelHelper._try_move(position, dir)  # 传过去获取目标位置上的对象们
+	var should_try_thrid: bool = false # 是否还要继续进行处理
 	_tween = TweenHelper.reset(self, _tween) # 初始统一补间
-	var cost: int = 0 # 调用的步数
-	var is_actioned: bool = false
+	cost = 0 # 重置步数
 	 # 可以移动的情况 除了空地还有就是只有地刺的格子
-	if goal_pos_entity.size() == 0 or (goal_pos_entity.size() == 1 and LevelHelper._has_type(goal_pos_entity, Caltrop)):
-		cost = 1
-		is_actioned = true
-		_anima_change("move") # 设置动画
-		LevelHelper._vfx_add(position, LevelHelper.MOVE_BUBBLE) # 添加移动气泡
-		# 移动部分
-		_tween.tween_method(_entity_move.bind(self), position, position + dir * Vector2.ONE * 67, 0.08).set_ease(Tween.EASE_OUT_IN)
-		# 对应的更改自身在地图表中的位置 此处装在回调内是因为更新是依靠坐标来的 所以得等到移动到位后才能继续移动
-		_tween.tween_callback(
-			func():
-				LevelHelper._updata_map(self)
-				LevelBus.judge_success.emit() # 判定位置在移动结束后
-		)
+	if goal_pos_entity.size() == 0:
+		_easy_move(dir) # 空白的直接尝试移动就行了
+	elif goal_pos_entity.size() == 1:
+		should_try_thrid = _try_again_move(goal_pos_entity, dir) # 目标格子单位不为空 再次尝试移动
+	if should_try_thrid: # 涉及hero踢东西的情况
+		_other_action_tyep(goal_pos_entity, dir)
+	# 收尾部分
+	if cost != 0:
+		if TweenHelper.is_valid(_tween):
+			await _tween.finished
+		if LevelHelper._stand_on_caltrop(self): # 判定是否站在了此地刺上面 会有额外扣步数和特效
+			cost = 2
+			LevelBus.true_end_shake.emit() # 震动部分
+			_get_hurt()
 	else:
-		# 骷髅和石头互斥 不会同时在一个格子上
-		var sk: Sk = LevelHelper._has_type(goal_pos_entity, Sk) # 是否有骷髅
-		var box: Box = LevelHelper._has_type(goal_pos_entity, Box) # 是否有石头
-		if sk != null:
-			cost = 1
-			is_actioned = true
-			_anima_change("kick")
-			if sk._is_live(sk.position, dir): # 把目标位置传过去 再加方向
-				_tween.tween_method(_entity_move.bind(sk), sk.position, sk.position + dir * Vector2.ONE * 67, 0.08).set_ease(Tween.EASE_OUT_IN)
-				_tween.tween_callback(func(): LevelHelper._updata_map(sk)) # 没死亡才更新位置
-				sk._get_hurt(dir) # 传递收击方向
-			else:
-				# 骷髅死亡
-				sk._get_die()
-				_tween.tween_callback(func(): LevelHelper._delete_map(sk)) # 如果是死亡那么删除表中对象位置
-		elif box != null: # 石头应该是没有被提烂的情况 只有移动和摇晃
-			cost = 1
-			is_actioned = true
-			_anima_change("kick")
-			if box._can_move(box.position, dir):
-				_tween.tween_method(_entity_move.bind(box), box.position, box.position + dir * Vector2.ONE * 67, 0.08).set_ease(Tween.EASE_OUT_IN)
-				_tween.tween_callback( # 踹移动了
-					func():
-						LevelHelper._updata_map(box)
-						box._save_base_pos() # 重新记录位置
-				)
-				box._move()
-			else:
-				box._shake()
-				TweenHelper.kill(_tween)
-		else:
-			TweenHelper.kill(_tween)
-	# 判定玩家结束后脚下是否是地刺
-	if TweenHelper.is_valid(_tween):
-		await _tween.finished
-	var is_hurt: bool = LevelHelper._stand_on_caltrop(self) # 这里只是判定了位置 但是没有判定是否移动过
-	if is_hurt and is_actioned:
-		cost = 2
-		LevelBus.true_end_shake.emit() # 震动部分
-		_get_hurt()
-	# 扣除步数
+		TweenHelper.kill(_tween)
+	# 最后扣除步数
 	LevelBus.step_change.emit(cost) # 需要传递消耗的步数
-
-# 对象移动
-func _entity_move(value: Vector2, entity: Node) -> void:
-	entity.position = value
 
 # 动画控制
 func _anima_change(anima_name: String) -> void:
@@ -127,3 +92,48 @@ func _get_hurt() -> void:
 	_blood_tween = TweenHelper.reset(self, _tween)
 	_blood_tween.tween_property(anima, "modulate", Color(1.0, 0.0, 0.0, 1.0), 0.1)
 	_blood_tween.tween_property(anima, "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.1)
+
+
+# 角色移动部分
+# 正常向空白格子移动
+func _easy_move(dir: Vector2) -> void:
+	cost = 1
+	_anima_change("move") # 设置动画
+	LevelHelper._vfx_add(position, LevelHelper.MOVE_BUBBLE) # 添加移动气泡
+	# 移动部分
+	_tween.tween_method(LevelHelper._entity_move.bind(self), position, position + dir * Vector2.ONE * 67, 0.08).set_ease(Tween.EASE_OUT_IN)
+	# 对应的更改自身在地图表中的位置 此处装在回调内是因为更新是依靠坐标来的 所以得等到移动到位后才能继续移动
+	_tween.tween_callback(
+		func():
+			LevelHelper._updata_map(self) # 更新自己双表中的位置
+			LevelBus.judge_success.emit() # 判定位置在移动结束后
+	)
+
+# 再次尝试移动 此方法传来的entitys大小必为1
+func _try_again_move(entitys: Array, dir: Vector2) -> bool:
+	if LevelHelper._has_type(entitys, Caltrop): # 地刺
+		_easy_move(dir)
+	elif LevelHelper._has_type(entitys, Key): # 钥匙
+		_easy_move(dir)
+		LevelManager.have_key = true
+		LevelHelper._vfx_add(position + dir * Vector2.ONE * 67, LevelHelper.KEY) # 在key的脚下放效果
+		_tween.tween_callback(func(): LevelHelper._delete_map(entitys[0]))
+	elif LevelHelper._has_type(entitys, Door): # 门 -> 门虽然是继承的box 但是这里不传递出去了 否者玩家移动得解耦成信号 看后续是否有必要再考虑改
+		if LevelManager.have_key:
+			_tween.tween_callback(func(): LevelHelper._delete_map(entitys[0])) # 清除
+			_easy_move(dir) # 移动
+			LevelHelper._vfx_add(position + dir * Vector2.ONE * 67, LevelHelper.KEY) # 在key的脚下放效果
+			return false
+	return true
+
+# 其他情况部分 踢某个对象
+func _to_handle(obstacle: Obstacle, dir: Vector2) -> void:
+	cost = 1
+	_anima_change("kick")
+	obstacle._handle(dir, _tween) # 对应的传递给对象自身去处理
+
+func _other_action_tyep(entitys: Array, dir: Vector2) -> void:
+	for entity in entitys:
+		if entity is Obstacle: # 面对的是某个具体的障碍物
+			_to_handle(entity, dir)
+			break

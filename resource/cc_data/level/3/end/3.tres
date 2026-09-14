@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://csq03qhmonxhs"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_vcjmc"]
+[ext_resource type="Texture2D" uid="uid://p3jumfev0l67" path="res://asset/helltaker/texture/entity/demon/cerberus/cer_idle.png" id="2_vcjmc"]
+
+[resource]
+script = ExtResource("1_vcjmc")
+side_image = ExtResource("2_vcjmc")
+talker_name = "•  莫迪奥斯,魅魔  •"
+content = "我们需要一个人类来打开地狱之门.... 碎片也行."
+error = true
+metadata/_custom_type_script = "uid://blily6d647468"

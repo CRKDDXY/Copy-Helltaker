@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://dheorjila4y7g" path="res://asset/helltaker/texture/entity/enemy/skeleton/die/particle0008.png" id="8_xte2q"]
 
 [node name="Wreckage" type="TextureRect" unique_id=889493621]
+z_index = 4
 offset_left = -20.0
 offset_top = -12.0
 offset_right = 20.0

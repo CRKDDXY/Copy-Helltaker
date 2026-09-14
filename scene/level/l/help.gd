@@ -130,6 +130,7 @@ func _set_step(step: int, cost: int) -> void:
 		step_number.text = "X" # 这是等于 0
 	_step_tween = TweenHelper.reset(self, _step_tween)
 	_step_tween.tween_property(step_number, "scale", Vector2.ONE * 1.2, 0.1)
+	step_number.modulate = Color(1.0, 1.0, 1.0, 1.0) # 如果有设置颜色的情况先重置
 	if cost > 1:
 		_step_tween.parallel().tween_property(step_number, "modulate", Color(0.956, 0.225, 0.0, 1.0), 0.1)
 	_step_tween.tween_property(step_number, "scale", Vector2.ONE, 0.1)
@@ -138,5 +139,4 @@ func _set_step(step: int, cost: int) -> void:
 
 # 内容附加
 func _content_additional(c :CcData) -> void:
-	print("内容追加")
 	this_c.append(c) # 向末尾附加

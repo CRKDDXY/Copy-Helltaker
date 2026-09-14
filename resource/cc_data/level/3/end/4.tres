@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://dnew32u1swy0i"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_cqvlm"]
+[ext_resource type="Texture2D" uid="uid://dljd0hdnf1clc" path="res://asset/helltaker/texture/entity/demon/cerberus/cer_happy.png" id="2_cqvlm"]
+
+[resource]
+script = ExtResource("1_cqvlm")
+side_image = ExtResource("2_cqvlm")
+talker_name = "•  莫迪奥斯,魅魔  •"
+content = "耶!是时候去祸害人间了!"
+success = true
+metadata/_custom_type_script = "uid://blily6d647468"

@@ -15,11 +15,11 @@
 
 [node name="Box" type="TextureRect" unique_id=1120071796]
 z_index = 1
-offset_left = -49.000004
-offset_top = -71.0
-offset_right = 50.999996
-offset_bottom = 69.0
-scale = Vector2(0.674, 0.674)
+offset_left = -50.000004
+offset_top = -71.00001
+offset_right = 49.999996
+offset_bottom = 68.99999
+scale = Vector2(0.66, 0.66)
 pivot_offset = Vector2(50, 70)
 texture = ExtResource("1_rba7u")
 script = ExtResource("2_puf0j")

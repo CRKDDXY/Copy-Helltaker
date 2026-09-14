@@ -4,8 +4,6 @@ var entity_map: Dictionary # 初始放置的格子的坐标 {对象: 位置} -> 
 var coord_to_entities: Dictionary # 反向映射表 {位置: [对象数组]}
 
 # 某个地块的正确坐标(9, 3) 正确坐标系
-const REF_WORLD := Vector2(654.5, 230.5) # 一个正确坐标用于校准
-
 const TILE_SIZE := 67.0 # 地块大小
 
 func _ready() -> void:
@@ -28,9 +26,10 @@ func _set_box_type(box: Dictionary) -> void:
 
 # 坐标校准
 func corrected_map_to_local(local_pos: Vector2i) -> Vector2:
+	var ref_world: Vector2 = LevelManager.hero.position # 任取一个正确的坐标
 	var raw: Vector2 = map_to_local(local_pos)
-	var dx: float = round((raw.x - REF_WORLD.x) / TILE_SIZE) * TILE_SIZE + REF_WORLD.x
-	var dy: float = round((raw.y - REF_WORLD.y) / TILE_SIZE) * TILE_SIZE + REF_WORLD.y
+	var dx: float = round((raw.x - ref_world.x) / TILE_SIZE) * TILE_SIZE + ref_world.x
+	var dy: float = round((raw.y - ref_world.y) / TILE_SIZE) * TILE_SIZE + ref_world.y
 	return Vector2(dx, dy)
 # 地刺类型的添加 需要设定地刺的状态 -> 是否会因为步数变化而起落
 func _is_caltrop(pos: Vector2, caltrop: Caltrop) -> void:
@@ -82,6 +81,7 @@ func _entity_unmap(node: Node) -> void:
 		# 数组空了就删掉这个 key，避免反向表堆积空数组
 		if arr.is_empty():
 			coord_to_entities.erase(old_coord)
+	node.queue_free() # 从地图上移除了一般来说也就是用不着了 去掉即可
 
 # 获取某个tile坐标下的所有对象
 func _get_entities_at(coord: Vector2i) -> Array:
