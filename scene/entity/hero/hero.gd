@@ -64,7 +64,7 @@ func _try_move(dir: Vector2) -> void:
 		_easy_move(dir) # 空白的直接尝试移动就行了
 	elif goal_pos_entity.size() == 1:
 		should_try_thrid = _try_again_move(goal_pos_entity, dir) # 目标格子单位不为空 再次尝试移动
-	if should_try_thrid: # 涉及hero踢东西的情况
+	if should_try_thrid or goal_pos_entity.size() >= 2: # 涉及hero踢东西的情况
 		_other_action_tyep(goal_pos_entity, dir)
 	# 收尾部分
 	if cost != 0:
@@ -124,6 +124,13 @@ func _try_again_move(entitys: Array, dir: Vector2) -> bool:
 			_easy_move(dir) # 移动
 			LevelHelper._vfx_add(position + dir * Vector2.ONE * 67, LevelHelper.KEY) # 在key的脚下放效果
 			return false
+	elif LevelHelper._has_type(entitys, EasterEgg):
+		_easy_move(dir)
+		var puzzle: EasterEgg = entitys[0]
+		match puzzle.type:
+			0: CcBus.help_bus.emit(LevelHelper.EASTER_EGG_CCDATA_1) # 触发彩蛋对话
+		LevelBus.easter_egg_find.emit(puzzle.type)
+		_tween.tween_callback(func(): LevelHelper._delete_map(puzzle))
 	return true
 
 # 其他情况部分 踢某个对象
@@ -134,6 +141,8 @@ func _to_handle(obstacle: Obstacle, dir: Vector2) -> void:
 
 func _other_action_tyep(entitys: Array, dir: Vector2) -> void:
 	for entity in entitys:
+		if entity is EasterEgg:
+			continue
 		if entity is Obstacle: # 面对的是某个具体的障碍物
 			_to_handle(entity, dir)
 			break

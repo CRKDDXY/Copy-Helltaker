@@ -1,0 +1,74 @@
+[gd_scene format=4 uid="uid://cu81rpwscwi0r"]
+
+[ext_resource type="PackedScene" uid="uid://c0tlxhpx34uve" path="res://scene/level/level_base.tscn" id="1_xduk7"]
+[ext_resource type="Script" uid="uid://ba0igxo0d4jwq" path="res://scene/level/level.gd" id="2_5a8kj"]
+[ext_resource type="Texture2D" uid="uid://djsm2bcpfje20" path="res://asset/helltaker/texture/map/background/chapterBG0004.png" id="2_llmdy"]
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="3_ot3w8"]
+[ext_resource type="Resource" uid="uid://bkfhek2l4c8td" path="res://resource/cc_data/level/4/help/1.tres" id="4_138bu"]
+[ext_resource type="Resource" uid="uid://b5nxn7lwjcdv6" path="res://resource/cc_data/level/4/end/1.tres" id="4_wnve4"]
+[ext_resource type="Resource" uid="uid://20falgljevdn" path="res://resource/cc_data/level/4/help/2.tres" id="5_hfp6k"]
+[ext_resource type="Resource" uid="uid://m4eb7m48nsxr" path="res://resource/cc_data/level/4/end/2.tres" id="5_ivtay"]
+[ext_resource type="Resource" uid="uid://vgkgojx41u4l" path="res://resource/cc_data/level/4/help/3.tres" id="6_2oyjm"]
+[ext_resource type="Resource" uid="uid://dw1eelbslhb0w" path="res://resource/cc_data/level/4/end/3.tres" id="6_txxhs"]
+[ext_resource type="Resource" uid="uid://cvysl147h5b7" path="res://resource/cc_data/level/4/end/4.tres" id="7_138bu"]
+[ext_resource type="Resource" uid="uid://commj2qwjgqr5" path="res://resource/cc_data/level/4/help/4.tres" id="7_cwufb"]
+
+[node name="Level4" unique_id=485248914 instance=ExtResource("1_xduk7")]
+script = ExtResource("2_5a8kj")
+level_index = 4
+stoen = {
+Vector2i(4, 3): 7,
+Vector2i(5, 2): 5,
+Vector2i(5, 4): 6,
+Vector2i(6, 3): 4,
+Vector2i(6, 5): 3,
+Vector2i(7, 2): 1,
+Vector2i(7, 4): 2,
+Vector2i(8, 1): 6,
+Vector2i(8, 5): 7,
+Vector2i(9, 3): 5,
+Vector2i(9, 4): 1,
+Vector2i(10, 4): 9
+}
+caltrop = {
+Vector2i(7, 2): 0
+}
+easter_egg = {
+Vector2i(10, 4): 0
+}
+steps = 23
+level_tag = "Ⅳ"
+help_cc = Array[ExtResource("3_ot3w8")]([ExtResource("4_138bu"), ExtResource("5_hfp6k"), ExtResource("6_2oyjm"), ExtResource("7_cwufb")])
+end_cc = Array[ExtResource("3_ot3w8")]([ExtResource("4_wnve4"), ExtResource("5_ivtay"), ExtResource("6_txxhs"), ExtResource("7_138bu")])
+success_pos = Array[Vector2i]([Vector2i(10, 3)])
+
+[node name="Background" parent="Shake" parent_id_path=PackedInt32Array(704649351) index="1" unique_id=651533320]
+texture = ExtResource("2_llmdy")
+
+[node name="Fire" parent="Shake/Decoration" parent_id_path=PackedInt32Array(239070679) index="2" unique_id=1404679757]
+offset_left = 446.0
+offset_top = 140.0
+offset_right = 500.4
+offset_bottom = 197.12
+
+[node name="Fire2" parent="Shake/Decoration" parent_id_path=PackedInt32Array(239070679) index="3" unique_id=1515987997]
+offset_left = 916.0
+offset_top = 242.0
+offset_right = 970.4
+offset_bottom = 299.12
+
+[node name="Fire3" parent="Shake/Decoration" parent_id_path=PackedInt32Array(239070679) index="4" unique_id=1223604936]
+offset_left = 715.0
+offset_top = 109.0
+offset_right = 769.4
+offset_bottom = 166.12
+
+[node name="Fire4" parent="Shake/Decoration" parent_id_path=PackedInt32Array(239070679) index="5" unique_id=462588233]
+offset_left = 850.0
+offset_top = 112.0
+offset_right = 904.4
+offset_bottom = 169.12
+
+[node name="TileMapLayer" parent="Shake" parent_id_path=PackedInt32Array(704649351) index="3" unique_id=94995104]
+position = Vector2(37, 59)
+tile_map_data = PackedByteArray("AAAFAAIAAAAAAAAAAQAEAAMAAAAAAAAABQAEAAQAAAAAAAAABQAEAAUAAAAAAAAABQAEAAIAAAAAAAAABQAFAAEAAAAAAAAABQAGAAIAAAAAAAAABQAHAAEAAAAAAAAABQAIAAEAAAAAAAAABQAJAAEAAAAAAAAABQAKAAIAAAAAAAAABQALAAIAAAAAAAAABQAMAAMAAAAAAAAABQANAAQAAAAAAAAABQANAAUAAAAAAAAABQAMAAYAAAAAAAAABQALAAYAAAAAAAAABQAKAAcAAAAAAAAABQAJAAcAAAAAAAAABQAIAAcAAAAAAAAABQAHAAcAAAAAAAAABQAGAAcAAAAAAAAABQAFAAYAAAAAAAAABQAGAAMAAAAAAAAABAAFAAQAAAAAAAAABAAGAAUAAAAAAAAABAAHAAQAAAAAAAAABAAIAAMAAAAAAAAABAAJAAIAAAAAAAAABAAJAAQAAAAAAAAABAAKAAQAAAAAAAAABAALAAUAAAAAAAAABAAKAAUAAAAAAAAABAAIAAUAAAAAAAAABAAHAAYAAAAAAAAABAAJAAYAAAAAAAAABAAHAAIAAAAAAAAACAAKAAMAAAAAAAAACQAHAAMAAAAAAAAABgAMAAQAAAAAAAAACwA=")

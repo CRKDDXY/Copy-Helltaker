@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://cv1kd27gspbvp"]
+
+[ext_resource type="PackedScene" uid="uid://3gihs5j14nod" path="res://scene/entity/demon/pandemonica/pandemonica.tscn" id="1_rya02"]
+[ext_resource type="Texture2D" uid="uid://h4fxak6iivfb" path="res://asset/helltaker/texture/entity/demon/malina/malina_finalModel0001.png" id="2_piah0"]
+[ext_resource type="Texture2D" uid="uid://brx1uc7eimxkd" path="res://asset/helltaker/texture/entity/demon/malina/malina_finalModel0002.png" id="3_1ghmf"]
+[ext_resource type="Texture2D" uid="uid://cuywijworkqri" path="res://asset/helltaker/texture/entity/demon/malina/malina_finalModel0003.png" id="4_088np"]
+[ext_resource type="Texture2D" uid="uid://ccaumt3g5upab" path="res://asset/helltaker/texture/entity/demon/malina/malina_finalModel0004.png" id="5_vav6n"]
+[ext_resource type="Texture2D" uid="uid://dqs3dalcwhl2h" path="res://asset/helltaker/texture/entity/demon/malina/malina_finalModel0005.png" id="6_movxm"]
+[ext_resource type="Texture2D" uid="uid://cxon8w4jj71gg" path="res://asset/helltaker/texture/entity/demon/malina/malina_finalModel0006.png" id="7_44m2n"]
+[ext_resource type="Texture2D" uid="uid://dihhncu6jkdpm" path="res://asset/helltaker/texture/entity/demon/malina/malina_finalModel0007.png" id="8_m4yyh"]
+[ext_resource type="Texture2D" uid="uid://d0qolh7k8ligc" path="res://asset/helltaker/texture/entity/demon/malina/malina_finalModel0008.png" id="9_l0tja"]
+[ext_resource type="Texture2D" uid="uid://bv7pnup1tpgp7" path="res://asset/helltaker/texture/entity/demon/malina/malina_finalModel0009.png" id="10_2xokh"]
+[ext_resource type="Texture2D" uid="uid://cew1077q86bh2" path="res://asset/helltaker/texture/entity/demon/malina/malina_finalModel0010.png" id="11_scqh1"]
+[ext_resource type="Texture2D" uid="uid://cq3wbrd1los7u" path="res://asset/helltaker/texture/entity/demon/malina/malina_finalModel0011.png" id="12_k7f1f"]
+[ext_resource type="Texture2D" uid="uid://cwgl8xj5cou7a" path="res://asset/helltaker/texture/entity/demon/malina/malina_finalModel0012.png" id="13_stwj0"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rya02"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_piah0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_1ghmf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_088np")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_vav6n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_movxm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_44m2n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_m4yyh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_l0tja")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_2xokh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_scqh1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_k7f1f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_stwj0")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 15.0
+}]
+
+[node name="Malina" unique_id=1567448690 instance=ExtResource("1_rya02")]
+offset_left = -51.0
+offset_right = 49.0
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1951267461]
+sprite_frames = SubResource("SpriteFrames_rya02")
+frame_progress = 0.5992852
+
+[editable path="TrueEnd"]

@@ -36,10 +36,12 @@ var _tween: Tween # 通用补间
 const PH_DATA: CcData = preload("res://resource/cc_data/menu/return_from_level/pp.tres") # 占位对话数据
 
 func _ready() -> void:
+	
 	dialogue_back.material = dialogue_back.material.duplicate(true) # 深拷贝一次 让资源单一化 防止重置场景吃到之前的设置
 	shader = dialogue_back.material # 获取背景板的shader
 	
 	CcBus.help_content_additional.connect(_content_additional) # 内容追加/附加 - 类似于给分支用的一个接口
+	CcBus.help_bus.connect(_normal) # 对外的信号调用
 
 # 关卡内控制下一句的
 func _input(event: InputEvent) -> void:

@@ -9,3 +9,4 @@ signal anima_tip_show()
 signal anima_tip_hide()
 
 signal help_content_additional(c: CcData) # 内容附加
+signal help_bus(cs: Array[CcData]) # 对外的接口

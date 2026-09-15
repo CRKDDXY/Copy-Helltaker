@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://cvysl147h5b7"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_0bghy"]
+[ext_resource type="Texture2D" uid="uid://coa6nhhhy5spf" path="res://asset/helltaker/texture/entity/demon/malina/mal_puzzled.png" id="2_0bghy"]
+
+[resource]
+script = ExtResource("1_0bghy")
+side_image = ExtResource("2_0bghy")
+talker_name = "•  玛丽娜,毒舌恶魔  •"
+content = "就比如.... 电子游戏?当然了.
+只要你能接受我只玩回合制游戏的这个规则."
+success = true
+metadata/_custom_type_script = "uid://blily6d647468"

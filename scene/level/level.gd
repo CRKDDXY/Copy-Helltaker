@@ -6,6 +6,7 @@ class_name Level extends Control
 
 @export var stoen: Dictionary # 石头纹理编码
 @export var caltrop: Dictionary # 地刺坐标
+@export var easter_egg: Dictionary # 彩蛋碎片
 
 @export var steps: int # 关卡步数
 @export var level_tag: String # 关卡罗马编号
@@ -33,6 +34,7 @@ func _ready() -> void:
 	LevelBus.level_pass.connect(func(): _help._normal.call_deferred(end_cc)) # 跳过本关
 	LevelBus.judge_success.connect(_judge_success) # 判定是否成功了
 	LevelBus.hero_already.connect(_add_caltrop) # 添加地刺
+	LevelBus.hero_already.connect(_add_easter_egg) # 添加彩蛋
 	 
 	tile_map._set_box_type.call_deferred(stoen) # 修改石头纹理
 	_help._set_step.call_deferred(steps, 0) # 设置起始步数
@@ -41,7 +43,11 @@ func _ready() -> void:
 # 添加地刺部分
 func _add_caltrop() -> void:
 	for loacl_pos: Vector2i in caltrop:
-		LevelHelper._add_entity_at_map(loacl_pos, LevelHelper.CALTROP)
+		LevelHelper._add_entity_at_map(loacl_pos, LevelHelper.CALTROP, caltrop[loacl_pos])
+# 添加彩蛋部分
+func _add_easter_egg() -> void:
+	for loacl_pos: Vector2i in easter_egg:
+		LevelHelper._add_entity_at_map(loacl_pos, LevelHelper.EASTER_EGG, easter_egg[loacl_pos])
 
 # 重置和提示部分
 func _input(event: InputEvent) -> void:

@@ -36,11 +36,13 @@ func _is_caltrop(pos: Vector2, caltrop: Caltrop) -> void:
 	add_child(caltrop)
 	caltrop.position = pos
 # 在代码这边向某个地块添加对象
-func _entity_add(local_pos: Vector2i, entity: PackedScene) -> void:
-	var e: Node = entity.instantiate()
+func _entity_add(local_pos: Vector2i, entity: PackedScene, type: int = 0) -> void:
+	var e: Node = entity.instantiate() # 初始化
 	if e is Caltrop: # 地刺类型的添加 - 设置状态
 		_is_caltrop(corrected_map_to_local(local_pos), e)
 		return
+	elif e is EasterEgg:
+		e.type = type
 	e.position = corrected_map_to_local(local_pos) # 坐标校准
 	add_child(e)
 	_entity_map_change(e) # 实例完过后并且向双表中添加它

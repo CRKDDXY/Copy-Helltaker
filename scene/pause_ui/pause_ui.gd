@@ -5,6 +5,11 @@ class_name PauseUi extends Control
 @onready var music_tip: Label = $ScaleControl/Selets/MusicTip
 @onready var voice_tip: Label = $ScaleControl/Selets/VoiceTip
 
+# 彩蛋纹理部分
+@onready var egg1: TextureRect = $ScaleControl/Egg1
+@onready var egg2: TextureRect = $ScaleControl/Egg2
+@onready var egg3: TextureRect = $ScaleControl/Egg3
+
 var _tween: Tween
 var index: int = 0
 
@@ -18,8 +23,14 @@ const UN_SELTE: Color = Color(0.396, 0.239, 0.282)
 const SELETE_TEXT: Color = Color(1.0, 1.0, 1.0, 1.0)
 const UN_SELETE_TEXT: Color = Color(0.714, 0.616, 0.651)
 
+const PENTA1: Texture = preload("res://asset/helltaker/texture/ui/pause/ritCode0001.png")
+const PENTA2: Texture = preload("res://asset/helltaker/texture/ui/pause/ritCode0002.png")
+const PENTA3: Texture = preload("res://asset/helltaker/texture/ui/pause/ritCode0003.png")
+
 func _ready() -> void:
 	visibility_changed.connect(_active_change) # 显隐发生变化
+	_init_easter_egg_texture() # 初始从存档中获取
+	LevelBus.easter_egg_find.connect(_set_easter_egg_texture) # 接收信号带来的获取
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey:
@@ -38,6 +49,20 @@ func _input(event: InputEvent) -> void:
 			# 死亡/跳关状态下不可以暂停
 			if LevelManager._can_open_set():
 				visible = !visible # 触发可视变化
+
+# 初始获取
+func _init_easter_egg_texture() -> void:
+	var data: EasterEggFindData = ProgressManager.easter_egg_data
+	for i in data.find.size():
+		if data.find[i]:
+			_set_easter_egg_texture(i)
+
+# 根据彩蛋发现设置设置界面底部的点阵贴图
+func _set_easter_egg_texture(type: int) -> void:
+	match type:
+		0: egg1.texture = PENTA1
+		1: egg2.texture = PENTA2
+		2: egg3.texture = PENTA3
 
 # 找下一个正确的选项位置
 # 在对话状态下不能选中 1 - 跳过本关

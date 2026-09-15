@@ -29,3 +29,6 @@ enum SPEBUS{
 	RATING # 第二关帮助部分的服务评分
 }
 signal server_rating()
+
+# 彩蛋发现部分
+signal easter_egg_find(type: int)

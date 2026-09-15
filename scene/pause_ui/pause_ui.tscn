@@ -53,39 +53,35 @@ scale = Vector2(0.675, 0.675)
 
 [node name="RitBorderLeft" type="TextureRect" parent="ScaleControl" unique_id=1343200195]
 layout_mode = 0
-offset_left = 230.0
+offset_left = 230.00003
 offset_top = 5.0
 offset_right = 614.0
 offset_bottom = 713.0
 texture = ExtResource("1_07thn")
-metadata/_edit_lock_ = true
 
-[node name="RitCode0004" type="TextureRect" parent="ScaleControl" unique_id=1761155831]
+[node name="Egg1" type="TextureRect" parent="ScaleControl" unique_id=1761155831]
 layout_mode = 0
 offset_left = 341.0
-offset_top = 551.0
+offset_top = 565.81464
 offset_right = 541.0
-offset_bottom = 601.0
+offset_bottom = 615.81464
 texture = ExtResource("3_wa37y")
-metadata/_edit_lock_ = true
 
-[node name="RitCode0005" type="TextureRect" parent="ScaleControl" unique_id=210728372]
+[node name="Egg2" type="TextureRect" parent="ScaleControl" unique_id=210728372]
 layout_mode = 0
-offset_left = 538.0
-offset_top = 551.0
-offset_right = 738.0
-offset_bottom = 601.0
+offset_left = 538.00006
+offset_top = 565.81464
+offset_right = 738.00006
+offset_bottom = 615.81464
 texture = ExtResource("3_wa37y")
-metadata/_edit_lock_ = true
 
-[node name="RitCode0006" type="TextureRect" parent="ScaleControl" unique_id=1386218476]
+[node name="Egg3" type="TextureRect" parent="ScaleControl" unique_id=1386218476]
 layout_mode = 0
 offset_left = 735.0
-offset_top = 551.0
+offset_top = 565.81464
 offset_right = 935.0
-offset_bottom = 601.0
+offset_bottom = 615.81464
 texture = ExtResource("3_wa37y")
-metadata/_edit_lock_ = true
 
 [node name="RitStar" type="TextureRect" parent="ScaleControl" unique_id=710603510]
 layout_mode = 0
@@ -94,17 +90,15 @@ offset_top = 610.0
 offset_right = 700.0
 offset_bottom = 738.0
 texture = ExtResource("2_ouhnd")
-metadata/_edit_lock_ = true
 
 [node name="RitBorderRight" type="TextureRect" parent="ScaleControl" unique_id=265146275]
 layout_mode = 0
-offset_left = 658.0
+offset_left = 658.00006
 offset_top = 3.0
 offset_right = 1042.0
 offset_bottom = 711.0
 texture = ExtResource("1_07thn")
 flip_h = true
-metadata/_edit_lock_ = true
 
 [node name="Selets" type="VBoxContainer" parent="ScaleControl" unique_id=615492966]
 layout_mode = 0

@@ -45,16 +45,11 @@ func _repast_game_state() -> void:
 
 # 选项对照表 (关卡 当前选中的下标)
 func _selete_answer_judge(ui : HelpOrEnd ,selete_index: int) -> void:
-	match level_index:
-		1: 
-			if selete_index == 0: ui._set_state(false)
-			else: ui._set_state(true) # 其他后续/成功后续
-		2:
-			if selete_index == 0: ui._set_state(false)
-			else: ui._set_state(true) # 其他后续/成功后续
-		3:
-			if selete_index == 0: ui._set_state(true)
-			else: ui._set_state(false)
+	match level_index: # 判定是否选择了正确的选项
+		1: ui._set_state(selete_index == 1)
+		2: ui._set_state(selete_index == 1)
+		3: ui._set_state(selete_index == 0)
+		4: ui._set_state(selete_index == 0)
 
 # 获取死亡演绎界面的提示文本
 func _get_bad_end_tip() -> String:
@@ -62,6 +57,7 @@ func _get_bad_end_tip() -> String:
 		1: return "她用双手摸着你的脸,然后扭断了你的脖子."
 		2: return "她拿出了一把棒槌,好像要完......"
 		3: return "它们突然跳向你,可爱的狗叫声再附加回荡,\n你被可爱到心梗......"
+		4: return "她割断了你的喉咙,血喷涌而出."
 		_: return "?"
 
 # 玩家是否能移动
