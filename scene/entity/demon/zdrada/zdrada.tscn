@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://comdy73hrl2nu"]
+
+[ext_resource type="PackedScene" uid="uid://3gihs5j14nod" path="res://scene/entity/demon/pandemonica/pandemonica.tscn" id="1_5o8ty"]
+[ext_resource type="Texture2D" uid="uid://ct7drxwr6mwqs" path="res://asset/helltaker/texture/entity/demon/zdrada/zdrada_finalModel0001.png" id="2_w7rwv"]
+[ext_resource type="Texture2D" uid="uid://boaj5dj6yp13o" path="res://asset/helltaker/texture/entity/demon/zdrada/zdrada_finalModel0002.png" id="3_ebukx"]
+[ext_resource type="Texture2D" uid="uid://dtl0vg2nexuqm" path="res://asset/helltaker/texture/entity/demon/zdrada/zdrada_finalModel0003.png" id="4_n1egw"]
+[ext_resource type="Texture2D" uid="uid://cmqq464v2175q" path="res://asset/helltaker/texture/entity/demon/zdrada/zdrada_finalModel0004.png" id="5_lgl0j"]
+[ext_resource type="Texture2D" uid="uid://c870dhhgrq1lo" path="res://asset/helltaker/texture/entity/demon/zdrada/zdrada_finalModel0005.png" id="6_pesbf"]
+[ext_resource type="Texture2D" uid="uid://chlbql207wrn3" path="res://asset/helltaker/texture/entity/demon/zdrada/zdrada_finalModel0006.png" id="7_p775t"]
+[ext_resource type="Texture2D" uid="uid://bjrlriwtdfrn" path="res://asset/helltaker/texture/entity/demon/zdrada/zdrada_finalModel0007.png" id="8_qe3pq"]
+[ext_resource type="Texture2D" uid="uid://g7dhx3svayws" path="res://asset/helltaker/texture/entity/demon/zdrada/zdrada_finalModel0008.png" id="9_rips4"]
+[ext_resource type="Texture2D" uid="uid://b5fmnoagt0rrq" path="res://asset/helltaker/texture/entity/demon/zdrada/zdrada_finalModel0009.png" id="10_ckx3s"]
+[ext_resource type="Texture2D" uid="uid://dbtwm8occe4r1" path="res://asset/helltaker/texture/entity/demon/zdrada/zdrada_finalModel0010.png" id="11_bljq6"]
+[ext_resource type="Texture2D" uid="uid://duvaogxgkm5t6" path="res://asset/helltaker/texture/entity/demon/zdrada/zdrada_finalModel0011.png" id="12_e1xr3"]
+[ext_resource type="Texture2D" uid="uid://oupmbehno3di" path="res://asset/helltaker/texture/entity/demon/zdrada/zdrada_finalModel0012.png" id="13_6hcot"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5o8ty"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_w7rwv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ebukx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_n1egw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_lgl0j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_pesbf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_p775t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_qe3pq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_rips4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ckx3s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_bljq6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_e1xr3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_6hcot")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 15.0
+}]
+
+[node name="Zdrada" unique_id=1567448690 instance=ExtResource("1_5o8ty")]
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1951267461]
+sprite_frames = SubResource("SpriteFrames_5o8ty")
+frame_progress = 0.8276139
+
+[editable path="TrueEnd"]

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://rsgvdpkwjyki"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_hxulj"]
+[ext_resource type="Texture2D" uid="uid://dg2nxrij3k35o" path="res://asset/helltaker/texture/easter_egg/penta2.png" id="2_hxulj"]
+
+[resource]
+script = ExtResource("1_hxulj")
+side_image = ExtResource("2_hxulj")
+talker_name = "• 远古碎片 •"
+content = "一种仪式的碎片."
+metadata/_custom_type_script = "uid://blily6d647468"

@@ -53,6 +53,9 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("9_x7wrt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_j0tro")
 }],
 "loop": 0,
 "name": &"show",
@@ -72,5 +75,6 @@ script = ExtResource("2_tcj6q")
 position = Vector2(50, 68.99999)
 scale = Vector2(0.66, 0.66)
 sprite_frames = SubResource("SpriteFrames_xbaxw")
-animation = &"idle"
+animation = &"show"
 autoplay = "idle"
+frame = 2

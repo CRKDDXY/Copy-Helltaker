@@ -28,6 +28,7 @@ var past_state: GAME_STATE # 上一个状态
 var game_map: GameMap # 地图
 var game_steps: int # 当前关卡的步数
 var hero: Hero # 玩家对象 - 死亡演绎传递个位置
+var help: HelpOrEnd # 对话组件
 var will_die: bool = false # 下一步会死了
 var have_key: bool = false # 玩家是否拥有钥匙
 
@@ -50,6 +51,7 @@ func _selete_answer_judge(ui : HelpOrEnd ,selete_index: int) -> void:
 		2: ui._set_state(selete_index == 1)
 		3: ui._set_state(selete_index == 0)
 		4: ui._set_state(selete_index == 0)
+		5: ui._set_state(selete_index == 0)
 
 # 获取死亡演绎界面的提示文本
 func _get_bad_end_tip() -> String:
@@ -58,6 +60,7 @@ func _get_bad_end_tip() -> String:
 		2: return "她拿出了一把棒槌,好像要完......"
 		3: return "它们突然跳向你,可爱的狗叫声再附加回荡,\n你被可爱到心梗......"
 		4: return "她割断了你的喉咙,血喷涌而出."
+		5: return "你在四处张望,最后才发现有一把刀插在你的肋骨之间."
 		_: return "?"
 
 # 玩家是否能移动

@@ -37,6 +37,7 @@ func _ready() -> void:
 	LevelBus.hero_already.connect(_add_easter_egg) # 添加彩蛋
 	 
 	tile_map._set_box_type.call_deferred(stoen) # 修改石头纹理
+	
 	_help._set_step.call_deferred(steps, 0) # 设置起始步数
 	_help._set_level_tag.call_deferred(level_tag) # 设置编号
 

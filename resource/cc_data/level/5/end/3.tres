@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://ceojg86mho54a"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_oycao"]
+[ext_resource type="Texture2D" uid="uid://c6lnndc0gtton" path="res://asset/helltaker/texture/entity/demon/zdrada/z_idle.png" id="2_oycao"]
+
+[resource]
+script = ExtResource("1_oycao")
+side_image = ExtResource("2_oycao")
+talker_name = "•  扎达拉达,碧池恶魔  •"
+content = "超他妈的,那就让我来结束你的交流会吧."
+error = true
+metadata/_custom_type_script = "uid://blily6d647468"

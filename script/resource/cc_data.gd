@@ -14,7 +14,6 @@ class_name CcData extends Resource
 @export_multiline var content: String = "" # 说话内容
 
 # 选项部分
-@export var answer_index: int # 答案选项对照编号 -> 需要唯一
 @export var selete: Array[String] # 选项
 
 # 成功

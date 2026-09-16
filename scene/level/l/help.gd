@@ -33,12 +33,16 @@ var this_c: Array[CcData] # 本次对话的数据
 var _dialogue_active: bool = false # 状态辅助
 var _tween: Tween # 通用补间
 
+var puzzle: int = -1 # 彩蛋编号
+
 const PH_DATA: CcData = preload("res://resource/cc_data/menu/return_from_level/pp.tres") # 占位对话数据
 
 func _ready() -> void:
 	
 	dialogue_back.material = dialogue_back.material.duplicate(true) # 深拷贝一次 让资源单一化 防止重置场景吃到之前的设置
 	shader = dialogue_back.material # 获取背景板的shader
+	
+	LevelManager.help = self
 	
 	CcBus.help_content_additional.connect(_content_additional) # 内容追加/附加 - 类似于给分支用的一个接口
 	CcBus.help_bus.connect(_normal) # 对外的信号调用
@@ -87,6 +91,7 @@ func _next_c(c: CcData) -> void:
 func _normal(cs: Array[CcData]) -> void:
 	if LevelManager.game_state == LevelManager.GAME_STATE.DIALOGUE: # 防止多次
 		return
+	# print_stack() # 调用栈测试
 	_dialogue_active = true # 进入对话状态
 	LevelManager.game_state = LevelManager.GAME_STATE.DIALOGUE # 设置状态
 	this_c = cs.duplicate(true) # 储存本次对话的数据 深拷贝一个 提示一局可以用多次
@@ -114,6 +119,7 @@ func _end() -> void:
 	await _tween.finished # 此等待触发说明对话部分收起结束
 	_next_c(PH_DATA) # 占位数据
 	LevelManager._set_game_state(LevelManager.GAME_STATE.NORMAL) # 恢复为正常状态
+	CcBus.help_ended.emit(puzzle) # 特殊占位情况
 
 # 背景板画面大小控制
 func _dialogue_shader_set(value: float) -> void:

@@ -8,7 +8,15 @@ class_name Hero extends TextureRect
 var _tween: Tween # 主要用于移动的补间
 var _blood_tween: Tween # 角色闪红补间 不用之前的统一补间 保持之前调好的手感
 
-var cost: int = 0 # 本次移动调用的步数
+var this_turn_set: bool = false
+var cost: int = 0: # 本次移动调用的步数
+	set(value):
+		cost = value
+		if this_turn_set == false: # 每次行动只能传一次有效信号出去
+			return
+		this_turn_set = false
+		if cost != 0: # 添加此信号过后需要控制每次的设置次数
+			LevelBus.confirm_step.emit() # 有效移动时候的信号
 
 func _ready() -> void:
 	LevelManager.hero = self
@@ -59,6 +67,7 @@ func _try_move(dir: Vector2) -> void:
 	var should_try_thrid: bool = false # 是否还要继续进行处理
 	_tween = TweenHelper.reset(self, _tween) # 初始统一补间
 	cost = 0 # 重置步数
+	this_turn_set = true # 重置校验变量
 	 # 可以移动的情况 除了空地还有就是只有地刺的格子
 	if goal_pos_entity.size() == 0:
 		_easy_move(dir) # 空白的直接尝试移动就行了
@@ -124,12 +133,14 @@ func _try_again_move(entitys: Array, dir: Vector2) -> bool:
 			_easy_move(dir) # 移动
 			LevelHelper._vfx_add(position + dir * Vector2.ONE * 67, LevelHelper.KEY) # 在key的脚下放效果
 			return false
-	elif LevelHelper._has_type(entitys, EasterEgg):
+	elif LevelHelper._has_type(entitys, EasterEgg): # 拾取了彩蛋
 		_easy_move(dir)
 		var puzzle: EasterEgg = entitys[0]
-		match puzzle.type:
-			0: CcBus.help_bus.emit(LevelHelper.EASTER_EGG_CCDATA_1) # 触发彩蛋对话
+		match puzzle.type: # 触发彩蛋对话
+			0: CcBus.help_bus.emit(LevelHelper.EASTER_EGG_CCDATA_1)
+			1: CcBus.help_bus.emit(LevelHelper.EASTER_EGG_CCDATA_2)
 		LevelBus.easter_egg_find.emit(puzzle.type)
+		LevelManager.help.puzzle = puzzle.type # 后续后释放一个信号 用来表示结束了 同时调用结束
 		_tween.tween_callback(func(): LevelHelper._delete_map(puzzle))
 	return true
 

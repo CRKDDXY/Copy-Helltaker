@@ -34,16 +34,17 @@ func _anima_finished() -> void:
 	if ["hurt"].find(anima.animation) != -1:
 		anima.play("idle")
 
-func _on_caltrop() -> bool: # 在地刺上也死
-	return _is_on_caltrop
-
 # 判定本次移动过后是否还存活 也就是是否被踢到墙上了
 func _is_live(pos: Vector2, dir: Vector2i) -> bool:
 	var entitys: Array = LevelHelper._try_move(pos, dir)
 	if entitys.size() == 0: # 空白地块
 		return true
 	elif entitys.size() == 1 and LevelHelper._has_type(entitys, Caltrop): # 地刺地块
-		_is_on_caltrop = true # 移动结束后落到了地刺或者会死亡的地块上
+		var caltrop: Caltrop = entitys[0]
+		if caltrop.type != 0: # 非常规类型
+			_is_on_caltrop = caltrop._is_working
+		else:
+			_is_on_caltrop = true # 移动结束后落到了地刺或者会死亡的地块上 常规类型默认踩上去直接死亡
 		return true
 	return false # 其他情况/地块
 
@@ -51,7 +52,7 @@ func _is_live(pos: Vector2, dir: Vector2i) -> bool:
 func _handle(dir: Vector2, _tween: Tween) -> void:
 	if _is_live(position, dir): # 把目标位置传过去 再加方向
 		_tween.tween_method(LevelHelper._entity_move.bind(self), position, position + dir * Vector2.ONE * 67, 0.08).set_ease(Tween.EASE_OUT_IN) # 移动
-		if _on_caltrop() == false:
+		if _is_on_caltrop == false:
 			_tween.tween_callback(func(): LevelHelper._updata_map(self)) # 没死亡才更新位置
 			_get_hurt(dir) # 传递收击方向
 		else:

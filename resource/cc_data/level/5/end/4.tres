@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://b7r0go3af736l"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_yr3st"]
+[ext_resource type="Texture2D" uid="uid://cabo2n32r10ai" path="res://asset/helltaker/texture/entity/demon/zdrada/z_laugh.png" id="2_yr3st"]
+
+[resource]
+script = ExtResource("1_yr3st")
+side_image = ExtResource("2_yr3st")
+talker_name = "•  扎达拉达,碧池恶魔  •"
+content = "不行了!我绝对会加入的!你敢你就把我逐出去啊!"
+success = true
+metadata/_custom_type_script = "uid://blily6d647468"

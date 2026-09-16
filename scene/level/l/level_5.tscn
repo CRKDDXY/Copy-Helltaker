@@ -1,0 +1,75 @@
+[gd_scene format=4 uid="uid://vlojf6ejrlp"]
+
+[ext_resource type="PackedScene" uid="uid://c0tlxhpx34uve" path="res://scene/level/level_base.tscn" id="1_lxktw"]
+[ext_resource type="Texture2D" uid="uid://4m0o3vlowfkw" path="res://asset/helltaker/texture/map/background/chapterBG0005.png" id="2_1iyrw"]
+[ext_resource type="Script" uid="uid://ba0igxo0d4jwq" path="res://scene/level/level.gd" id="2_710yv"]
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="3_7g5u0"]
+[ext_resource type="Resource" uid="uid://cwwy8d4guhe7h" path="res://resource/cc_data/level/5/help/1.tres" id="4_ovbi7"]
+[ext_resource type="Resource" uid="uid://b0io23wmlx0f1" path="res://resource/cc_data/level/5/help/2.tres" id="5_uc654"]
+[ext_resource type="Resource" uid="uid://nl86ls8oy1s" path="res://resource/cc_data/level/5/help/3.tres" id="6_a7uvt"]
+[ext_resource type="Resource" uid="uid://bj2x70wal77lp" path="res://resource/cc_data/level/5/help/4.tres" id="7_u0pkr"]
+[ext_resource type="Resource" uid="uid://bbvxddgtx7030" path="res://resource/cc_data/level/5/end/1.tres" id="8_u0pkr"]
+[ext_resource type="Resource" uid="uid://dnmmdanhudqn2" path="res://resource/cc_data/level/5/end/2.tres" id="9_evwbp"]
+[ext_resource type="Resource" uid="uid://ceojg86mho54a" path="res://resource/cc_data/level/5/end/3.tres" id="10_kgqy4"]
+[ext_resource type="Resource" uid="uid://b7r0go3af736l" path="res://resource/cc_data/level/5/end/4.tres" id="11_1uft7"]
+[ext_resource type="Script" uid="uid://b0i4ro30cxt2m" path="res://scene/level/l/extra_gdscript/extra_gg_of_level_5.gd" id="13_evwbp"]
+
+[node name="Level5" unique_id=485248914 instance=ExtResource("1_lxktw")]
+script = ExtResource("2_710yv")
+level_index = 5
+stoen = {
+Vector2i(7, 4): 5,
+Vector2i(8, 4): 3,
+Vector2i(9, 1): 10,
+Vector2i(9, 2): 1,
+Vector2i(9, 4): 7
+}
+caltrop = {
+Vector2i(5, 5): 2,
+Vector2i(7, 2): 2,
+Vector2i(7, 5): 2,
+Vector2i(8, 3): 2,
+Vector2i(10, 3): 2,
+Vector2i(10, 5): 2
+}
+easter_egg = {
+Vector2i(9, 1): 1
+}
+steps = 23
+level_tag = "Ⅴ"
+help_cc = Array[ExtResource("3_7g5u0")]([ExtResource("4_ovbi7"), ExtResource("5_uc654"), ExtResource("6_a7uvt"), ExtResource("7_u0pkr")])
+end_cc = Array[ExtResource("3_7g5u0")]([ExtResource("8_u0pkr"), ExtResource("9_evwbp"), ExtResource("10_kgqy4"), ExtResource("11_1uft7")])
+success_pos = Array[Vector2i]([Vector2i(8, 0)])
+
+[node name="Background" parent="Shake" parent_id_path=PackedInt32Array(704649351) index="1" unique_id=651533320]
+texture = ExtResource("2_1iyrw")
+
+[node name="Fire" parent="Shake/Decoration" parent_id_path=PackedInt32Array(239070679) index="2" unique_id=1404679757]
+offset_left = 513.0
+offset_top = 309.0
+offset_right = 567.4
+offset_bottom = 366.12
+
+[node name="Fire2" parent="Shake/Decoration" parent_id_path=PackedInt32Array(239070679) index="3" unique_id=1515987997]
+offset_left = 849.0
+offset_top = 407.0
+offset_right = 903.4
+offset_bottom = 464.12
+_firing = false
+
+[node name="Fire3" parent="Shake/Decoration" parent_id_path=PackedInt32Array(239070679) index="4" unique_id=1223604936]
+offset_left = 380.0
+offset_top = 340.0
+offset_right = 434.4
+offset_bottom = 397.12
+_firing = true
+
+[node name="Fire4" parent="Shake/Decoration" parent_id_path=PackedInt32Array(239070679) index="5" unique_id=462588233]
+visible = false
+
+[node name="TileMapLayer" parent="Shake" parent_id_path=PackedInt32Array(704649351) index="3" unique_id=94995104]
+position = Vector2(38, 58)
+tile_map_data = PackedByteArray("AAAGAAUAAAAAAAAAAgAGAAMAAAAAAAAAAQALAAcAAAAAAAAACAAJAAIAAAAAAAAACQAKAAIAAAAAAAAABAAKAAMAAAAAAAAABAAIAAUAAAAAAAAABAAJAAUAAAAAAAAABAAKAAUAAAAAAAAABAALAAUAAAAAAAAABAAGAAIAAAAAAAAABQAFAAMAAAAAAAAABQAHAAMAAAAAAAAABQAHAAQAAAAAAAAABQAFAAQAAAAAAAAABQAFAAUAAAAAAAAABQAFAAYAAAAAAAAABQAGAAcAAAAAAAAABQAHAAcAAAAAAAAABQAHAAUAAAAAAAAABQAIAAcAAAAAAAAABQAJAAcAAAAAAAAABQAKAAcAAAAAAAAABQALAAgAAAAAAAAABQAMAAcAAAAAAAAABQAMAAYAAAAAAAAABQAMAAUAAAAAAAAABQAMAAQAAAAAAAAABQAMAAMAAAAAAAAABQAMAAIAAAAAAAAABQAMAAEAAAAAAAAABQALAAEAAAAAAAAABQAKAAAAAAAAAAAABQAJAAAAAAAAAAAABQAIAAEAAAAAAAAABQAHAAIAAAAAAAAABQAKAAEAAAAAAAAADAA=")
+
+[node name="ExtraGgOfLevel5" type="Node" parent="." index="4" unique_id=2102938993]
+script = ExtResource("13_evwbp")

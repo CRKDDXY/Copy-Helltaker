@@ -12,8 +12,8 @@ const EASTER_EGG: PackedScene = preload("res://scene/level/decoration/easter_egg
 
 const WRECKAGE: PackedScene = preload("res://scene/entity/enemy/skeleton/wreckage/wreckage.tscn") # 骷髅兵的残骸
 
-const EASTER_EGG_CCDATA_1: Array[CcData] = [preload("res://resource/cc_data/easter_egg/type0/1.tres")] # 彩蛋对话
-
+const EASTER_EGG_CCDATA_1: Array[CcData] = [preload("res://resource/cc_data/easter_egg/type0/1.tres")] # 彩蛋对话1
+const EASTER_EGG_CCDATA_2: Array[CcData] = [preload("res://resource/cc_data/easter_egg/type1/1.tres")] # 彩蛋对话2
 
 # 判定并且返回某个位置上是否有某个对象
 static func _has_type(entitys: Array, type) -> Node:
@@ -51,7 +51,13 @@ static func _stand_on_caltrop(hero: TextureRect) -> bool:
 	var hero_local: Vector2i = _get_map_loacl(hero) # 获取玩家本地位置
 	# print(hero_local) # 测试用 判定胜利点位
 	var hero_stand_array: Array = LevelManager.game_map._get_entities_at(hero_local)
-	return _has_type(hero_stand_array, Caltrop) != null # 判定移动结束后玩家是否踩在地刺上
+	# 新增判定地刺状态
+	var caltrop: Caltrop = _has_type(hero_stand_array, Caltrop)
+	if caltrop == null:
+		return false
+	elif caltrop.type == 0:
+		return true
+	return caltrop._is_working # 不是固定状态的情况下放回地刺本次的状态
 
 # 对象移动
 static func _entity_move(value: Vector2, entity: Node) -> void:

@@ -93,5 +93,4 @@ script = ExtResource("2_dwoqn")
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1951267461]
 sprite_frames = SubResource("SpriteFrames_e6k04")
-animation = &"idle"
 frame_progress = 0.4607678

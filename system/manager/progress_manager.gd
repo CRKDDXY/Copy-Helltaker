@@ -21,7 +21,7 @@ func _hold_easter_egg_type(type: int):
 func save_data() -> void:
 	var err := ResourceSaver.save(easter_egg_data, SAVE_PATH)
 	if err != OK:
-		push_error("彩蛋存档保存失败: %s" % err)
+		push_warning("存档保存失败: %s" % err)
 
 # 读
 func load_data() -> void:

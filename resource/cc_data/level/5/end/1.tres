@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://bbvxddgtx7030"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_62tyu"]
+[ext_resource type="Texture2D" uid="uid://c6lnndc0gtton" path="res://asset/helltaker/texture/entity/demon/zdrada/z_idle.png" id="2_62tyu"]
+
+[resource]
+script = ExtResource("1_62tyu")
+is_appear = true
+side_image = ExtResource("2_62tyu")
+talker_name = "•  扎达拉达,碧池恶魔  •"
+content = "我听说过你的内个后宫了,我也要来."
+metadata/_custom_type_script = "uid://blily6d647468"
