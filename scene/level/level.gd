@@ -17,6 +17,8 @@ class_name Level extends Control
 
 @export var success_pos: Array[Vector2i] # 本关的胜利位置
 
+@onready var dialogueback: TextureRect = $Help/DialogueBack # 对话背景板
+
 @onready var tile_map: GameMap = $Shake/TileMapLayer # 地图
 @onready var pause_ui: PauseUi = $PauseUi # 暂停界面
 
@@ -35,7 +37,9 @@ func _ready() -> void:
 	LevelBus.judge_success.connect(_judge_success) # 判定是否成功了
 	LevelBus.hero_already.connect(_add_caltrop) # 添加地刺
 	LevelBus.hero_already.connect(_add_easter_egg) # 添加彩蛋
-	 
+	
+	CcBus.hide_dialogueback.connect(func(state: bool): dialogueback.visible = state)
+	
 	tile_map._set_box_type.call_deferred(stoen) # 修改石头纹理
 	
 	_help._set_step.call_deferred(steps, 0) # 设置起始步数
@@ -56,7 +60,7 @@ func _input(event: InputEvent) -> void:
 		if event.is_action_pressed("ui_regame") and LevelManager._can_reset_game(): # R键盘 这里切记要禁止连着按 不然异步加载界面会出问题 加个小延迟
 			SceneHelper._reto_level(level_index) # 重新开始本局
 		elif event.is_action_pressed("ui_help") and LevelManager._can_get_help():
-			_help._normal(help_cc) # 获取提示语 -> 这里不会切换状态 依旧可以吃SET状态 -> 正好不与help下的对话冲突 且适配暂停
+			_help._normal(help_cc, false) # 获取提示语 -> 这里不会切换状态 依旧可以吃SET状态 -> 正好不与help下的对话冲突 且适配暂停
 
 # 步数更新
 func _step_updata(cost: int) -> void:

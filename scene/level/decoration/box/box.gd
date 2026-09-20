@@ -25,7 +25,7 @@ func _can_move(pos: Vector2, dir: Vector2i) -> bool:
 	var entitys: Array = LevelHelper._try_move(pos, dir)
 	if entitys.size() == 0:
 		return true
-	elif entitys.size() == 1 and LevelHelper._has_type(entitys, Caltrop): # 也可以往地刺上推
+	elif entitys.size() == 1 and (LevelHelper._has_type(entitys, Caltrop) or LevelHelper._has_type(entitys, Key)): # 也可以往地刺上推
 		return true
 	return false
 

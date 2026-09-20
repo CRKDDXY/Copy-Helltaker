@@ -139,6 +139,7 @@ func _try_again_move(entitys: Array, dir: Vector2) -> bool:
 		match puzzle.type: # 触发彩蛋对话
 			0: CcBus.help_bus.emit(LevelHelper.EASTER_EGG_CCDATA_1)
 			1: CcBus.help_bus.emit(LevelHelper.EASTER_EGG_CCDATA_2)
+			2: CcBus.help_bus.emit(LevelHelper.EASTER_EGG_CCDATA_3)
 		LevelBus.easter_egg_find.emit(puzzle.type)
 		LevelManager.help.puzzle = puzzle.type # 后续后释放一个信号 用来表示结束了 同时调用结束
 		_tween.tween_callback(func(): LevelHelper._delete_map(puzzle))

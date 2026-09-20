@@ -5,8 +5,11 @@ extends Node
 @warning_ignore_start("UNUSED_SIGNAL")
 signal next_sentence(content: String)
 signal talker_name_change(talker_name: String)
-signal anima_tip_show()
+
+signal anima_tip_show() # 文本下方的符号
 signal anima_tip_hide()
+
+signal hide_dialogueback(state: bool) # 隐藏背景板
 
 signal help_content_additional(c: CcData) # 内容附加
 signal help_bus(cs: Array[CcData]) # 对外的接口

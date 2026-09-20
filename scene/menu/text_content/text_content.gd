@@ -21,6 +21,8 @@ func _update_size_and_sentence(cc: CcData, end: int = 1) -> void:
 		_sep_bus_handle(cc.spe_bus)
 		return
 	
+	CcBus.hide_dialogueback.emit(!cc.hide_back) # 对话背景板的显隐
+	
 	# 名称部分
 	CcBus.talker_name_change.emit(cc.talker_name)
 
@@ -73,4 +75,5 @@ func _get_selete_index() -> int:
 # 特殊演绎信号
 func _sep_bus_handle(type: LevelBus.SPEBUS) -> void:
 	match type:
+		LevelBus.SPEBUS.RELEVEL: SceneHelper._reto_level(LevelManager.level_index) # 重置本关
 		LevelBus.SPEBUS.RATING: LevelBus.server_rating.emit()

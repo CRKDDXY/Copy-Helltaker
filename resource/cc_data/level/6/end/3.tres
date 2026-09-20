@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://dy2k6ij4dvunv"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_x6b4x"]
+[ext_resource type="Texture2D" uid="uid://dy4jsq84uw8dg" path="res://asset/helltaker/texture/entity/angel/azazel/az_idle.png" id="2_x6b4x"]
+
+[resource]
+script = ExtResource("1_x6b4x")
+side_image = ExtResource("2_x6b4x")
+talker_name = "•  阿撒兹勒,好奇天使  •"
+content = "你在这儿找不到天使的一根毫毛,我知道个更好的地方.
+来,握住我的手."
+error = true
+metadata/_custom_type_script = "uid://blily6d647468"

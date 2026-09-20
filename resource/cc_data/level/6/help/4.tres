@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://bwwoud6ws6ec4"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_0lvmi"]
+[ext_resource type="Texture2D" uid="uid://cabo2n32r10ai" path="res://asset/helltaker/texture/entity/demon/zdrada/z_laugh.png" id="2_0lvmi"]
+
+[resource]
+script = ExtResource("1_0lvmi")
+is_appear = true
+side_image = ExtResource("2_0lvmi")
+talker_name = "•  扎达拉达,碧池恶魔  •"
+content = "嗯哼,所以你在想啥?
+不过你邀请了玛丽娜,我还是挺高兴的."
+metadata/_custom_type_script = "uid://blily6d647468"

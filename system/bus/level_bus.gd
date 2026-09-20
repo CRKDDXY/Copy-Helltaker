@@ -27,6 +27,7 @@ signal judge_success()
 # 特殊演绎信号 单独服务于某ui脚本
 enum SPEBUS{
 	NONE, # 空
+	RELEVEL, # 重置本关
 	RATING # 第二关帮助部分的服务评分
 }
 signal server_rating()

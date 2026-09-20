@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://brgbq374c2osr"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_w3jmf"]
+[ext_resource type="Texture2D" uid="uid://dy4jsq84uw8dg" path="res://asset/helltaker/texture/entity/angel/azazel/az_idle.png" id="2_w3jmf"]
+
+[resource]
+script = ExtResource("1_w3jmf")
+side_image = ExtResource("2_w3jmf")
+talker_name = "•  阿撒兹勒,好奇天使  •"
+content = "哦我亲爱的上帝啊,地狱里出现了一个大活人,
+我向圣母玛利亚发誓,绝对没有更罕见的事情了."
+selete = Array[String](["爷在找恶魔.", "爷在找天使."])
+metadata/_custom_type_script = "uid://blily6d647468"

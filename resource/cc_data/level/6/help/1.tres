@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://58hm3echxnry"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_lkd1d"]
+[ext_resource type="Texture2D" uid="uid://c6lnndc0gtton" path="res://asset/helltaker/texture/entity/demon/zdrada/z_idle.png" id="2_lkd1d"]
+
+[resource]
+script = ExtResource("1_lkd1d")
+is_appear = true
+side_image = ExtResource("2_lkd1d")
+talker_name = "•  扎达拉达,碧池恶魔  •"
+content = "别找我要提示啊!我脑子不好使."
+metadata/_custom_type_script = "uid://blily6d647468"

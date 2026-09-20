@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://du3jjti6nfjev"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_a736p"]
+[ext_resource type="Texture2D" uid="uid://b3abek2uwmxtf" path="res://asset/helltaker/texture/entity/demon/pandemonica/pand_idle.png" id="2_a736p"]
+
+[resource]
+script = ExtResource("1_a736p")
+is_appear = true
+side_image = ExtResource("2_a736p")
+talker_name = "•  潘德莫妮卡,疲倦恶魔  •"
+content = "别管她们了,你会习惯的."
+success = true
+metadata/_custom_type_script = "uid://blily6d647468"

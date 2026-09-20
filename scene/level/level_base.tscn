@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://cv1kd27gspbvp" path="res://scene/entity/demon/malina/malina.tscn" id="7_mrti8"]
 [ext_resource type="PackedScene" uid="uid://comdy73hrl2nu" path="res://scene/entity/demon/zdrada/zdrada.tscn" id="8_yop17"]
 [ext_resource type="PackedScene" uid="uid://d3o64iywmfs7f" path="res://scene/level/decoration/air/air.tscn" id="9_iypv0"]
+[ext_resource type="PackedScene" uid="uid://drl0v8jpss2t5" path="res://scene/entity/demon/azazel/azazel.tscn" id="9_myg24"]
 [ext_resource type="PackedScene" uid="uid://btyub1wf6wfdl" path="res://scene/level/decoration/caltrop/caltrop.tscn" id="10_e8ukr"]
 [ext_resource type="PackedScene" uid="uid://jpo35r7o4u0" path="res://scene/entity/demon/modeus/modeus.tscn" id="11_huv15"]
 [ext_resource type="PackedScene" uid="uid://csjfmkej06bp0" path="res://scene/level/decoration/key/Key.tscn" id="12_oe86g"]
@@ -57,6 +58,7 @@ scenes/9/scene = ExtResource("13_bhkwa")
 scenes/10/scene = ExtResource("6_eyoe4")
 scenes/11/scene = ExtResource("7_mrti8")
 scenes/12/scene = ExtResource("8_yop17")
+scenes/13/scene = ExtResource("9_myg24")
 
 [sub_resource type="TileSet" id="TileSet_jewbg"]
 tile_size = Vector2i(67, 67)

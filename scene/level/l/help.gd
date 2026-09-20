@@ -31,6 +31,7 @@ var state: Answer = Answer.NULL # 选项后的状态 -> 触发选项后一般是
 
 var this_c: Array[CcData] # 本次对话的数据
 var _dialogue_active: bool = false # 状态辅助
+var _is_form_demon: bool = false # 对话的来源 - 只有来自最终对象才可以触发结束 避免help部分的分支选项跳向结束
 var _tween: Tween # 通用补间
 
 var puzzle: int = -1 # 彩蛋编号
@@ -75,7 +76,10 @@ func _next_c(c: CcData) -> void:
 		elif state == Answer.ERROR and c.success: # 错误状态 但是 是成功结局的
 			_next_c(this_c.pop_front())
 			return
-		text_content._update_size_and_sentence(c, state) # 二次调用 但是本场景上也要留接口
+		if _is_form_demon: # 对该方法进行特定条件的传递 避免help部分出现success的动画
+			text_content._update_size_and_sentence(c, state) # 二次调用 但是本场景上也要留接口
+		else:
+			text_content._update_size_and_sentence(c, 0) # 
 	else: # 为空
 		# 穿了个空的 结束对话部分 -> 这里有特殊条件判定 也就是最后一句话过后
 		if _dialogue_active:
@@ -85,12 +89,14 @@ func _next_c(c: CcData) -> void:
 			else:
 				# 成功部分 -> 这里直接全局状态为最终状态 阻止后续输入直到关卡跳转重置
 				await _end()
-				if state == Answer.SUCCESS:
+				if state == Answer.SUCCESS and _is_form_demon:
 					LevelBus.true_end.emit() # 调用最后成功的演绎效果
 
-func _normal(cs: Array[CcData]) -> void:
+func _normal(cs: Array[CcData], from_type: bool = true) -> void:
 	if LevelManager.game_state == LevelManager.GAME_STATE.DIALOGUE: # 防止多次
 		return
+	state = Answer.NULL # 因为help部分引用了对状态的设置 所以每次新对话重置状态 放置状态遗留
+	_is_form_demon = from_type # 默认来自最终对象
 	# print_stack() # 调用栈测试
 	_dialogue_active = true # 进入对话状态
 	LevelManager.game_state = LevelManager.GAME_STATE.DIALOGUE # 设置状态

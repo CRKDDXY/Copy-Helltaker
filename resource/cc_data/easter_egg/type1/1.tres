@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_hxulj")
+is_appear = true
 side_image = ExtResource("2_hxulj")
 talker_name = "• 远古碎片 •"
 content = "一种仪式的碎片."

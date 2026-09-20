@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://bc5ocxyqv8nav"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_i7ide"]
+[ext_resource type="Texture2D" uid="uid://c6lnndc0gtton" path="res://asset/helltaker/texture/entity/demon/zdrada/z_idle.png" id="2_vyggs"]
+
+[resource]
+script = ExtResource("1_i7ide")
+is_appear = true
+side_image = ExtResource("2_vyggs")
+talker_name = "•  扎达拉达,碧池恶魔  •"
+content = "你知道她玩这些破游戏笑得有多欢吗?
+有一次她直接..."
+metadata/_custom_type_script = "uid://blily6d647468"

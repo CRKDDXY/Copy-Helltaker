@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://dxiouumrt1bl7"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_rmwb0"]
+[ext_resource type="Texture2D" uid="uid://coa6nhhhy5spf" path="res://asset/helltaker/texture/entity/demon/malina/mal_puzzled.png" id="2_rmwb0"]
+
+[resource]
+script = ExtResource("1_rmwb0")
+side_image = ExtResource("2_rmwb0")
+talker_name = "•  玛丽娜,毒舌恶魔  •"
+content = "杀了其中一个吧,我或她,gkd."
+selete = Array[String](["*杀了她们俩*", "*自杀*"])
+metadata/_custom_type_script = "uid://blily6d647468"

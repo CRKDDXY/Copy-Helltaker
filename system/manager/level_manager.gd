@@ -52,6 +52,7 @@ func _selete_answer_judge(ui : HelpOrEnd ,selete_index: int) -> void:
 		3: ui._set_state(selete_index == 0)
 		4: ui._set_state(selete_index == 0)
 		5: ui._set_state(selete_index == 0)
+		6: ui._set_state(selete_index == 0)
 
 # 获取死亡演绎界面的提示文本
 func _get_bad_end_tip() -> String:
@@ -61,6 +62,7 @@ func _get_bad_end_tip() -> String:
 		3: return "它们突然跳向你,可爱的狗叫声再附加回荡,\n你被可爱到心梗......"
 		4: return "她割断了你的喉咙,血喷涌而出."
 		5: return "你在四处张望,最后才发现有一把刀插在你的肋骨之间."
+		6: return "你受够了,你听了扎达拉达的话,去地刺上自杀了."
 		_: return "?"
 
 # 玩家是否能移动

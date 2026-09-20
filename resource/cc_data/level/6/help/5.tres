@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://rkw6hb5xbd3x"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_0r32f"]
+[ext_resource type="Texture2D" uid="uid://c6lnndc0gtton" path="res://asset/helltaker/texture/entity/demon/zdrada/z_idle.png" id="2_0r32f"]
+
+[resource]
+script = ExtResource("1_0r32f")
+side_image = ExtResource("2_0r32f")
+talker_name = "•  扎达拉达,碧池恶魔  •"
+content = "她天天窝在房间里,打那些垃圾游戏,我简直服了."
+metadata/_custom_type_script = "uid://blily6d647468"

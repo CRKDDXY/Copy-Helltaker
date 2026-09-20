@@ -1,0 +1,81 @@
+[gd_scene format=4 uid="uid://b0tdvsd0ib31t"]
+
+[ext_resource type="PackedScene" uid="uid://c0tlxhpx34uve" path="res://scene/level/level_base.tscn" id="1_ech31"]
+[ext_resource type="Texture2D" uid="uid://dubr1egf0etpd" path="res://asset/helltaker/texture/map/background/chapterBG0006.png" id="2_jt0qp"]
+[ext_resource type="Script" uid="uid://ba0igxo0d4jwq" path="res://scene/level/level.gd" id="2_yshiy"]
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="3_ddugw"]
+[ext_resource type="Resource" uid="uid://58hm3echxnry" path="res://resource/cc_data/level/6/help/1.tres" id="4_cxjbi"]
+[ext_resource type="Script" uid="uid://cww8vukpjsdl6" path="res://scene/level/l/extra_gdscript/extra_gg_of_level_6.gd" id="4_qivfb"]
+[ext_resource type="Resource" uid="uid://cp1nsj8lgm34j" path="res://resource/cc_data/level/6/help/2.tres" id="5_xrlje"]
+[ext_resource type="Resource" uid="uid://c14l4fq0h08dd" path="res://resource/cc_data/level/6/help/3.tres" id="6_g0iea"]
+[ext_resource type="Resource" uid="uid://bwwoud6ws6ec4" path="res://resource/cc_data/level/6/help/4.tres" id="7_m8mdq"]
+[ext_resource type="Resource" uid="uid://rkw6hb5xbd3x" path="res://resource/cc_data/level/6/help/5.tres" id="8_cui63"]
+[ext_resource type="Resource" uid="uid://d3ddnfmt2bkwj" path="res://resource/cc_data/level/6/help/6.tres" id="9_vq7oh"]
+[ext_resource type="Resource" uid="uid://bc5ocxyqv8nav" path="res://resource/cc_data/level/6/help/7.tres" id="10_bjqa3"]
+[ext_resource type="Resource" uid="uid://dy2t4liat02l" path="res://resource/cc_data/level/6/help/8.0.tres" id="11_cxjbi"]
+[ext_resource type="Resource" uid="uid://dxiouumrt1bl7" path="res://resource/cc_data/level/6/help/8.tres" id="11_qyy75"]
+[ext_resource type="Resource" uid="uid://du3jjti6nfjev" path="res://resource/cc_data/level/6/help/9.tres" id="12_2xvw4"]
+[ext_resource type="Resource" uid="uid://dnkt3k38t4d2v" path="res://resource/cc_data/level/6/help/10.tres" id="14_xrlje"]
+[ext_resource type="Resource" uid="uid://byqfbci1e1wj" path="res://resource/cc_data/level/6/end/1.tres" id="15_qyy75"]
+[ext_resource type="Resource" uid="uid://brgbq374c2osr" path="res://resource/cc_data/level/6/end/2.tres" id="16_2xvw4"]
+[ext_resource type="Resource" uid="uid://dy2k6ij4dvunv" path="res://resource/cc_data/level/6/end/3.tres" id="17_cg8y3"]
+[ext_resource type="Resource" uid="uid://crqd2lpxbr88b" path="res://resource/cc_data/level/6/end/4.tres" id="18_e358g"]
+[ext_resource type="Resource" uid="uid://dogkrlehloh0x" path="res://resource/cc_data/level/6/end/5.tres" id="19_c5ntb"]
+[ext_resource type="Resource" uid="uid://cl1ctqwg62jkl" path="res://resource/cc_data/level/6/end/6.tres" id="20_2xvw4"]
+[ext_resource type="Resource" uid="uid://b4ipjwkifcclc" path="res://resource/cc_data/level/6/end/7.tres" id="20_nkea2"]
+
+[node name="Level6" unique_id=485248914 instance=ExtResource("1_ech31")]
+script = ExtResource("2_yshiy")
+level_index = 6
+stoen = {
+Vector2i(6, 1): 4,
+Vector2i(7, 1): 3,
+Vector2i(7, 3): 1,
+Vector2i(8, 1): 2,
+Vector2i(8, 5): 6,
+Vector2i(9, 4): 7,
+Vector2i(10, 6): 8
+}
+caltrop = {
+Vector2i(6, 3): 2,
+Vector2i(7, 3): 2
+}
+easter_egg = {
+Vector2i(10, 6): 2
+}
+steps = 43
+level_tag = "Ⅵ"
+help_cc = Array[ExtResource("3_ddugw")]([ExtResource("4_cxjbi"), ExtResource("5_xrlje"), ExtResource("6_g0iea"), ExtResource("7_m8mdq"), ExtResource("8_cui63"), ExtResource("9_vq7oh"), ExtResource("10_bjqa3"), ExtResource("11_cxjbi"), ExtResource("11_qyy75"), ExtResource("12_2xvw4"), ExtResource("14_xrlje")])
+end_cc = Array[ExtResource("3_ddugw")]([ExtResource("15_qyy75"), ExtResource("16_2xvw4"), ExtResource("17_cg8y3"), ExtResource("18_e358g"), ExtResource("19_c5ntb"), ExtResource("20_2xvw4"), ExtResource("20_nkea2")])
+success_pos = Array[Vector2i]([Vector2i(9, 7)])
+
+[node name="Background" parent="Shake" parent_id_path=PackedInt32Array(704649351) index="1" unique_id=651533320]
+texture = ExtResource("2_jt0qp")
+
+[node name="Fire" parent="Shake/Decoration" parent_id_path=PackedInt32Array(239070679) index="2" unique_id=1404679757]
+offset_left = 409.0
+offset_top = 107.0
+offset_right = 463.4
+offset_bottom = 164.12
+
+[node name="Fire2" parent="Shake/Decoration" parent_id_path=PackedInt32Array(239070679) index="3" unique_id=1515987997]
+offset_left = 751.0
+offset_top = 144.0
+offset_right = 805.4
+offset_bottom = 201.12
+
+[node name="Fire3" parent="Shake/Decoration" parent_id_path=PackedInt32Array(239070679) index="4" unique_id=1223604936]
+offset_left = 681.0
+offset_top = 173.0
+offset_right = 735.4
+offset_bottom = 230.12
+
+[node name="Fire4" parent="Shake/Decoration" parent_id_path=PackedInt32Array(239070679) index="5" unique_id=462588233]
+visible = false
+
+[node name="TileMapLayer" parent="Shake" parent_id_path=PackedInt32Array(704649351) index="3" unique_id=94995104]
+position = Vector2(4, 26)
+tile_map_data = PackedByteArray("AAAIAAEAAAAAAAAAAQAHAAIAAAAAAAAABAAIAAIAAAAAAAAABAAJAAIAAAAAAAAABAAIAAQAAAAAAAAABAAJAAUAAAAAAAAABAAKAAUAAAAAAAAABAAJAAYAAAAAAAAABAALAAcAAAAAAAAABAAKAAcAAAAAAAAACQAJAAMAAAAAAAAACAAHAAUAAAAAAAAAAgALAAYAAAAAAAAAAgAGAAIAAAAAAAAABQAGAAEAAAAAAAAABQAHAAAAAAAAAAAABQAJAAAAAAAAAAAABQAIAAAAAAAAAAAABQAKAAEAAAAAAAAABQAKAAIAAAAAAAAABQAKAAMAAAAAAAAABQALAAQAAAAAAAAABQAMAAQAAAAAAAAABQANAAUAAAAAAAAABQANAAcAAAAAAAAABQAMAAgAAAAAAAAABQALAAkAAAAAAAAABQAKAAkAAAAAAAAABQAJAAgAAAAAAAAABQAIAAcAAAAAAAAABQAHAAcAAAAAAAAABQAJAAcAAAAAAAAABQAGAAYAAAAAAAAABQAGAAUAAAAAAAAABQAGAAQAAAAAAAAABQAFAAMAAAAAAAAABQAMAAYAAAAAAAAABQALAAgAAAAAAAAADQA=")
+
+[node name="ExtraGgOfLevel6" type="Node" parent="." index="4" unique_id=400541333]
+script = ExtResource("4_qivfb")
