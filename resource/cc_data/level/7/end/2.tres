@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://dee6gjefsd6hq"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_qik7d"]
+[ext_resource type="Texture2D" uid="uid://ci8sv4e7u0j32" path="res://asset/helltaker/texture/entity/demon/justice/jus_curious.png" id="2_qik7d"]
+
+[resource]
+script = ExtResource("1_qik7d")
+side_image = ExtResource("2_qik7d")
+talker_name = "•  正义,绝赞恶魔  •"
+content = "哦吼? 你把谜题解完了!牛逼啊!"
+selete = Array[String](["我费了点时间才解完的,要不要加入我的后宫?", "我在菜单里跳过了,要不要加入我的后宫?"])
+metadata/_custom_type_script = "uid://blily6d647468"

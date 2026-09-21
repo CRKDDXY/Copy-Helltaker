@@ -16,6 +16,11 @@ const EASTER_EGG_CCDATA_1: Array[CcData] = [preload("res://resource/cc_data/east
 const EASTER_EGG_CCDATA_2: Array[CcData] = [preload("res://resource/cc_data/easter_egg/type1/1.tres")] # 彩蛋对话2
 const EASTER_EGG_CCDATA_3: Array[CcData] = [preload("res://resource/cc_data/easter_egg/type2/1.tres")] # 彩蛋对话3
 
+# 第七关末尾对话用信号加进去 选那个都是对的
+const LEVEL_7_END_1: CcData = preload("res://resource/cc_data/level/7/end/3.tres")
+const LEVEL_7_END_2: CcData = preload("res://resource/cc_data/level/7/end/4.tres")
+
+
 # 判定并且返回某个位置上是否有某个对象
 static func _has_type(entitys: Array, type) -> Node:
 	for entity in entitys:

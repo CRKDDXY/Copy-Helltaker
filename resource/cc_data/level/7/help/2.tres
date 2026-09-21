@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://dtghgpk4sqowu"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_aj3fg"]
+[ext_resource type="Texture2D" uid="uid://dy4jsq84uw8dg" path="res://asset/helltaker/texture/entity/angel/azazel/az_idle.png" id="2_aj3fg"]
+
+[resource]
+script = ExtResource("1_aj3fg")
+side_image = ExtResource("2_aj3fg")
+talker_name = "•  阿撒兹勒,好奇天使  •"
+content = "绝对没问题,请慢慢来.
+莫迪奥斯小姐正在和我分享她的爱情价值观呢."
+metadata/_custom_type_script = "uid://blily6d647468"

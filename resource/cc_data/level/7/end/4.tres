@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://l5w80wlwx1nx"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_ykkog"]
+[ext_resource type="Texture2D" uid="uid://dmiftk16f7y0m" path="res://asset/helltaker/texture/entity/demon/justice/jus_idle.png" id="2_4assn"]
+
+[resource]
+script = ExtResource("1_ykkog")
+side_image = ExtResource("2_4assn")
+talker_name = "•  正义,绝赞恶魔  •"
+content = "这听起来完全就像我会做的事.
+没问题, 咱们走, 多多益善, 是吧?"
+success = true
+metadata/_custom_type_script = "uid://blily6d647468"

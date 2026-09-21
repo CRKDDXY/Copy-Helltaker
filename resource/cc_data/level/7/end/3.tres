@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://ccobctsd865cl"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_ycoh6"]
+[ext_resource type="Texture2D" uid="uid://dmiftk16f7y0m" path="res://asset/helltaker/texture/entity/demon/justice/jus_idle.png" id="2_ycoh6"]
+
+[resource]
+script = ExtResource("1_ycoh6")
+side_image = ExtResource("2_ycoh6")
+talker_name = "•  正义,绝赞恶魔  •"
+content = "你不需要问这些,我不会错过任何一场派对."
+success = true
+metadata/_custom_type_script = "uid://blily6d647468"

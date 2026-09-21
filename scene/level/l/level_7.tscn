@@ -1,0 +1,63 @@
+[gd_scene format=4 uid="uid://co5x3u1d5wrvx"]
+
+[ext_resource type="PackedScene" uid="uid://c0tlxhpx34uve" path="res://scene/level/level_base.tscn" id="1_6rqgy"]
+[ext_resource type="Script" uid="uid://ba0igxo0d4jwq" path="res://scene/level/level.gd" id="2_0bvra"]
+[ext_resource type="Texture2D" uid="uid://8wach8xodvdt" path="res://asset/helltaker/texture/map/background/chapterBG0007.png" id="2_0mv40"]
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="3_nnclj"]
+[ext_resource type="Resource" uid="uid://dltkhqiuqc4rl" path="res://resource/cc_data/level/7/help/1.tres" id="4_cnotr"]
+[ext_resource type="Resource" uid="uid://dtghgpk4sqowu" path="res://resource/cc_data/level/7/help/2.tres" id="5_s5lnn"]
+[ext_resource type="Resource" uid="uid://b4wat4d00gq3n" path="res://resource/cc_data/level/7/help/3.tres" id="6_2n2mc"]
+[ext_resource type="Resource" uid="uid://b1mkoqqjd8nwk" path="res://resource/cc_data/level/7/help/4.tres" id="7_5wgbc"]
+[ext_resource type="Resource" uid="uid://iedb827xfk5v" path="res://resource/cc_data/level/7/end/1.tres" id="8_s5lnn"]
+[ext_resource type="Resource" uid="uid://dee6gjefsd6hq" path="res://resource/cc_data/level/7/end/2.tres" id="9_2n2mc"]
+
+[node name="Level7" unique_id=485248914 instance=ExtResource("1_6rqgy")]
+script = ExtResource("2_0bvra")
+level_index = 7
+stoen = {
+Vector2i(6, 3): 4,
+Vector2i(8, 2): 7,
+Vector2i(9, 2): 3,
+Vector2i(10, 2): 5
+}
+caltrop = {
+Vector2i(5, 5): 1,
+Vector2i(5, 6): 2,
+Vector2i(6, 6): 1,
+Vector2i(7, 6): 2,
+Vector2i(8, 5): 2,
+Vector2i(8, 6): 1
+}
+steps = 32
+level_tag = "Ⅶ"
+help_cc = Array[ExtResource("3_nnclj")]([ExtResource("4_cnotr"), ExtResource("5_s5lnn"), ExtResource("6_2n2mc"), ExtResource("7_5wgbc")])
+end_cc = Array[ExtResource("3_nnclj")]([ExtResource("8_s5lnn"), ExtResource("9_2n2mc")])
+success_pos = Array[Vector2i]([Vector2i(9, 0)])
+
+[node name="Background" parent="Shake" parent_id_path=PackedInt32Array(704649351) index="1" unique_id=651533320]
+texture = ExtResource("2_0mv40")
+
+[node name="Fire" parent="Shake/Decoration" parent_id_path=PackedInt32Array(239070679) index="2" unique_id=1404679757]
+offset_left = 374.0
+offset_top = 407.0
+offset_right = 428.4
+offset_bottom = 464.12
+
+[node name="Fire2" parent="Shake/Decoration" parent_id_path=PackedInt32Array(239070679) index="3" unique_id=1515987997]
+offset_left = 853.0
+offset_top = 109.0
+offset_right = 907.4
+offset_bottom = 166.12
+
+[node name="Fire3" parent="Shake/Decoration" parent_id_path=PackedInt32Array(239070679) index="4" unique_id=1223604936]
+offset_left = 782.0
+offset_top = 73.0
+offset_right = 836.4
+offset_bottom = 130.12
+
+[node name="Fire4" parent="Shake/Decoration" parent_id_path=PackedInt32Array(239070679) index="5" unique_id=462588233]
+visible = false
+
+[node name="TileMapLayer" parent="Shake" parent_id_path=PackedInt32Array(704649351) index="3" unique_id=94995104]
+position = Vector2(37, 58)
+tile_map_data = PackedByteArray("AAALAAUAAAAAAAAAAQAGAAQAAAAAAAAAAgAIAAUAAAAAAAAAAgAJAAQAAAAAAAAAAgAKAAMAAAAAAAAABAAHAAQAAAAAAAAABAAHAAMAAAAAAAAACAAKAAIAAAAAAAAACQAJAAMAAAAAAAAABAALAAMAAAAAAAAABAAKAAQAAAAAAAAABAAGAAgAAAAAAAAABQAHAAgAAAAAAAAABQAJAAgAAAAAAAAABQAIAAgAAAAAAAAABQAKAAcAAAAAAAAABQAKAAYAAAAAAAAABQALAAYAAAAAAAAABQAMAAUAAAAAAAAABQAMAAQAAAAAAAAABQAMAAMAAAAAAAAABQAMAAIAAAAAAAAABQALAAEAAAAAAAAABQAKAAAAAAAAAAAABQAJAAAAAAAAAAAABQAIAAEAAAAAAAAABQAIAAIAAAAAAAAABQAHAAIAAAAAAAAABQAGAAIAAAAAAAAABQAHAAUAAAAAAAAABQAHAAYAAAAAAAAABQAIAAYAAAAAAAAABQAFAAUAAAAAAAAABQAFAAYAAAAAAAAABQAFAAcAAAAAAAAABQAFAAQAAAAAAAAABQAFAAMAAAAAAAAABQAIAAMAAAAAAAAABQAJAAEAAAAAAAAADgA=")

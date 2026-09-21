@@ -53,6 +53,13 @@ func _selete_answer_judge(ui : HelpOrEnd ,selete_index: int) -> void:
 		4: ui._set_state(selete_index == 0)
 		5: ui._set_state(selete_index == 0)
 		6: ui._set_state(selete_index == 0)
+		7: 
+			# 第七关选那个都一样 根据选项把内容附加进去
+			if selete_index == 0:
+				CcBus.help_content_additional.emit(LevelHelper.LEVEL_7_END_1)
+			else:
+				CcBus.help_content_additional.emit(LevelHelper.LEVEL_7_END_2)
+			ui._set_state(true)
 
 # 获取死亡演绎界面的提示文本
 func _get_bad_end_tip() -> String:
