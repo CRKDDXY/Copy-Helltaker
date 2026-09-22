@@ -13,7 +13,7 @@ func _ready() -> void:
 
 func _hero_died(hero_pos: Vector2) -> void:
 	LevelManager._set_game_state(LevelManager.GAME_STATE.DIE) # 立马切换到死亡状态
-	anima_point.global_position = hero_pos # 这里得用全局
+	anima_point.global_position = hero_pos + Vector2(0, -20) # 这里得用全局
 	anima.show()
 	anima.stop() # 重置
 	anima.play("die")

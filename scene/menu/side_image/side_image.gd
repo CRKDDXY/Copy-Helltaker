@@ -17,6 +17,7 @@ func _ready() -> void:
 
 # 隐藏 -> 这里设置的a值并非调用的hide
 func _hide() -> void:
+	# print("hide sideimage")
 	image.modulate.a = 0.0
 
 # 出现
@@ -30,6 +31,7 @@ func _appear(side_image: Texture) -> void:
 
 # 切换
 func _change(side_image: Texture) -> void:
+	image.modulate.a = 1.0
 	image.texture = side_image
 
 # 位置

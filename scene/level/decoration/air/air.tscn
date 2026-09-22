@@ -3,5 +3,5 @@
 [ext_resource type="PackedScene" uid="uid://baawbxxh78c54" path="res://scene/level/decoration/box/box.tscn" id="1_hfcle"]
 
 [node name="Air" unique_id=1120071796 instance=ExtResource("1_hfcle")]
-modulate = Color(0, 0, 1, 1)
+modulate = Color(0, 0, 1, 0)
 script = null

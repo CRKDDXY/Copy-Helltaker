@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://cc4qxojm0y02j"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_w22v8"]
+[ext_resource type="Texture2D" uid="uid://du2sv2es8hg26" path="res://asset/helltaker/texture/entity/demon/lucifer/LH_happy.png" id="2_w22v8"]
+
+[resource]
+script = ExtResource("1_w22v8")
+side_image = ExtResource("2_w22v8")
+success_anima = true
+talker_name = "•  路西法, 地狱CEO  •"
+content = "我想我已经被你说服了, 你那个后宫也许还挺有趣的."
+success = true
+metadata/_custom_type_script = "uid://blily6d647468"

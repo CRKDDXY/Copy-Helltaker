@@ -78,6 +78,8 @@ func _look_for_next_selete(dir: int) -> int:
 	if seletes.get_child(index) is HBoxContainer:
 		if LevelManager.past_state == LevelManager.GAME_STATE.DIALOGUE and index == 1:
 			return _look_for_next_selete(dir)
+		elif LevelManager.level_index == 8 and index == 1: # 第八关只能走过去 特殊设置
+			return _look_for_next_selete(dir)
 		return index
 	else:
 		return _look_for_next_selete(dir)

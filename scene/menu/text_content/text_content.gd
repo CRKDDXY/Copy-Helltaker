@@ -19,7 +19,8 @@ func _update_size_and_sentence(cc: CcData, end: int = 1) -> void:
 	# 特殊信号的释放为单独服务向
 	if cc.spe_bus != LevelBus.SPEBUS.NONE:
 		_sep_bus_handle(cc.spe_bus)
-		return
+		if [LevelBus.SPEBUS.LH_APPEAR].find(cc.spe_bus) == -1: # 自动触发部分 不需要另起一个data
+			return
 	
 	CcBus.hide_dialogueback.emit(!cc.hide_back) # 对话背景板的显隐
 	
@@ -29,7 +30,7 @@ func _update_size_and_sentence(cc: CcData, end: int = 1) -> void:
 	# 选项部分
 	if cc.selete.size() == 0:
 		selete_buttons.hide()
-		CcBus.next_sentence.emit(cc.content)
+		CcBus.next_sentence.emit(cc.content) # 文本设置
 	else:
 		# 给与选项
 		_into_selete(cc.selete)
@@ -46,8 +47,14 @@ func _update_size_and_sentence(cc: CcData, end: int = 1) -> void:
 	cg._processor(cc.cg_image, cc.cg_back)
 
 	# 成功的小动画
-	anima_tip.visible = (end != 1) # Answer.SUCCESS 枚举传过来是1
 	success._processor(end)
+	if cc.success_anima: # 补丁
+		success.visible = false
+		anima_tip.show()
+	else:
+		anima_tip.visible = (end != 1) # Answer.SUCCESS 枚举传过来是1
+		if cc.hide_anima_tip:
+			CcBus.anima_tip_hide.emit()
 
 # 展示功能选项按钮
 func _into_selete(selete: Array[String]) -> void:
@@ -77,3 +84,4 @@ func _sep_bus_handle(type: LevelBus.SPEBUS) -> void:
 	match type:
 		LevelBus.SPEBUS.RELEVEL: SceneHelper._reto_level(LevelManager.level_index) # 重置本关
 		LevelBus.SPEBUS.RATING: LevelBus.server_rating.emit()
+		LevelBus.SPEBUS.LH_APPEAR: LevelBus.lh_appear.emit()

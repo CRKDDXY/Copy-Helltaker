@@ -23,14 +23,17 @@ signal hero_get_hurt() # 角色受伤
 
 # 判定位置
 signal judge_success()
+signal hero_moving(dir: Vector2i) # 玩家移动
 
 # 特殊演绎信号 单独服务于某ui脚本
 enum SPEBUS{
 	NONE, # 空
 	RELEVEL, # 重置本关
-	RATING # 第二关帮助部分的服务评分
+	RATING, # 第二关帮助部分的服务评分
+	LH_APPEAR # 第八关路西法出现
 }
 signal server_rating()
+signal lh_appear()
 
 # 彩蛋发现部分
 signal easter_egg_find(type: int)

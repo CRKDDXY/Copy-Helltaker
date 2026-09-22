@@ -42,6 +42,7 @@ func _ready() -> void:
 		_normal_talk()
 		await get_tree().create_timer(0.3).timeout
 		_normal_talk()
+	CcBus.anima_tip_show.emit()
 
 # 进入游戏的时候 -> 拉开帷幕
 func _in_game() -> void:

@@ -240,6 +240,7 @@ offset_transform_position = Vector2(0, 200)
 offset_transform_scale = Vector2(0.657, 0.657)
 
 [node name="AnimaTip" type="Control" parent="VBoxContainer" unique_id=1477498472]
+visible = false
 y_sort_enabled = true
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2

@@ -20,12 +20,13 @@ class_name Level extends Control
 @onready var dialogueback: TextureRect = $Help/DialogueBack # 对话背景板
 
 @onready var tile_map: GameMap = $Shake/TileMapLayer # 地图
-@onready var pause_ui: PauseUi = $PauseUi # 暂停界面
+@onready var pause_ui: PauseUi = %PauseUi # 暂停界面
 
-@onready var _help: HelpOrEnd = $Help
+@onready var _help: HelpOrEnd = %Help
 
 # 初始的时候需要设置格子
 func _ready() -> void:
+	LevelManager.selete_index = 0 # 重置选择次数
 	LevelManager.will_die = false # 重置最后一次移动的标志位
 	LevelManager.game_state = LevelManager.GAME_STATE.NORMAL # 重置状态
 	LevelManager.game_map = tile_map # 放到全局去管理
@@ -59,7 +60,7 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey:
 		if event.is_action_pressed("ui_regame") and LevelManager._can_reset_game(): # R键盘 这里切记要禁止连着按 不然异步加载界面会出问题 加个小延迟
 			SceneHelper._reto_level(level_index) # 重新开始本局
-		elif event.is_action_pressed("ui_help") and LevelManager._can_get_help():
+		elif event.is_action_pressed("ui_help") and LevelManager._can_get_help() and [8].find(level_index) == -1: # 第八关没有提示 做特殊处理
 			_help._normal(help_cc, false) # 获取提示语 -> 这里不会切换状态 依旧可以吃SET状态 -> 正好不与help下的对话冲突 且适配暂停
 
 # 步数更新

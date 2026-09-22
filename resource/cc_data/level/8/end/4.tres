@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://hmtrcn53k213"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_x57wc"]
+[ext_resource type="Texture2D" uid="uid://2wk70jx7g6v5" path="res://asset/helltaker/texture/entity/demon/lucifer/LH_idle.png" id="2_x57wc"]
+
+[resource]
+script = ExtResource("1_x57wc")
+side_image = ExtResource("2_x57wc")
+talker_name = "•  路西法, 地狱CEO  •"
+content = "把你的灵魂卖给我, 我会让你成为我最心爱的奴隶."
+selete = Array[String](["好嘞, 我的女王!", "不用了谢谢您嘞, 但你可以加入我的后宫."])
+metadata/_custom_type_script = "uid://blily6d647468"

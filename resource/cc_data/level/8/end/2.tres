@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://chfceqpgarjin"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_f730x"]
+[ext_resource type="Texture2D" uid="uid://2wk70jx7g6v5" path="res://asset/helltaker/texture/entity/demon/lucifer/LH_idle.png" id="3_4i1h2"]
+
+[resource]
+script = ExtResource("1_f730x")
+side_image = ExtResource("3_4i1h2")
+talker_name = "•  路西法, 地狱CEO  •"
+content = "我们终于见面了.
+你通过了我给你的所有考验并证明了自己的价值."
+metadata/_custom_type_script = "uid://blily6d647468"

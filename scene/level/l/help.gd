@@ -47,10 +47,12 @@ func _ready() -> void:
 	
 	CcBus.help_content_additional.connect(_content_additional) # 内容追加/附加 - 类似于给分支用的一个接口
 	CcBus.help_bus.connect(_normal) # 对外的信号调用
+	CcBus.change_dialogueback.connect(func(image: Texture): dialogue_back.texture = image) # 切换对话背景图
+	CcBus.help_next_c.connect(_next_c)
 
 # 关卡内控制下一句的
 func _input(event: InputEvent) -> void:
-	if LevelManager._is_in_state(LevelManager.GAME_STATE.DIALOGUE) == false: # 首先判定全局状态是否在对话中
+	if LevelManager._is_in_state(LevelManager.GAME_STATE.DIALOGUE) == false or LevelManager.spe_playing: # 首先判定全局状态是否在对话中
 		return
 	if event is InputEventKey:
 		if event.is_action_pressed("ui_accept"):
@@ -102,6 +104,10 @@ func _normal(cs: Array[CcData], from_type: bool = true) -> void:
 	LevelManager.game_state = LevelManager.GAME_STATE.DIALOGUE # 设置状态
 	this_c = cs.duplicate(true) # 储存本次对话的数据 深拷贝一个 提示一局可以用多次
 	side_image.modulate.a = 1.0
+	# 对第一条特殊处理 - 补丁
+	if cs[0].dialogue_back != null:
+		CcBus.change_dialogueback.emit(cs[0].dialogue_back)
+	# 对话展开
 	_tween = TweenHelper.reset(self, _tween)
 	_tween.tween_property(left, "position", Vector2(-241.0, 589.0), 0.25).set_ease(Tween.EASE_OUT)
 	_tween.parallel().tween_property(right, "position", Vector2(1196.0, 589.0), 0.25).set_ease(Tween.EASE_OUT)

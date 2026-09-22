@@ -12,6 +12,7 @@ enum GAME_STATE{
 }
 
 var level_index: int # 关卡编号
+var selete_index: int = 0 # 选择下标
 
 # 状态全局控制 从单个状态控制里面提炼出来
 var game_state: GAME_STATE = GAME_STATE.NORMAL: # 初始常态
@@ -32,6 +33,8 @@ var help: HelpOrEnd # 对话组件
 var will_die: bool = false # 下一步会死了
 var have_key: bool = false # 玩家是否拥有钥匙
 
+var spe_playing: bool = false # 是否处于特殊演绎中 这段时间 对话界面不吃输入
+
 # 对外的设置方法
 func _set_game_state(state: GAME_STATE) -> void:
 	past_state = game_state
@@ -45,21 +48,32 @@ func _repast_game_state() -> void:
 	game_state = past_state
 
 # 选项对照表 (关卡 当前选中的下标)
-func _selete_answer_judge(ui : HelpOrEnd ,selete_index: int) -> void:
+func _selete_answer_judge(ui : HelpOrEnd, this_selete_index: int) -> void:
 	match level_index: # 判定是否选择了正确的选项
-		1: ui._set_state(selete_index == 1)
-		2: ui._set_state(selete_index == 1)
-		3: ui._set_state(selete_index == 0)
-		4: ui._set_state(selete_index == 0)
-		5: ui._set_state(selete_index == 0)
-		6: ui._set_state(selete_index == 0)
+		1: ui._set_state(this_selete_index == 1)
+		2: ui._set_state(this_selete_index == 1)
+		3: ui._set_state(this_selete_index == 0)
+		4: ui._set_state(this_selete_index == 0)
+		5: ui._set_state(this_selete_index == 0)
+		6: ui._set_state(this_selete_index == 0)
 		7: 
 			# 第七关选那个都一样 根据选项把内容附加进去
-			if selete_index == 0:
+			if this_selete_index == 0:
 				CcBus.help_content_additional.emit(LevelHelper.LEVEL_7_END_1)
 			else:
 				CcBus.help_content_additional.emit(LevelHelper.LEVEL_7_END_2)
 			ui._set_state(true)
+		8:
+			if selete_index == 0:
+				ui._set_state(this_selete_index == 1)
+				if this_selete_index != 0:
+					CcBus.help_content_additional.emit(preload("res://resource/cc_data/level/8/end/8.tres"))
+					CcBus.help_content_additional.emit(preload("res://resource/cc_data/level/8/end/9.tres"))
+					CcBus.help_content_additional.emit(preload("res://resource/cc_data/level/8/end/10.tres"))
+					CcBus.help_content_additional.emit(preload("res://resource/cc_data/level/8/end/11.tres"))
+			else:
+				ui._set_state(this_selete_index == 1)
+			selete_index += 1
 
 # 获取死亡演绎界面的提示文本
 func _get_bad_end_tip() -> String:
@@ -70,6 +84,11 @@ func _get_bad_end_tip() -> String:
 		4: return "她割断了你的喉咙,血喷涌而出."
 		5: return "你在四处张望,最后才发现有一把刀插在你的肋骨之间."
 		6: return "你受够了,你听了扎达拉达的话,去地刺上自杀了."
+		8: 
+			if selete_index == 1:
+				return "你跪了下来, 她亲了一下你的额头, 你的灵魂就这么消散了."
+			else:
+				return "她做了个手势, 紧接着你身体里的血液都变成了醋.\n挺难解释的."
 		_: return "?"
 
 # 玩家是否能移动

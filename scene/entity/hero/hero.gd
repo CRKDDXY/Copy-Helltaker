@@ -110,6 +110,7 @@ func _easy_move(dir: Vector2) -> void:
 	_anima_change("move") # 设置动画
 	LevelHelper._vfx_add(position, LevelHelper.MOVE_BUBBLE) # 添加移动气泡
 	# 移动部分
+	LevelBus.hero_moving.emit(dir)
 	_tween.tween_method(LevelHelper._entity_move.bind(self), position, position + dir * Vector2.ONE * 67, 0.08).set_ease(Tween.EASE_OUT_IN)
 	# 对应的更改自身在地图表中的位置 此处装在回调内是因为更新是依靠坐标来的 所以得等到移动到位后才能继续移动
 	_tween.tween_callback(

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://cyv8cpdkg2avf"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_fawox"]
+[ext_resource type="Texture2D" uid="uid://du2sv2es8hg26" path="res://asset/helltaker/texture/entity/demon/lucifer/LH_happy.png" id="2_fawox"]
+
+[resource]
+script = ExtResource("1_fawox")
+side_image = ExtResource("2_fawox")
+talker_name = "•  路西法, 地狱CEO  •"
+content = "你真幸运, 我对煎饼情有独钟."
+success = true
+metadata/_custom_type_script = "uid://blily6d647468"

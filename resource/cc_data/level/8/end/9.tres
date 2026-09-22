@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://d3y7q6twt6sx1"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_ighea"]
+[ext_resource type="Texture2D" uid="uid://3u4m4kirbu3w" path="res://asset/helltaker/texture/entity/demon/lucifer/LH_angry.png" id="2_olc8e"]
+
+[resource]
+script = ExtResource("1_ighea")
+side_image = ExtResource("2_olc8e")
+success_anima = true
+talker_name = "•  路西法, 地狱CEO  •"
+content = "是吗? 就这些? 你大老远跑这来, 就只想用个煎饼收买我?"
+success = true
+metadata/_custom_type_script = "uid://blily6d647468"

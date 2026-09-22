@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://dggh6csqul4wb"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_xl5qn"]
+[ext_resource type="Texture2D" uid="uid://bcuv0nb0tgqgi" path="res://asset/helltaker/texture/ui/dialogue_background/dialogueBG_throne2.png" id="1_ym6q2"]
+[ext_resource type="Texture2D" uid="uid://bkr7lydxfy75y" path="res://asset/helltaker/texture/entity/demon/lucifer/LH_swirl (2).png" id="3_ym6q2"]
+
+[resource]
+script = ExtResource("1_xl5qn")
+hide_anima_tip = true
+is_appear = true
+side_image = ExtResource("3_ym6q2")
+dialogue_back = ExtResource("1_ym6q2")
+spe_bus = 3
+metadata/_custom_type_script = "uid://blily6d647468"

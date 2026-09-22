@@ -1,0 +1,475 @@
+[gd_scene format=4 uid="uid://c24r0paoo258i"]
+
+[ext_resource type="PackedScene" uid="uid://c0tlxhpx34uve" path="res://scene/level/level_base.tscn" id="1_3nmfl"]
+[ext_resource type="Script" uid="uid://ba0igxo0d4jwq" path="res://scene/level/level.gd" id="2_3px22"]
+[ext_resource type="Texture2D" uid="uid://bjp3ppj4wayex" path="res://asset/helltaker/texture/map/background/chapterSketches_EXPORT_throne.png" id="2_hi7pf"]
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="3_3lj3i"]
+[ext_resource type="Resource" uid="uid://dggh6csqul4wb" path="res://resource/cc_data/level/8/end/1.tres" id="4_dsnef"]
+[ext_resource type="PackedScene" uid="uid://cs214xaybcsin" path="res://scene/level/decoration/fire/fire.tscn" id="4_qlp76"]
+[ext_resource type="Script" uid="uid://dcv2saa8b18w6" path="res://scene/level/l/extra_gdscript/extra_gg_of_level_8.gd" id="5_5e5er"]
+[ext_resource type="PackedScene" uid="uid://d2nhalk5ou45v" path="res://scene/pause_ui/pause_ui.tscn" id="5_k5aff"]
+[ext_resource type="Texture2D" uid="uid://dpg18ulgt2etv" path="res://asset/helltaker/texture/map/hud/mainUIexport_bUI2.png" id="6_crkpw"]
+[ext_resource type="Script" uid="uid://cvasi607gl2n" path="res://scene/level/l/help.gd" id="6_qyis5"]
+[ext_resource type="PackedScene" uid="uid://cm5imtq2hvcvf" path="res://scene/level/bad_end/bad_end.tscn" id="6_u421m"]
+[ext_resource type="Texture2D" uid="uid://dnvqrdb8nhkdo" path="res://asset/helltaker/texture/ui/dialogue_background/dialogueBG_hell.png" id="7_crkpw"]
+[ext_resource type="Texture2D" uid="uid://bffcit0oiah0q" path="res://asset/helltaker/texture/map/hud/mainUIexport_fUI0001.png" id="8_gflwc"]
+[ext_resource type="PackedScene" uid="uid://68aqp3iubvyf" path="res://scene/menu/side_image/side_image.tscn" id="9_3lj3i"]
+[ext_resource type="PackedScene" uid="uid://pgd05cr3351" path="res://scene/menu/text_content/text_content.tscn" id="10_dsnef"]
+[ext_resource type="Script" uid="uid://dgkvkt74dx4ky" path="res://scene/level/l/level_8_spe_gd/spe.gd" id="14_2u276"]
+[ext_resource type="Texture2D" uid="uid://cq6mgs8cweclt" path="res://asset/helltaker/texture/man_skele.png" id="14_dsnef"]
+[ext_resource type="Texture2D" uid="uid://ckfoef3ofk2v3" path="res://asset/helltaker/texture/entity/demon/lucifer/LH_swirl (1).png" id="14_jky6k"]
+[ext_resource type="Texture2D" uid="uid://bkr7lydxfy75y" path="res://asset/helltaker/texture/entity/demon/lucifer/LH_swirl (2).png" id="15_bwk7n"]
+[ext_resource type="Texture2D" uid="uid://c68y6brbkqofg" path="res://asset/helltaker/texture/entity/demon/lucifer/LH_swirl (3).png" id="16_qp5rc"]
+[ext_resource type="Texture2D" uid="uid://cpxyge7ohxnl3" path="res://asset/helltaker/texture/entity/demon/lucifer/LH_swirl (4).png" id="17_cldta"]
+[ext_resource type="Texture2D" uid="uid://dwb63m323eiqr" path="res://asset/helltaker/texture/entity/demon/lucifer/LH_swirl (5).png" id="18_p5071"]
+[ext_resource type="Texture2D" uid="uid://58wvuulr38fw" path="res://asset/helltaker/texture/entity/demon/lucifer/LH_face (1).png" id="19_bwk7n"]
+[ext_resource type="Texture2D" uid="uid://g6g4ui5omu5" path="res://asset/helltaker/texture/entity/demon/lucifer/LH_face (2).png" id="20_p5071"]
+[ext_resource type="Texture2D" uid="uid://dq4x1nfq3bsos" path="res://asset/helltaker/texture/entity/demon/lucifer/LH_face (3).png" id="21_2u276"]
+[ext_resource type="Texture2D" uid="uid://4uyfxxmmn57u" path="res://asset/helltaker/texture/entity/demon/lucifer/LH_face (4).png" id="22_wa760"]
+
+[sub_resource type="Shader" id="Shader_33r0t"]
+code = "shader_type canvas_item;
+
+uniform float reveal : hint_range(0.0, 1.0) = 0.0;
+
+void fragment() {
+    // 将 UV 原点移到中心，范围变为 -0.5 到 0.5
+    vec2 centered_uv = UV - vec2(0.5, 0.5);
+    
+    // 计算当前展开高度占整个纹理的比例
+    float half_height = reveal * 0.5;
+    
+    // 如果当前像素的纵向位置在展开范围外，则丢弃（透明）
+    if (abs(centered_uv.y) > half_height) {
+        discard;
+    }
+    
+    // 在展开范围内的像素正常采样纹理
+    COLOR = texture(TEXTURE, UV);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iypv0"]
+shader = SubResource("Shader_33r0t")
+shader_parameter/reveal = 0.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_swgvu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_bwk7n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_jky6k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_bwk7n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_qp5rc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_bwk7n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_jky6k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_bwk7n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_qp5rc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_cldta")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_p5071")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tvk1c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_bwk7n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_p5071")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_2u276")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_wa760")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="Level8" unique_id=485248914 instance=ExtResource("1_3nmfl")]
+script = ExtResource("2_3px22")
+level_index = 8
+steps = 12
+level_tag = "Ⅷ"
+end_cc = Array[ExtResource("3_3lj3i")]([ExtResource("4_dsnef")])
+success_pos = Array[Vector2i]([Vector2i(8, -3)])
+
+[node name="Background" parent="Shake" parent_id_path=PackedInt32Array(704649351) index="1" unique_id=651533320]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_right = 0.0
+offset_top = -1326.0
+offset_right = 1920.0
+offset_bottom = 674.0
+grow_horizontal = 1
+grow_vertical = 0
+scale = Vector2(0.667, 0.667)
+texture = ExtResource("2_hi7pf")
+expand_mode = 0
+
+[node name="TileMapLayer" parent="Shake" parent_id_path=PackedInt32Array(704649351) index="2" unique_id=94995104]
+position = Vector2(3, 59)
+tile_map_data = PackedByteArray("AAAJAAcAAAAAAAAAAQAIAAkAAAAAAAAABQAJAAkAAAAAAAAABQAKAAkAAAAAAAAABQALAAgAAAAAAAAABQAMAAgAAAAAAAAABQANAAcAAAAAAAAABQANAAYAAAAAAAAABQAHAAgAAAAAAAAABQAGAAgAAAAAAAAABQAFAAcAAAAAAAAABQAFAAYAAAAAAAAABQAHAAYAAAAAAAAABQALAAYAAAAAAAAABQALAAQAAAAAAAAABQAHAAQAAAAAAAAABQAHAAIAAAAAAAAABQALAAIAAAAAAAAABQALAAAAAAAAAAAABQAHAAAAAAAAAAAABQAFAAUAAAAAAAAABQAFAAQAAAAAAAAABQANAAUAAAAAAAAABQANAAQAAAAAAAAABQAOAAMAAAAAAAAABQAOAAIAAAAAAAAABQAOAAAAAAAAAAAABQAOAAEAAAAAAAAABQAOAP//AAAAAAAABQAOAP7/AAAAAAAABQAOAP3/AAAAAAAABQANAPz/AAAAAAAABQAMAPv/AAAAAAAABQALAPz/AAAAAAAABQALAP3/AAAAAAAABQAKAP3/AAAAAAAABQAJAP3/AAAAAAAABQAIAP3/AAAAAAAABQAHAP3/AAAAAAAABQAHAPz/AAAAAAAABQAGAPv/AAAAAAAABQAFAPz/AAAAAAAABQAEAP3/AAAAAAAABQAEAP7/AAAAAAAABQAEAP//AAAAAAAABQAEAAAAAAAAAAAABQAEAAEAAAAAAAAABQAEAAIAAAAAAAAABQAEAAMAAAAAAAAABQAJAAUAAAAAAAAAAgAJAAQAAAAAAAAAAgAJAAMAAAAAAAAAAgAJAAIAAAAAAAAAAgAJAAEAAAAAAAAAAgAJAAAAAAAAAAAAAgAJAP//AAAAAAAAAgAJAP7/AAAAAAAAAgAJAPz/AAAAAAAADwA=")
+
+[node name="TextureRect" parent="Shake/Decoration" parent_id_path=PackedInt32Array(239070679) index="0" unique_id=1112507578]
+visible = false
+
+[node name="TextureRect3" parent="Shake/Decoration" parent_id_path=PackedInt32Array(239070679) index="1" unique_id=1308802715]
+visible = false
+
+[node name="Fire" parent="Shake/Decoration" parent_id_path=PackedInt32Array(239070679) index="2" unique_id=1404679757]
+offset_left = 480.0
+offset_top = 165.0
+offset_right = 534.4
+offset_bottom = 222.12
+
+[node name="Fire2" parent="Shake/Decoration" parent_id_path=PackedInt32Array(239070679) index="3" unique_id=1515987997]
+offset_left = 747.0
+offset_top = 298.0
+offset_right = 801.4
+offset_bottom = 355.12
+
+[node name="Fire3" parent="Shake/Decoration" parent_id_path=PackedInt32Array(239070679) index="4" unique_id=1223604936]
+offset_left = 480.0
+offset_top = 432.0
+offset_right = 534.4
+offset_bottom = 489.12
+_firing = true
+
+[node name="Fire4" parent="Shake/Decoration" parent_id_path=PackedInt32Array(239070679) index="5" unique_id=462588233]
+offset_left = 747.0
+offset_top = 165.0
+offset_right = 801.4
+offset_bottom = 222.12
+_firing = true
+
+[node name="Fire5" parent="Shake/Decoration" parent_id_path=PackedInt32Array(239070679) index="6" unique_id=1559154138 instance=ExtResource("4_qlp76")]
+layout_mode = 0
+offset_left = 480.0
+offset_top = 32.0
+offset_right = 534.4
+offset_bottom = 89.119995
+_firing = true
+
+[node name="Fire6" parent="Shake/Decoration" parent_id_path=PackedInt32Array(239070679) index="7" unique_id=1782729521 instance=ExtResource("4_qlp76")]
+layout_mode = 0
+offset_left = 480.0
+offset_top = 299.0
+offset_right = 534.4
+offset_bottom = 356.12
+_firing = true
+
+[node name="Fire7" parent="Shake/Decoration" parent_id_path=PackedInt32Array(239070679) index="8" unique_id=2108654141 instance=ExtResource("4_qlp76")]
+layout_mode = 0
+offset_left = 747.0
+offset_top = 432.0
+offset_right = 801.4
+offset_bottom = 489.12
+_firing = true
+
+[node name="Fire8" parent="Shake/Decoration" parent_id_path=PackedInt32Array(239070679) index="9" unique_id=1576539350 instance=ExtResource("4_qlp76")]
+layout_mode = 0
+offset_left = 746.0
+offset_top = 32.0
+offset_right = 800.4
+offset_bottom = 89.119995
+_firing = true
+
+[node name="Blackground" parent="Shake/Died" parent_id_path=PackedInt32Array(1610623922) index="0" unique_id=821045065]
+offset_left = -1816.0
+offset_top = -1293.0
+offset_right = 1732.0
+offset_bottom = 1145.0
+
+[node name="Help" parent="." index="1" unique_id=296868669]
+unique_name_in_owner = false
+visible = false
+script = null
+
+[node name="TextTips" parent="Help" index="0" unique_id=19308899]
+visible = false
+
+[node name="SideImage" parent="Help" index="5" unique_id=1729183773]
+script = null
+
+[node name="TextContent" parent="Help" index="6" unique_id=123131175]
+script = null
+
+[node name="Name" parent="Help/TextContent/VBoxContainer" parent_id_path=PackedInt32Array(123131175, 1581837155) index="0" unique_id=85836143]
+script = null
+
+[node name="TalkContent" parent="Help/TextContent/VBoxContainer" parent_id_path=PackedInt32Array(123131175, 1581837155) index="1" unique_id=713469494]
+script = null
+
+[node name="SeleteButtons" parent="Help/TextContent/VBoxContainer" parent_id_path=PackedInt32Array(123131175, 1581837155) index="2" unique_id=320069782]
+script = null
+
+[node name="LevelSelete" parent="Help/TextContent/VBoxContainer" parent_id_path=PackedInt32Array(123131175, 1581837155) index="3" unique_id=1710441173]
+script = null
+
+[node name="AnimaTip" parent="Help/TextContent/VBoxContainer" parent_id_path=PackedInt32Array(123131175, 1581837155) index="4" unique_id=1477498472]
+script = null
+
+[node name="Success" parent="Help/TextContent/VBoxContainer" parent_id_path=PackedInt32Array(123131175, 1581837155) index="5" unique_id=1523115688]
+script = null
+
+[node name="Cg" parent="Help/TextContent" index="1" unique_id=876668782]
+script = null
+
+[node name="BadEnd" parent="." index="2" unique_id=842050136]
+script = null
+
+[node name="PauseUi" parent="." index="3" unique_id=2126577789]
+unique_name_in_owner = false
+script = null
+
+[node name="ExtraGgOfLevel8" type="Node" parent="." index="4" unique_id=409921338]
+script = ExtResource("5_5e5er")
+
+[node name="Camera2D" type="Camera2D" parent="ExtraGgOfLevel8" index="0" unique_id=186242605]
+position = Vector2(640, 360)
+limit_enabled = false
+limit_left = 0
+limit_top = 0
+limit_right = 1280
+limit_bottom = 720
+
+[node name="CanvasLayer" type="CanvasLayer" parent="ExtraGgOfLevel8" index="1" unique_id=664572953]
+
+[node name="TextureRect2" type="TextureRect" parent="ExtraGgOfLevel8/CanvasLayer" index="0" unique_id=1166849263]
+offset_left = -6.0000005
+offset_top = -3.0000002
+offset_right = 202.0
+offset_bottom = 374.0
+scale = Vector2(1.024, 1.024)
+texture = ExtResource("6_crkpw")
+expand_mode = 1
+
+[node name="TextureRect4" type="TextureRect" parent="ExtraGgOfLevel8/CanvasLayer" index="1" unique_id=1141106251]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -206.0
+offset_top = -3.0
+offset_right = 2.0
+offset_bottom = 374.0
+grow_horizontal = 0
+scale = Vector2(1.024, 1.024)
+texture = ExtResource("6_crkpw")
+expand_mode = 1
+flip_h = true
+
+[node name="Help" type="Control" parent="ExtraGgOfLevel8/CanvasLayer" index="2" unique_id=1976660276]
+unique_name_in_owner = true
+z_index = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_qyis5")
+metadata/_edit_lock_ = true
+
+[node name="TextTips" type="HBoxContainer" parent="ExtraGgOfLevel8/CanvasLayer/Help" index="0" unique_id=1003250144]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -239.0
+offset_top = -50.0
+offset_right = 262.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 120
+alignment = 1
+
+[node name="Tip" type="Label" parent="ExtraGgOfLevel8/CanvasLayer/Help/TextTips" index="0" unique_id=1968917469]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "· 提示[L或者LB] ·"
+
+[node name="ReLevel" type="Label" parent="ExtraGgOfLevel8/CanvasLayer/Help/TextTips" index="1" unique_id=834372358]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "· 重新开始[R或者RB] ·"
+
+[node name="BackColor" type="ColorRect" parent="ExtraGgOfLevel8/CanvasLayer/Help" index="1" unique_id=1707694346]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.007843138, 0.007843138, 0.105882354, 0)
+
+[node name="DialogueBack" type="TextureRect" parent="ExtraGgOfLevel8/CanvasLayer/Help" index="2" unique_id=504564080]
+material = SubResource("ShaderMaterial_iypv0")
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -13.0
+offset_top = -248.0
+offset_right = 12.0
+offset_bottom = 115.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_crkpw")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Left" type="TextureRect" parent="ExtraGgOfLevel8/CanvasLayer/Help" index="3" unique_id=2079161052]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -457.83997
+offset_right = 331.84
+offset_bottom = 10.0
+grow_vertical = 0
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("8_gflwc")
+expand_mode = 1
+
+[node name="StepNumber" type="Label" parent="ExtraGgOfLevel8/CanvasLayer/Help/Left" index="0" unique_id=627396978]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -137.92
+offset_top = -37.977966
+offset_right = 86.07999
+offset_bottom = 186.02203
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(112, 112)
+theme_override_font_sizes/font_size = 87
+text = "23"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Right" type="TextureRect" parent="ExtraGgOfLevel8/CanvasLayer/Help" index="4" unique_id=1106277506]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -324.8399
+offset_top = -457.83997
+offset_right = 7.0
+offset_bottom = 10.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("8_gflwc")
+expand_mode = 1
+flip_h = true
+
+[node name="LevelTag" type="Label" parent="ExtraGgOfLevel8/CanvasLayer/Help/Right" index="0" unique_id=1396076714]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 81.839966
+offset_top = 199.96246
+offset_right = -26.0
+offset_bottom = -43.877533
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 71
+text = "Ⅰ"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SideImage" parent="ExtraGgOfLevel8/CanvasLayer/Help" index="5" unique_id=718155816 instance=ExtResource("9_3lj3i")]
+z_index = 1
+layout_mode = 1
+
+[node name="TextContent" parent="ExtraGgOfLevel8/CanvasLayer/Help" index="6" unique_id=222965383 instance=ExtResource("10_dsnef")]
+visible = false
+layout_mode = 1
+
+[node name="VBoxContainer" parent="ExtraGgOfLevel8/CanvasLayer/Help/TextContent" index="0" unique_id=1581837155]
+z_index = 1
+
+[node name="Spe" type="Control" parent="ExtraGgOfLevel8/CanvasLayer/Help/TextContent" index="2" unique_id=341176464]
+visible = false
+anchors_preset = 0
+script = ExtResource("14_2u276")
+
+[node name="TextureRectLE" type="TextureRect" parent="ExtraGgOfLevel8/CanvasLayer/Help/TextContent/Spe" index="0" unique_id=2140173037]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 127.0
+offset_top = -476.00012
+offset_right = 879.0
+offset_bottom = 271.99988
+scale = Vector2(0.659, 0.659)
+texture = ExtResource("14_dsnef")
+
+[node name="TextureRectRI" type="TextureRect" parent="ExtraGgOfLevel8/CanvasLayer/Help/TextContent/Spe" index="1" unique_id=2090241453]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 658.0
+offset_top = -476.0
+offset_right = 1410.0
+offset_bottom = 272.0
+scale = Vector2(0.659, 0.659)
+texture = ExtResource("14_dsnef")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="ExtraGgOfLevel8/CanvasLayer/Help/TextContent/Spe" index="2" unique_id=1206958470]
+position = Vector2(640, -230)
+scale = Vector2(0.659, 0.659)
+sprite_frames = SubResource("SpriteFrames_swgvu")
+
+[node name="Face" type="AnimatedSprite2D" parent="ExtraGgOfLevel8/CanvasLayer/Help/TextContent/Spe/AnimatedSprite2D" index="0" unique_id=1790307018]
+position = Vector2(-17, -87)
+sprite_frames = SubResource("SpriteFrames_tvk1c")
+
+[node name="BadEnd" parent="ExtraGgOfLevel8/CanvasLayer" index="3" unique_id=772091571 instance=ExtResource("6_u421m")]
+process_mode = 3
+visible = false
+z_index = 4096
+
+[node name="PauseUi" parent="ExtraGgOfLevel8/CanvasLayer" index="4" unique_id=908191438 instance=ExtResource("5_k5aff")]
+unique_name_in_owner = true
+visible = false
+z_index = 4096
+
+[editable path="Help/TextContent"]
+[editable path="ExtraGgOfLevel8/CanvasLayer/Help/TextContent"]

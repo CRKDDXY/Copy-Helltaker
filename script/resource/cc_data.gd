@@ -6,8 +6,13 @@ class_name CcData extends Resource
 
 # 立绘
 @export var hide_back: bool = false # 是否隐藏背景
+@export var hide_anima_tip: bool = false # 是否隐藏文本提示标
 @export var is_appear: bool = false # 是否切换
 @export var side_image: Texture # 立绘本身
+@export var success_anima: bool # 胜利动画是否可见 - 补丁
+
+# 背景
+@export var dialogue_back: Texture # 对话背景板
 
 # 文本
 @export var talker_name: String = "" # 说话者名称

@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://c6y4a2qcmu5tf" path="res://scene/entity/demon/cerberus/cerberus.tscn" id="6_eyoe4"]
 [ext_resource type="PackedScene" uid="uid://cv1kd27gspbvp" path="res://scene/entity/demon/malina/malina.tscn" id="7_mrti8"]
 [ext_resource type="PackedScene" uid="uid://comdy73hrl2nu" path="res://scene/entity/demon/zdrada/zdrada.tscn" id="8_yop17"]
+[ext_resource type="PackedScene" uid="uid://b2nxhaofk2w8k" path="res://scene/entity/demon/lucifer/lucifer.tscn" id="9_gptsr"]
 [ext_resource type="PackedScene" uid="uid://d3o64iywmfs7f" path="res://scene/level/decoration/air/air.tscn" id="9_iypv0"]
 [ext_resource type="PackedScene" uid="uid://drl0v8jpss2t5" path="res://scene/entity/demon/azazel/azazel.tscn" id="9_myg24"]
 [ext_resource type="PackedScene" uid="uid://btyub1wf6wfdl" path="res://scene/level/decoration/caltrop/caltrop.tscn" id="10_e8ukr"]
@@ -61,6 +62,7 @@ scenes/11/scene = ExtResource("7_mrti8")
 scenes/12/scene = ExtResource("8_yop17")
 scenes/13/scene = ExtResource("9_myg24")
 scenes/14/scene = ExtResource("10_rm4yh")
+scenes/15/scene = ExtResource("9_gptsr")
 
 [sub_resource type="TileSet" id="TileSet_jewbg"]
 tile_size = Vector2i(67, 67)
@@ -198,7 +200,13 @@ texture = ExtResource("1_a7tio")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="TileMapLayer" type="TileMapLayer" parent="Shake" unique_id=94995104]
+position = Vector2(2, 26)
+tile_set = SubResource("TileSet_jewbg")
+script = ExtResource("18_l71nc")
+
 [node name="Decoration" type="Control" parent="Shake" unique_id=239070679]
+z_index = 2
 anchors_preset = 0
 
 [node name="TextureRect" type="TextureRect" parent="Shake/Decoration" unique_id=1112507578]
@@ -256,11 +264,6 @@ offset_top = 107.0
 offset_right = 664.4
 offset_bottom = 164.12
 
-[node name="TileMapLayer" type="TileMapLayer" parent="Shake" unique_id=94995104]
-position = Vector2(2, 26)
-tile_set = SubResource("TileSet_jewbg")
-script = ExtResource("18_l71nc")
-
 [node name="Died" type="Control" parent="Shake" unique_id=1610623922]
 z_index = 102
 layout_mode = 1
@@ -303,7 +306,7 @@ frame = 17
 frame_progress = 1.0
 
 [node name="Help" type="Control" parent="." unique_id=296868669]
-process_mode = 3
+unique_name_in_owner = true
 z_index = 2
 layout_mode = 1
 anchors_preset = 15
@@ -448,5 +451,6 @@ z_index = 2
 layout_mode = 1
 
 [node name="PauseUi" parent="." unique_id=2126577789 instance=ExtResource("19_3prru")]
+unique_name_in_owner = true
 visible = false
 layout_mode = 1

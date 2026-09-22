@@ -20,6 +20,9 @@ const EASTER_EGG_CCDATA_3: Array[CcData] = [preload("res://resource/cc_data/east
 const LEVEL_7_END_1: CcData = preload("res://resource/cc_data/level/7/end/3.tres")
 const LEVEL_7_END_2: CcData = preload("res://resource/cc_data/level/7/end/4.tres")
 
+# 第八关
+const LEVEL_8_END_1: CcData = preload("res://resource/cc_data/level/8/end/8.tres")
+const LEVEL_8_END_2: CcData = preload("res://resource/cc_data/level/8/end/7.tres")
 
 # 判定并且返回某个位置上是否有某个对象
 static func _has_type(entitys: Array, type) -> Node:
