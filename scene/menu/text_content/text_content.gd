@@ -19,7 +19,11 @@ func _update_size_and_sentence(cc: CcData, end: int = 1) -> void:
 	# 特殊信号的释放为单独服务向
 	if cc.spe_bus != LevelBus.SPEBUS.NONE:
 		_sep_bus_handle(cc.spe_bus)
-		if [LevelBus.SPEBUS.LH_APPEAR].find(cc.spe_bus) == -1: # 自动触发部分 不需要另起一个data
+		if [
+			LevelBus.SPEBUS.LH_APPEAR,
+			LevelBus.SPEBUS.DIALOGUE_BACK_APPEAR_9,
+			LevelBus.SPEBUS.JUD_PUT_HAND
+		].find(cc.spe_bus) == -1: # 自动触发部分 不需要另起一个data
 			return
 	
 	CcBus.hide_dialogueback.emit(!cc.hide_back) # 对话背景板的显隐
@@ -86,3 +90,6 @@ func _sep_bus_handle(type: LevelBus.SPEBUS) -> void:
 		LevelBus.SPEBUS.RATING: LevelBus.server_rating.emit()
 		LevelBus.SPEBUS.LH_APPEAR: LevelBus.lh_appear.emit()
 		LevelBus.SPEBUS.JUMP_NEXT_Stage_9_1: LevelBus.bad_end.emit(LevelManager._get_bad_end_tip())
+		# 第九关小关卡演绎部分
+		LevelBus.SPEBUS.DIALOGUE_BACK_APPEAR_9: LevelBus.dialogue_back_appear.emit()
+		LevelBus.SPEBUS.JUD_PUT_HAND: LevelBus.jud_put_hand.emit()

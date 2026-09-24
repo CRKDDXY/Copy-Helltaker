@@ -9,11 +9,12 @@ void fragment() {
     // 计算当前展开高度占整个纹理的比例
     float half_height = reveal * 0.5;
     
-    // 如果当前像素的纵向位置在展开范围外，则丢弃（透明）
-    if (abs(centered_uv.y) > half_height) {
-        discard;
-    }
+    // 0 或 1 的掩码
+    float reveal_mask = step(abs(centered_uv.y), half_height);
     
-    // 在展开范围内的像素正常采样纹理
-    COLOR = texture(TEXTURE, UV);
+    // RGB 直接用纹理原色
+    COLOR.rgb = texture(TEXTURE, UV).rgb;
+    
+    // Alpha：可视区域内保持 modulate.a 原值，区域外为 0
+    COLOR.a *= reveal_mask;
 }

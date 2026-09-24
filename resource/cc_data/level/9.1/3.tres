@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://cour28fc4as0x"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_0kuay"]
+
+[resource]
+script = ExtResource("1_0kuay")
+talker_name = "•  ???  •"
+content = "我们将在一起消磨很多时间, 你和我."
+metadata/_custom_type_script = "uid://blily6d647468"

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://buxq1hxxfy1w"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_q48j1"]
+
+[resource]
+script = ExtResource("1_q48j1")
+content = "感觉就像死了一千次一样, 直到火焰熄灭.无论怎么样,
+你仍然活着."
+metadata/_custom_type_script = "uid://blily6d647468"

@@ -31,10 +31,17 @@ enum SPEBUS{
 	RELEVEL, # 重置本关
 	RATING, # 第二关帮助部分的服务评分
 	LH_APPEAR, # 第八关路西法出现
-	JUMP_NEXT_Stage_9_1 # 第九关末尾跳跃
+	JUMP_NEXT_Stage_9_1, # 第九关末尾跳跃
+	
+	# 9_1 演绎部分
+	DIALOGUE_BACK_APPEAR_9,
+	JUD_PUT_HAND
 }
 signal server_rating()
 signal lh_appear()
+# 第九关演绎部分
+signal dialogue_back_appear()
+signal jud_put_hand()
 
 # 彩蛋发现部分
 signal easter_egg_find(type: int)

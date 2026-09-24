@@ -130,7 +130,7 @@ animations = [{
 "speed": 15.0
 }]
 
-[sub_resource type="Shader" id="Shader_33r0t"]
+[sub_resource type="Shader" id="Shader_gptsr"]
 code = "shader_type canvas_item;
 
 uniform float reveal : hint_range(0.0, 1.0) = 0.0;
@@ -152,7 +152,7 @@ void fragment() {
 }"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_iypv0"]
-shader = SubResource("Shader_33r0t")
+shader = SubResource("Shader_gptsr")
 shader_parameter/reveal = 0.0
 
 [node name="LevelBase" type="Control" unique_id=485248914]

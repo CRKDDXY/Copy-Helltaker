@@ -45,4 +45,7 @@ func _start(tip_content: String) -> void:
 
 # 场景连锁
 func _spe_secne_jump() -> void:
-	pass
+	if LevelManager.level_index == 9:
+		match LevelManager.child_level_index:
+			0:
+				SceneManager.change_scene_async("res://scene/level/l/level9/level_9_stage_2.tscn", true)

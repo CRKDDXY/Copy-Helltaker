@@ -1,0 +1,295 @@
+[gd_scene format=3 uid="uid://gc6nmijx55mu"]
+
+[ext_resource type="PackedScene" uid="uid://c0tlxhpx34uve" path="res://scene/level/level_base.tscn" id="1_bcush"]
+[ext_resource type="Script" uid="uid://bfd45r2yy34m3" path="res://scene/level/l/level9/level9_gd/level_9_stage_2.gd" id="2_f8r3c"]
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="3_lxywv"]
+[ext_resource type="Resource" uid="uid://buxq1hxxfy1w" path="res://resource/cc_data/level/9.1/1.tres" id="4_k663h"]
+[ext_resource type="Resource" uid="uid://b34t5w7yl7ypx" path="res://resource/cc_data/level/9.1/2.tres" id="5_orvdx"]
+[ext_resource type="Resource" uid="uid://cour28fc4as0x" path="res://resource/cc_data/level/9.1/3.tres" id="6_kgk1r"]
+[ext_resource type="Texture2D" uid="uid://dtci2m3yt2fxv" path="res://asset/helltaker/texture/ui/dialogue_background/dialBG_darkHell.png" id="7_kgk1r"]
+[ext_resource type="Resource" uid="uid://x2grh8kowdcf" path="res://resource/cc_data/level/9.1/4.tres" id="7_ncxhn"]
+[ext_resource type="Texture2D" uid="uid://3r6ffph757ow" path="res://asset/helltaker/texture/ui/dialogue_background/dialBG_litHell.png" id="8_36djd"]
+[ext_resource type="Texture2D" uid="uid://dd8qb84qa7unq" path="res://asset/helltaker/texture/ui/dialogue_background/dialogueBG_sinM2.png" id="8_xlit7"]
+[ext_resource type="Texture2D" uid="uid://b6t64p846ar23" path="res://asset/helltaker/texture/ui/dialogue_background/dialogueBG_sin.png" id="10_05vmp"]
+[ext_resource type="Texture2D" uid="uid://bcgdxssi0h5c0" path="res://asset/helltaker/texture/entity/demon/judgement/j_glove (1).png" id="12_7c2x3"]
+[ext_resource type="Texture2D" uid="uid://d2s5j014r6eye" path="res://asset/helltaker/texture/entity/demon/judgement/j_glove (2).png" id="13_r3osd"]
+[ext_resource type="Texture2D" uid="uid://bvot4dne3xi0s" path="res://asset/helltaker/texture/entity/demon/judgement/j_glove (3).png" id="14_dpko7"]
+[ext_resource type="Texture2D" uid="uid://c5cpmrccxm1kt" path="res://asset/helltaker/texture/entity/demon/judgement/j_hugeChain.png" id="15_dpko7"]
+[ext_resource type="Texture2D" uid="uid://c6buqbswxhrwo" path="res://asset/helltaker/texture/chain25angle.png" id="15_r3osd"]
+
+[sub_resource type="Shader" id="Shader_gptsr"]
+code = "shader_type canvas_item;
+
+uniform float reveal : hint_range(0.0, 1.0) = 0.0;
+
+void fragment() {
+    // 将 UV 原点移到中心，范围变为 -0.5 到 0.5
+    vec2 centered_uv = UV - vec2(0.5, 0.5);
+    
+    // 计算当前展开高度占整个纹理的比例
+    float half_height = reveal * 0.5;
+    
+    // 0 或 1 的掩码
+    float reveal_mask = step(abs(centered_uv.y), half_height);
+    
+    // RGB 直接用纹理原色
+    COLOR.rgb = texture(TEXTURE, UV).rgb;
+    
+    // Alpha：可视区域内保持 modulate.a 原值，区域外为 0
+    COLOR.a *= reveal_mask;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xlit7"]
+shader = SubResource("Shader_gptsr")
+shader_parameter/reveal = 1.0
+
+[sub_resource type="Curve2D" id="Curve2D_7c2x3"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, -65.476906, 115.36407, 65.476906, -115.36407, 49.33299, -246, 0, 0, 0, 0, 209.333, -405.3333, 0, 0, 0, 0, 270, -440, 0, 0, 0, 0, 77.99965, -294)
+}
+point_count = 5
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_swgvu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_7c2x3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_r3osd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_dpko7")
+}],
+"loop": 0,
+"name": &"change",
+"speed": 13.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_7c2x3")
+}],
+"loop": 0,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="Curve2D" id="Curve2D_r3osd"]
+_data = {
+"points": PackedVector2Array(54.875893, 102.892296, 0, 0, 1081.5, 635.1667, 63.303787, 111.49025, -63.303787, -111.49025, 1009.50006, 351.83334, 0, 0, 0, 0, 837.50006, 170.5, 0, 0, 0, 0, 776.1667, 133.83334, 0, 0, 0, 0, 993.5, 288.5)
+}
+point_count = 5
+
+[node name="Level9Stage2" unique_id=485248914 instance=ExtResource("1_bcush")]
+script = ExtResource("2_f8r3c")
+cs = Array[ExtResource("3_lxywv")]([ExtResource("4_k663h"), ExtResource("5_orvdx"), ExtResource("6_kgk1r"), ExtResource("7_ncxhn")])
+metadata/_edit_horizontal_guides_ = [475.0, 1066.0, 369.0, 442.0]
+metadata/_edit_vertical_guides_ = [1283.0, 917.0, 356.0]
+
+[node name="Shake" parent="." index="0" unique_id=704649351]
+visible = false
+
+[node name="Background" parent="Shake" index="1" unique_id=651533320]
+visible = false
+
+[node name="TileMapLayer" parent="Shake" index="2" unique_id=94995104]
+visible = false
+
+[node name="Decoration" parent="Shake" index="3" unique_id=239070679]
+visible = false
+
+[node name="TextTips" parent="Help" parent_id_path=PackedInt32Array(296868669) index="0" unique_id=19308899]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="Help/BackColor" parent_id_path=PackedInt32Array(118042420) index="0" unique_id=911062340]
+z_index = 2
+layout_mode = 0
+offset_left = -408.0
+offset_top = -505.0
+offset_right = 1838.0
+offset_bottom = 113.0
+color = Color(0.007843138, 0.007843138, 0.10980392, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Help/BackColor" parent_id_path=PackedInt32Array(118042420) index="1" unique_id=1919760880]
+z_index = 2
+layout_mode = 0
+offset_left = -412.0
+offset_top = 475.0
+offset_right = 1854.0
+offset_bottom = 1072.0
+color = Color(0.007843138, 0.007843138, 0.10980392, 1)
+
+[node name="DialogueBack" parent="Help" parent_id_path=PackedInt32Array(296868669) index="2" unique_id=347616388]
+modulate = Color(1, 1, 1, 0)
+material = SubResource("ShaderMaterial_xlit7")
+offset_top = -156.0
+offset_bottom = 206.99988
+scale = Vector2(1.5, 1.5)
+pivot_offset = Vector2(652.5, 181.5)
+offset_transform_position = Vector2(0, 100)
+texture = ExtResource("7_kgk1r")
+
+[node name="LightBack" type="TextureRect" parent="Help/DialogueBack" index="0" unique_id=1516306660]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_36djd")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect" type="TextureRect" parent="Help/DialogueBack" index="1" unique_id=1635531703]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -32.666668
+offset_bottom = -32.666656
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.823, 0.823)
+pivot_offset = Vector2(652.5, 181.5)
+texture = ExtResource("8_xlit7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect3" type="TextureRect" parent="Help/DialogueBack" index="2" unique_id=1517291739]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 236.667
+offset_bottom = 236.66699
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.666, 0.666)
+pivot_offset = Vector2(652.5, 181.5)
+texture = ExtResource("10_05vmp")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Path2D" type="Path2D" parent="Help/DialogueBack" index="3" unique_id=1833779134]
+position = Vector2(254.167, 624.5)
+curve = SubResource("Curve2D_7c2x3")
+
+[node name="LeftLoader" type="PathFollow2D" parent="Help/DialogueBack/Path2D" index="0" unique_id=2144969787]
+unique_name_in_owner = true
+rotation = -1.6937524
+
+[node name="LeftHand" type="AnimatedSprite2D" parent="Help/DialogueBack" index="4" unique_id=1603991765]
+unique_name_in_owner = true
+position = Vector2(254.16702, 624.5)
+rotation = -0.49294296
+scale = Vector2(1.1, 1.1)
+sprite_frames = SubResource("SpriteFrames_swgvu")
+animation = &"change"
+autoplay = "idle"
+flip_h = true
+
+[node name="Path2D2" type="Path2D" parent="Help/DialogueBack" index="5" unique_id=961136377]
+curve = SubResource("Curve2D_r3osd")
+
+[node name="RightLoader" type="PathFollow2D" parent="Help/DialogueBack/Path2D2" index="0" unique_id=885555308]
+unique_name_in_owner = true
+position = Vector2(777.27844, 134.48216)
+rotation = -2.6027734
+progress = 616.2692
+
+[node name="RightHand" type="AnimatedSprite2D" parent="Help/DialogueBack" index="6" unique_id=672947638]
+unique_name_in_owner = true
+position = Vector2(1081.5, 635.1667)
+rotation = 0.57077485
+scale = Vector2(1.0999999, 1.0999999)
+sprite_frames = SubResource("SpriteFrames_swgvu")
+animation = &"change"
+autoplay = "idle"
+
+[node name="Chain1" type="TextureRect" parent="Help" parent_id_path=PackedInt32Array(296868669) index="3" unique_id=788310010]
+visible = false
+z_index = 2
+layout_mode = 0
+offset_left = 43.0
+offset_top = -188.0
+offset_right = 151.0
+offset_bottom = 840.0
+pivot_offset = Vector2(294, 956)
+texture = ExtResource("15_r3osd")
+
+[node name="Chain2" type="TextureRect" parent="Help" parent_id_path=PackedInt32Array(296868669) index="4" unique_id=20625979]
+visible = false
+modulate = Color(0.8055934, 0.80559343, 0.8055932, 1)
+z_index = 2
+layout_mode = 0
+offset_left = 195.99997
+offset_top = -141.00006
+offset_right = 784.0
+offset_bottom = 1771.0
+rotation = 0.54105204
+scale = Vector2(0.67, 0.67)
+texture = ExtResource("15_dpko7")
+flip_h = true
+
+[node name="Chain3" type="TextureRect" parent="Help" parent_id_path=PackedInt32Array(296868669) index="5" unique_id=2051311106]
+visible = false
+z_index = 2
+layout_mode = 0
+offset_left = 43.0
+offset_top = -188.0
+offset_right = 151.0
+offset_bottom = 840.0
+pivot_offset = Vector2(294, 956)
+texture = ExtResource("15_r3osd")
+
+[node name="Chain4" type="TextureRect" parent="Help" parent_id_path=PackedInt32Array(296868669) index="6" unique_id=1512143283]
+visible = false
+z_index = 2
+layout_mode = 0
+offset_left = 43.0
+offset_top = -188.0
+offset_right = 151.0
+offset_bottom = 840.0
+pivot_offset = Vector2(294, 956)
+texture = ExtResource("15_r3osd")
+
+[node name="Chain5" type="TextureRect" parent="Help" parent_id_path=PackedInt32Array(296868669) index="7" unique_id=1141708442]
+visible = false
+z_index = 2
+layout_mode = 0
+offset_left = 43.0
+offset_top = -188.0
+offset_right = 151.0
+offset_bottom = 840.0
+pivot_offset = Vector2(294, 956)
+texture = ExtResource("15_r3osd")
+
+[node name="Chain6" type="TextureRect" parent="Help" parent_id_path=PackedInt32Array(296868669) index="8" unique_id=833173242]
+visible = false
+z_index = 2
+layout_mode = 0
+offset_left = 43.0
+offset_top = -188.0
+offset_right = 151.0
+offset_bottom = 840.0
+pivot_offset = Vector2(294, 956)
+texture = ExtResource("15_r3osd")
+
+[node name="Left" parent="Help" parent_id_path=PackedInt32Array(296868669) index="9" unique_id=1120193469]
+visible = false
+
+[node name="Right" parent="Help" parent_id_path=PackedInt32Array(296868669) index="10" unique_id=1856337882]
+visible = false
+
+[node name="SideImage" parent="Help" parent_id_path=PackedInt32Array(296868669) index="11" unique_id=1729183773]
+visible = false
+
+[node name="TextContent" parent="Help" parent_id_path=PackedInt32Array(296868669) index="12" unique_id=123131175]
+z_index = 2
+
+[node name="BadEnd" parent="." index="2" unique_id=842050136]
+script = null
+
+[node name="PauseUi" parent="." index="3" unique_id=2126577789]
+script = null
