@@ -12,4 +12,5 @@ static func _reto_level(index: int) -> void:
 		6: SceneManager.change_scene_async("res://scene/level/l/level_6.tscn", true)
 		7: SceneManager.change_scene_async("res://scene/level/l/level_7.tscn", true)
 		8: SceneManager.change_scene_async("res://scene/level/l/level_8.tscn", true)
+		9: SceneManager.change_scene_async("res://scene/level/l/level9/level_9_stage_1.tscn", true)
 		_: SceneManager.change_scene_async("res://scene/menu/menu.tscn", true) # 错误的关卡号默认向主菜单跳转

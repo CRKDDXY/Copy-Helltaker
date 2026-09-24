@@ -30,7 +30,8 @@ enum SPEBUS{
 	NONE, # 空
 	RELEVEL, # 重置本关
 	RATING, # 第二关帮助部分的服务评分
-	LH_APPEAR # 第八关路西法出现
+	LH_APPEAR, # 第八关路西法出现
+	JUMP_NEXT_Stage_9_1 # 第九关末尾跳跃
 }
 signal server_rating()
 signal lh_appear()

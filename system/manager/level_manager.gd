@@ -12,6 +12,8 @@ enum GAME_STATE{
 }
 
 var level_index: int # 关卡编号
+var child_level_index: int = 0 # 连锁关卡编号 -> 默认为零
+
 var selete_index: int = 0 # 选择下标
 
 # 状态全局控制 从单个状态控制里面提炼出来
@@ -89,6 +91,7 @@ func _get_bad_end_tip() -> String:
 				return "你跪了下来, 她亲了一下你的额头, 你的灵魂就这么消散了."
 			else:
 				return "她做了个手势, 紧接着你身体里的血液都变成了醋.\n挺难解释的."
+		9: return "你感到锁链放在你皮肤上的刺骨的寒冷. 接着,\n火焰从你的骨头中开始燃烧."
 		_: return "?"
 
 # 玩家是否能移动

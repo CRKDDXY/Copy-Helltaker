@@ -85,3 +85,4 @@ func _sep_bus_handle(type: LevelBus.SPEBUS) -> void:
 		LevelBus.SPEBUS.RELEVEL: SceneHelper._reto_level(LevelManager.level_index) # 重置本关
 		LevelBus.SPEBUS.RATING: LevelBus.server_rating.emit()
 		LevelBus.SPEBUS.LH_APPEAR: LevelBus.lh_appear.emit()
+		LevelBus.SPEBUS.JUMP_NEXT_Stage_9_1: LevelBus.bad_end.emit(LevelManager._get_bad_end_tip())

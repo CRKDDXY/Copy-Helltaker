@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://bemtf52ih6rmt"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_xyd35"]
+[ext_resource type="Texture2D" uid="uid://3u4m4kirbu3w" path="res://asset/helltaker/texture/entity/demon/lucifer/LH_angry.png" id="2_nee5p"]
+
+[resource]
+script = ExtResource("1_xyd35")
+side_image = ExtResource("2_nee5p")
+talker_name = "•  路西法, 地狱CEO  •"
+content = "弄得我我很想知道你是怎么到这的."
+spe_bus = 3
+metadata/_custom_type_script = "uid://blily6d647468"

@@ -1,0 +1,74 @@
+[gd_scene format=4 uid="uid://ci1kop46tsl3s"]
+
+[ext_resource type="PackedScene" uid="uid://c0tlxhpx34uve" path="res://scene/level/level_base.tscn" id="1_4vkfm"]
+[ext_resource type="Script" uid="uid://ba0igxo0d4jwq" path="res://scene/level/level.gd" id="2_2emqs"]
+[ext_resource type="Texture2D" uid="uid://db6snit6h2hwl" path="res://asset/helltaker/texture/map/background/chapterBG0008.png" id="2_l5h0s"]
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="3_sve8e"]
+[ext_resource type="Resource" uid="uid://c06758aski83d" path="res://resource/cc_data/level/9/help/1.tres" id="4_dfpwy"]
+[ext_resource type="Resource" uid="uid://oa5dke7gafey" path="res://resource/cc_data/level/9/help/2.tres" id="5_crb52"]
+[ext_resource type="Resource" uid="uid://bemtf52ih6rmt" path="res://resource/cc_data/level/9/help/3.tres" id="6_0v6gx"]
+[ext_resource type="Resource" uid="uid://blj106pctuyyu" path="res://resource/cc_data/level/9/help/4.tres" id="7_mhjb7"]
+[ext_resource type="Resource" uid="uid://cgo3faxgxkf4v" path="res://resource/cc_data/level/9/help/5.tres" id="8_0lqgg"]
+[ext_resource type="Resource" uid="uid://cd2ta8cp4p3jo" path="res://resource/cc_data/level/9/help/6.tres" id="9_nycfx"]
+[ext_resource type="Resource" uid="uid://cahbjg38xnta1" path="res://resource/cc_data/level/9/help/7.tres" id="10_h52kx"]
+[ext_resource type="Resource" uid="uid://hql87vs27nbn" path="res://resource/cc_data/level/9/help/8.tres" id="11_5ubgk"]
+[ext_resource type="Resource" uid="uid://d1ljnu6tmhuc6" path="res://resource/cc_data/level/9/end/1.tres" id="12_crb52"]
+[ext_resource type="Resource" uid="uid://belvxt1psduq" path="res://resource/cc_data/level/9/end/2.tres" id="13_0v6gx"]
+[ext_resource type="Resource" uid="uid://bvj1d2dnm02ud" path="res://resource/cc_data/level/9/end/3.tres" id="14_0v6gx"]
+
+[node name="Level9Stage1" unique_id=485248914 instance=ExtResource("1_4vkfm")]
+script = ExtResource("2_2emqs")
+level_index = 9
+stoen = {
+Vector2i(4, 5): 4,
+Vector2i(5, 4): 3,
+Vector2i(5, 6): 2,
+Vector2i(7, 3): 2,
+Vector2i(7, 4): 7,
+Vector2i(7, 5): 5,
+Vector2i(7, 6): 1,
+Vector2i(7, 7): 3,
+Vector2i(8, 5): 6,
+Vector2i(9, 3): 1,
+Vector2i(10, 6): 7,
+Vector2i(10, 7): 4,
+Vector2i(11, 6): 5
+}
+steps = 33
+level_tag = "Ⅸ"
+help_cc = Array[ExtResource("3_sve8e")]([ExtResource("4_dfpwy"), ExtResource("5_crb52"), ExtResource("6_0v6gx"), ExtResource("7_mhjb7"), ExtResource("8_0lqgg"), ExtResource("9_nycfx"), ExtResource("10_h52kx"), ExtResource("11_5ubgk")])
+end_cc = Array[ExtResource("3_sve8e")]([ExtResource("12_crb52"), ExtResource("13_0v6gx"), ExtResource("14_0v6gx")])
+success_pos = Array[Vector2i]([Vector2i(8, 2)])
+
+[node name="Background" parent="Shake" parent_id_path=PackedInt32Array(704649351) index="1" unique_id=651533320]
+texture = ExtResource("2_l5h0s")
+
+[node name="TileMapLayer" parent="Shake" parent_id_path=PackedInt32Array(704649351) index="2" unique_id=94995104]
+position = Vector2(4, 24)
+tile_map_data = PackedByteArray("AAAGAAgAAAAAAAAAAQAGAAUAAAAAAAAABAAFAAYAAAAAAAAABAAGAAcAAAAAAAAABAAHAAcAAAAAAAAABAAIAAcAAAAAAAAABAAIAAgAAAAAAAAABAAIAAYAAAAAAAAABAAIAAUAAAAAAAAABAAIAAQAAAAAAAAABAAKAAQAAAAAAAAABAAJAAYAAAAAAAAABAAKAAYAAAAAAAAABAALAAcAAAAAAAAABAAMAAcAAAAAAAAABAALAAgAAAAAAAAABAAJAAQAAAAAAAAACQANAAYAAAAAAAAACAAGAAkAAAAAAAAABQAHAAkAAAAAAAAABQAIAAkAAAAAAAAABQAJAAkAAAAAAAAABQAKAAkAAAAAAAAABQALAAkAAAAAAAAABQAMAAkAAAAAAAAABQANAAgAAAAAAAAABQAOAAcAAAAAAAAABQAOAAYAAAAAAAAABQANAAUAAAAAAAAABQAMAAQAAAAAAAAABQALAAUAAAAAAAAABQALAAQAAAAAAAAABQALAAMAAAAAAAAABQAKAAIAAAAAAAAABQAJAAIAAAAAAAAABQAIAAIAAAAAAAAABQAHAAMAAAAAAAAABQAHAAUAAAAAAAAABQAGAAQAAAAAAAAABQAFAAUAAAAAAAAABQAEAAYAAAAAAAAABQAEAAcAAAAAAAAABQAFAAgAAAAAAAAABQAHAAQAAAAAAAAABQA=")
+
+[node name="Fire" parent="Shake/Decoration" parent_id_path=PackedInt32Array(239070679) index="2" unique_id=1404679757]
+offset_left = 415.0
+offset_top = 146.0
+offset_right = 469.4
+offset_bottom = 203.12
+
+[node name="Fire2" parent="Shake/Decoration" parent_id_path=PackedInt32Array(239070679) index="3" unique_id=1515987997]
+offset_left = 810.0
+offset_top = 147.0
+offset_right = 864.4
+offset_bottom = 204.12
+
+[node name="Fire3" parent="Shake/Decoration" parent_id_path=PackedInt32Array(239070679) index="4" unique_id=1223604936]
+offset_left = 480.0
+offset_top = 275.0
+offset_right = 534.4
+offset_bottom = 332.12
+_firing = true
+
+[node name="Fire4" parent="Shake/Decoration" parent_id_path=PackedInt32Array(239070679) index="5" unique_id=462588233]
+offset_left = 746.0
+offset_top = 276.0
+offset_right = 800.4
+offset_bottom = 333.12
+_firing = true

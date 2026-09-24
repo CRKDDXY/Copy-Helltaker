@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://c06758aski83d"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="2_bm6jv"]
+[ext_resource type="Texture2D" uid="uid://3u4m4kirbu3w" path="res://asset/helltaker/texture/entity/demon/lucifer/LH_angry.png" id="2_o2at8"]
+
+[resource]
+script = ExtResource("2_bm6jv")
+is_appear = true
+side_image = ExtResource("2_o2at8")
+talker_name = "•  路西法, 地狱CEO  •"
+content = "如果你过不去, 就在暂停界面里跳过, 我可不想在这坐一整天."
+spe_bus = 3
+metadata/_custom_type_script = "uid://blily6d647468"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://cd2ta8cp4p3jo"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_i1upn"]
+[ext_resource type="Texture2D" uid="uid://dmiftk16f7y0m" path="res://asset/helltaker/texture/entity/demon/justice/jus_idle.png" id="2_ahwoy"]
+
+[resource]
+script = ExtResource("1_i1upn")
+is_appear = true
+side_image = ExtResource("2_ahwoy")
+talker_name = "•  正义, 绝赞恶魔  •"
+content = "在那一瞬间, 我还挺想听他说出\"叫我主人\"的."
+spe_bus = 3
+metadata/_custom_type_script = "uid://blily6d647468"

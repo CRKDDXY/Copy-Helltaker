@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://blj106pctuyyu"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_uvn8t"]
+[ext_resource type="Texture2D" uid="uid://dmiftk16f7y0m" path="res://asset/helltaker/texture/entity/demon/justice/jus_idle.png" id="2_uvn8t"]
+
+[resource]
+script = ExtResource("1_uvn8t")
+is_appear = true
+side_image = ExtResource("2_uvn8t")
+talker_name = "•  正义, 绝赞恶魔  •"
+content = "似乎他可以创造奇迹, 他居然把你从办公室里弄了出来."
+spe_bus = 3
+metadata/_custom_type_script = "uid://blily6d647468"

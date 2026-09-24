@@ -20,7 +20,10 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey:
 		if event.is_action_pressed("ui_accept"):
 			if _change:
-				SceneHelper._reto_level(LevelManager.level_index) # 重新开始本局
+				if [9].find(LevelManager.level_index) == -1: # 那些场景是连锁跳跃的 "Ⅸ - 审判" 以及 "EX - 地狱考试王" 它们是关卡集群 小关卡没有索引
+					SceneHelper._reto_level(LevelManager.level_index) # 重新开始本局
+				else:
+					_spe_secne_jump()
 
 # 开始演绎
 func _start(tip_content: String) -> void:
@@ -39,3 +42,7 @@ func _start(tip_content: String) -> void:
 	
 	await _tween.finished
 	_change = true
+
+# 场景连锁
+func _spe_secne_jump() -> void:
+	pass

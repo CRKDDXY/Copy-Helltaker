@@ -105,7 +105,7 @@ func _normal(cs: Array[CcData], from_type: bool = true) -> void:
 	this_c = cs.duplicate(true) # 储存本次对话的数据 深拷贝一个 提示一局可以用多次
 	side_image.modulate.a = 1.0
 	# 对第一条特殊处理 - 补丁
-	if cs[0].dialogue_back != null:
+	if cs.size() != 0 and cs[0].dialogue_back != null:
 		CcBus.change_dialogueback.emit(cs[0].dialogue_back)
 	# 对话展开
 	_tween = TweenHelper.reset(self, _tween)

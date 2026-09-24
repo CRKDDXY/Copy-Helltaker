@@ -26,12 +26,16 @@ class_name Level extends Control
 
 # 初始的时候需要设置格子
 func _ready() -> void:
+	
 	LevelManager.selete_index = 0 # 重置选择次数
 	LevelManager.will_die = false # 重置最后一次移动的标志位
 	LevelManager.game_state = LevelManager.GAME_STATE.NORMAL # 重置状态
 	LevelManager.game_map = tile_map # 放到全局去管理
 	LevelManager.game_steps = steps # 记录初始步数
+	
+	
 	LevelManager.level_index = level_index # 设置对应关卡编号 判定选项的时候会用到
+	LevelManager.child_level_index = 0 # 关卡的小索引重置为 0
 	
 	LevelBus.step_change.connect(_step_updata) # 步数减1
 	LevelBus.level_pass.connect(func(): _help._normal.call_deferred(end_cc)) # 跳过本关
