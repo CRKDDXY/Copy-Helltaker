@@ -49,6 +49,8 @@ func _ready() -> void:
 	CcBus.help_bus.connect(_normal) # 对外的信号调用
 	CcBus.change_dialogueback.connect(func(image: Texture): dialogue_back.texture = image) # 切换对话背景图
 	CcBus.help_next_c.connect(_next_c)
+	
+	CcBus.use_this_next_c.connect(func(): _next_c(this_c.pop_front())) # 对外调用下一句对话
 
 # 关卡内控制下一句的
 func _input(event: InputEvent) -> void:
@@ -89,6 +91,9 @@ func _next_c(c: CcData) -> void:
 			if state == Answer.ERROR:
 				LevelBus.bad_end.emit(LevelManager._get_bad_end_tip()) # 调死亡演绎
 			else:
+				if LevelManager.level_index == 9:
+					_spc_scene_jump()
+					return
 				# 成功部分 -> 这里直接全局状态为最终状态 阻止后续输入直到关卡跳转重置
 				await _end()
 				if state == Answer.SUCCESS and _is_form_demon:
@@ -160,3 +165,8 @@ func _set_step(step: int, cost: int) -> void:
 # 内容附加
 func _content_additional(c :CcData) -> void:
 	this_c.append(c) # 向末尾附加
+
+# 对话结束的特殊处理部分 - 场景连锁
+func _spc_scene_jump() -> void:
+	if LevelManager.level_index == 9 and LevelManager.child_level_index == 1:
+		SceneManager.change_scene_async("res://scene/menu/menu.tscn", true)

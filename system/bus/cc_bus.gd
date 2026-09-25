@@ -16,3 +16,4 @@ signal help_content_additional(c: CcData) # 内容附加
 signal help_bus(cs: Array[CcData]) # 对外的接口
 signal help_ended(puzzle: int) # 本次对话结束了
 signal help_next_c(c: CcData) # 直接调用数据
+signal use_this_next_c() # 调用内存中的下一句话
