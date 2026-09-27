@@ -40,8 +40,8 @@ func _jud_put_hand() -> void:
 	LevelManager.spe_playing = true # K的动画部分 禁用空格跳过
 	
 	_tween = TweenHelper.reset(self, _tween)
-	_tween.tween_property(light_back, "modulate:a", 1.0, 0.5)
-	_tween.tween_property(light_back, "modulate:a", 0.0, 0.5)
+	_tween.tween_property(light_back, "modulate:a", 1.0, 0.4)
+	_tween.tween_property(light_back, "modulate:a", 0.0, 0.4)
 	
 	_tween.tween_interval(0.5) # 等待1s
 	
