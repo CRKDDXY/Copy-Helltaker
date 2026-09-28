@@ -168,5 +168,6 @@ func _content_additional(c :CcData) -> void:
 
 # 对话结束的特殊处理部分 - 场景连锁
 func _spc_scene_jump() -> void:
-	if LevelManager.level_index == 9 and LevelManager.child_level_index == 1:
-		SceneManager.change_scene_async("res://scene/menu/menu.tscn", true)
+	if LevelManager.level_index == 9:
+		match LevelManager.child_level_index:
+			1: SceneManager.change_scene_async("res://scene/level/l/level9/boss_room/boss_room.tscn", true)
