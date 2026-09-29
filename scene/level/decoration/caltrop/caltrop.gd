@@ -18,6 +18,10 @@ func _set_type(t: int) -> void:
 		LevelBus.confirm_step.connect(_type_1_change)
 		_is_working = false
 		_fase_set_anima()
+	elif type == 3: # 第九关特用
+		_anima_change()
+		await get_tree().create_timer(1).timeout # 地刺存在时间是固定的
+		_type_1_change() # -> _anima_frame_changed()
 
 # 玩家移动
 func _type_1_change() -> void:
@@ -40,6 +44,9 @@ func _fase_set_anima() -> void:
 
 # 动画播放结束
 func _anima_frame_changed() -> void:
+	if type == 3:
+		_for_levle_nine()
+		return
 	if type == 0 or _is_working == false:
 		return
 	if anima.animation == "show" and anima.frame == 2:
@@ -49,3 +56,8 @@ func _anima_frame_changed() -> void:
 				LevelHelper._delete_map(entity)
 				entity._get_die()
 				return
+
+# 第九关地刺的特定处理
+func _for_levle_nine() -> void:
+	if anima.animation == "hide" and anima.frame == 4:
+		LevelHelper._delete_map(self) # 从地图中删除 - 其中带有queue

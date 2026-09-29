@@ -3,6 +3,9 @@ class_name SceneHelper
 # 跳转辅助
 static func _reto_level(index: int) -> void:
 	# print_stack()
+	if LevelManager.child_level_index > 0:
+		_reto_level_mini()
+		return
 	match index:
 		1: SceneManager.change_scene_async("res://scene/level/l/level_1.tscn", true)
 		2: SceneManager.change_scene_async("res://scene/level/l/level_2.tscn", true)
@@ -14,3 +17,9 @@ static func _reto_level(index: int) -> void:
 		8: SceneManager.change_scene_async("res://scene/level/l/level_8.tscn", true)
 		9: SceneManager.change_scene_async("res://scene/level/l/level9/level_9_stage_1.tscn", true)
 		_: SceneManager.change_scene_async("res://scene/menu/menu.tscn", true) # 错误的关卡号默认向主菜单跳转
+
+# 更具体的小关卡跳转
+static func _reto_level_mini() -> void:
+	if LevelManager.level_index == 9:
+		match LevelManager.child_level_index:
+			2: SceneManager.change_scene_async("res://scene/level/l/level9/boss_room/boss_room_1.tscn", true)

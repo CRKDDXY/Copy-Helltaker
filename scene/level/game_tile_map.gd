@@ -26,27 +26,29 @@ func _set_box_type(box: Dictionary) -> void:
 
 # 坐标校准
 func corrected_map_to_local(local_pos: Vector2i) -> Vector2:
-	var ref_world: Vector2 = LevelManager.hero.position # 任取一个正确的坐标
+	var ref_world: Vector2 = LevelManager.base_hero_pos # 任取一个正确的坐标
 	var raw: Vector2 = map_to_local(local_pos)
 	var dx: float = round((raw.x - ref_world.x) / TILE_SIZE) * TILE_SIZE + ref_world.x
 	var dy: float = round((raw.y - ref_world.y) / TILE_SIZE) * TILE_SIZE + ref_world.y
 	return Vector2(dx, dy)
 # 地刺类型的添加 需要设定地刺的状态 -> 是否会因为步数变化而起落
 func _is_caltrop(pos: Vector2, caltrop: Caltrop, t: int) -> void:
-	add_child(caltrop)
 	caltrop.position = pos
 	caltrop._set_type(t) # 设置生命周期类型
 # 在代码这边向某个地块添加对象
 func _entity_add(local_pos: Vector2i, entity: PackedScene, type: int = 0) -> void:
 	var e: Node = entity.instantiate() # 初始化
+	
+	# 公共设置
+	add_child(e)
+	e.position = corrected_map_to_local(local_pos) # 坐标校准
+	_entity_map_change(e) # 实例完过后并且向双表中添加它
+	
+	# 具体设置
 	if e is Caltrop: # 地刺类型的添加 - 设置状态
 		_is_caltrop(corrected_map_to_local(local_pos), e, type)
-		return
 	elif e is EasterEgg:
 		e.type = type
-	e.position = corrected_map_to_local(local_pos) # 坐标校准
-	add_child(e)
-	_entity_map_change(e) # 实例完过后并且向双表中添加它
 
 # 修改对象的本地坐标映射
 func _entity_map_change(node: Node) -> void:

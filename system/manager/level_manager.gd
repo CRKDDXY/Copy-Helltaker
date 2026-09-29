@@ -31,6 +31,7 @@ var past_state: GAME_STATE # 上一个状态
 var game_map: GameMap # 地图
 var game_steps: int # 当前关卡的步数
 var hero: Hero # 玩家对象 - 死亡演绎传递个位置
+var base_hero_pos: Vector2 # 地图基准坐标
 var help: HelpOrEnd # 对话组件
 var will_die: bool = false # 下一步会死了
 var have_key: bool = false # 玩家是否拥有钥匙

@@ -170,4 +170,4 @@ func _content_additional(c :CcData) -> void:
 func _spc_scene_jump() -> void:
 	if LevelManager.level_index == 9:
 		match LevelManager.child_level_index:
-			1: SceneManager.change_scene_async("res://scene/level/l/level9/boss_room/boss_room.tscn", true)
+			1: SceneManager.change_scene_async("res://scene/level/l/level9/boss_room/boss_room_1.tscn", true)

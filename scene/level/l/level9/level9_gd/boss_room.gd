@@ -25,6 +25,7 @@ extends Control
 
 # 路
 @onready var road: Sprite2D = $Road1
+@onready var tile_map: GameMap = $TileMapLayer
 
 # 关卡刻度
 @onready var sin_wheel: Sprite2D = $HpAndLevelIndex/SinWheel
@@ -34,24 +35,43 @@ extends Control
 
 @export var back_speed: float = 43.0 # 背景板的移动速度
 @export var chainlink_speed: float = 115.0 # 锁链的移动速度 - 也是地图的移动速度
+@export var child_level_index : int # 小关卡索引
 
+var tile_map_y: int = 2 # 起始地板的 y 层
 var back_move: bool = false
+
 var back_px: float = 0 # 背景板已经移动过的距离
 var link_px: float = 0 # 锁链的移动距离
 var road_px: float = 0 # 路的移动距离
+var tile_px: float = 0 # 地板移动距离
 
 # 公用补间
 var _tween: Tween
 
 func _ready() -> void:
+	
 	# 初始设置齿轮不播放
 	sin_gears_left.speed_scale = 0.0
 	sin_gears_right.speed_scale = 0.0
+	
+	LevelManager.game_map = $TileMapLayer # 地板索引
+	LevelManager.level_index = 9 # 设置关卡
+	LevelManager.child_level_index = child_level_index # 小关卡索引
+	
+	LevelBus.hero_already.connect(func(): _add_caltrop()) # 初始上下两排地刺
+	LevelBus.hero_get_hurt.connect(
+		func(attacker: Variant):
+			if attacker.get_global_name() == "Caltrop": # 这里传过来的是Gd脚本资源而非实例
+				LevelBus.hero_died.emit(LevelManager.hero.global_position + LevelManager.hero.size / 2 - Vector2(0, 10)) # 从普通管卡脚本cv过来的硬编码
+	)
+	
+	await get_tree().create_timer(1.0).timeout
+	_start()
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey:
-		if event.is_action_pressed("ui_accept"):
-			_start()
+		if event.is_action_pressed("ui_regame"):
+			SceneHelper._reto_level(LevelManager.level_index)
 
 # 启动
 func _start() -> void:
@@ -87,9 +107,10 @@ func _start() -> void:
 	_tween.parallel().tween_property(sin_wheel, "rotation_degrees", -72.0, 0.1) # 关卡标识转动
 	
 	# 锁链与地板下垂
-	_tween.parallel().tween_property(road, "position", road.position + Vector2(0, 10), 0.2)
-	_tween.parallel().tween_property(chainlink_left, "position", chainlink_left.position + Vector2(0.0, 10), 0.2)
-	_tween.parallel().tween_property(chainlink_right, "position", chainlink_right.position + Vector2(0.0, 10), 0.2)
+	_tween.parallel().tween_property(road, "position", road.position + Vector2(0, 10), 0.3)
+	_tween.parallel().tween_property(chainlink_left, "position", chainlink_left.position + Vector2(0.0, 10), 0.3)
+	_tween.parallel().tween_property(chainlink_right, "position", chainlink_right.position + Vector2(0.0, 10), 0.3)
+	_tween.parallel().tween_property(tile_map, "position", tile_map.position + Vector2(0.0, 10), 0.3)
 	
 	# 齿轮启动部分
 	_tween.tween_method(_sin_gears_fps_change, 0.0, 0.4, 0.8)
@@ -121,8 +142,13 @@ func _process(delta: float) -> void:
 		chainlink_left.position.y -= chainlink_speed * delta
 		chainlink_right.position.y -= chainlink_speed * delta
 		road.position.y -= chainlink_speed * delta # 路和锁链的移动速度一致
+		tile_map.position.y -= chainlink_speed * delta # 地板也是同步移动
+		
 		link_px += chainlink_speed * delta
 		road_px += chainlink_speed * delta
+		
+		tile_px += chainlink_speed * delta
+		 
 		if link_px >= 200 * 0.5:
 			chainlink_left.position.y = 88.0 + 10
 			chainlink_right.position.y = 88.0 + 10
@@ -130,3 +156,24 @@ func _process(delta: float) -> void:
 		if road_px >= 600 * 0.664:
 			road.position.y = 31.0 + 10
 			road_px = 0.0
+		
+		# 地板移动 - 地刺/光柱 地板不用复位
+		# 每次添加地刺的时候的移动的距离
+		
+		if tile_px >= 50.0 and this_time_added:
+			this_time_added = false
+			_add_caltrop()
+		
+		if tile_px >= 67.0:
+			this_time_added = true
+			tile_px = 0.0
+
+var this_time_added: bool = true
+
+# 开始活动过后没隔一段时间放置带生命周期的地刺 当然初始也要放 并且设置一个开启生命周期信号
+func _add_caltrop() -> void:
+	# 5 -> 2 / 8
+	for i in range(5, 12):
+		LevelHelper._add_entity_at_map(Vector2i(i, tile_map_y), LevelHelper.CALTROP, 3) # 上面一排
+		LevelHelper._add_entity_at_map(Vector2i(i, tile_map_y + 7), LevelHelper.CALTROP, 3) # 下面一排
+	tile_map_y += 1

@@ -19,7 +19,9 @@ var cost: int = 0: # 本次移动调用的步数
 			LevelBus.confirm_step.emit() # 有效移动时候的信号
 
 func _ready() -> void:
+	
 	LevelManager.hero = self
+	LevelManager.base_hero_pos = position
 	LevelManager.have_key = false
 	
 	LevelBus.hero_already.emit()
@@ -82,11 +84,13 @@ func _try_move(dir: Vector2) -> void:
 		if LevelHelper._stand_on_caltrop(self): # 判定是否站在了此地刺上面 会有额外扣步数和特效
 			cost = 2
 			LevelBus.true_end_shake.emit() # 震动部分
-			_get_hurt()
+			_get_hurt(Caltrop)
 	else:
 		TweenHelper.kill(_tween)
 	# 最后扣除步数
 	LevelBus.step_change.emit(cost) # 需要传递消耗的步数
+	
+	# print(LevelHelper._get_map_loacl(self)) # 打印最终位置 - 测试用
 
 # 动画控制
 func _anima_change(anima_name: String) -> void:
@@ -95,8 +99,11 @@ func _anima_change(anima_name: String) -> void:
 func _anima_finished() -> void:
 	if ["move", "kick"].find(anima.animation) != -1: # 不存在的时候返回-1
 		anima.play("idle")
+
 # 角色颜色闪红 + 血液动画
-func _get_hurt() -> void:
+# 传递攻击者类型
+func _get_hurt(attacker: Variant = null) -> void:
+	LevelBus.hero_get_hurt.emit(attacker) # 角色受伤信号
 	LevelHelper._vfx_add(position, LevelHelper.HERO_HURT)
 	_blood_tween = TweenHelper.reset(self, _tween)
 	_blood_tween.tween_property(anima, "modulate", Color(1.0, 0.0, 0.0, 1.0), 0.1)
@@ -106,6 +113,16 @@ func _get_hurt() -> void:
 # 角色移动部分
 # 正常向空白格子移动
 func _easy_move(dir: Vector2) -> void:
+	
+	# 特殊关卡处理 第九关的BOSS房地板是移动的
+	if LevelManager.level_index == 9 and LevelManager.child_level_index != 0:
+		# 左右限位
+		var now_pos: Vector2i = LevelHelper._get_map_loacl(self)
+		if now_pos.x == 11 and dir.x == 1:
+			return
+		if now_pos.x == 5 and dir.x == -1:
+			return
+	
 	cost = 1
 	_anima_change("move") # 设置动画
 	LevelHelper._vfx_add(position, LevelHelper.MOVE_BUBBLE) # 添加移动气泡

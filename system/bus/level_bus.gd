@@ -19,7 +19,7 @@ signal true_stage_change(value: int) # 动作衔接
 # 使用步数移动
 signal step_change(cost: int)
 signal confirm_step() # 确认cost不为0的时候 也就是有效移动
-signal hero_get_hurt() # 角色受伤
+signal hero_get_hurt(attacker: Variant) # 角色受伤
 
 # 判定位置
 signal judge_success()
@@ -39,6 +39,7 @@ enum SPEBUS{
 }
 signal server_rating()
 signal lh_appear()
+
 # 第九关演绎部分
 signal dialogue_back_appear()
 signal jud_put_hand()
