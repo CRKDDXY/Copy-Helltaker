@@ -1,6 +1,7 @@
-extends Control
+class_name BossRoom extends Control
 
 # 本体BOSS战斗 HUD演绎部分
+# 不同于之前推箱子的关卡 此即时行动部分需要额外的判定帧
 
 # 大背景板
 @onready var background: Control = %Background
@@ -33,6 +34,9 @@ extends Control
 # 审判小人
 @onready var judgement: AnimatedSprite2D = $judgement
 
+# 光链攻击设置脚本
+@onready var chain_attack_set: ChainAttackSet = $ChainAttackSet
+
 @export var back_speed: float = 43.0 # 背景板的移动速度
 @export var chainlink_speed: float = 115.0 # 锁链的移动速度 - 也是地图的移动速度
 @export var child_level_index : int # 小关卡索引
@@ -47,6 +51,10 @@ var tile_px: float = 0 # 地板移动距离
 
 # 公用补间
 var _tween: Tween
+var _first_calrtop: Array[Caltrop] = []
+var this_time_added: bool = true # 地刺添加控制
+
+var _frame_counter: int = 0 # 检测帧
 
 func _ready() -> void:
 	
@@ -54,14 +62,20 @@ func _ready() -> void:
 	sin_gears_left.speed_scale = 0.0
 	sin_gears_right.speed_scale = 0.0
 	
+	LevelManager._reset_state_normal() # 重置全局状态
 	LevelManager.game_map = $TileMapLayer # 地板索引
 	LevelManager.level_index = 9 # 设置关卡
 	LevelManager.child_level_index = child_level_index # 小关卡索引
 	
-	LevelBus.hero_already.connect(func(): _add_caltrop()) # 初始上下两排地刺
+	# 玩家死亡
+	LevelBus.hero_died.connect(func(_hero_pos: Vector2i): set_process(false))
+	LevelBus.hero_died_no_pos.connect(func(): set_process(false))
+	
+	LevelBus.hero_already.connect(func(): _add_first_calrtop()) # 摆放初始上下两排地刺
 	LevelBus.hero_get_hurt.connect(
 		func(attacker: Variant):
-			if attacker.get_global_name() == "Caltrop": # 这里传过来的是Gd脚本资源而非实例
+			var attacker_name: String = attacker.get_global_name()
+			if attacker_name == "Caltrop": # 这里传过来的是Gd脚本资源而非实例
 				LevelBus.hero_died.emit(LevelManager.hero.global_position + LevelManager.hero.size / 2 - Vector2(0, 10)) # 从普通管卡脚本cv过来的硬编码
 	)
 	
@@ -79,6 +93,7 @@ func _start() -> void:
 	
 	_tween.tween_property(sin_psition_left, "position", Vector2(115.0, 100.0), 0.1)
 	_tween.parallel().tween_property(sin_psition_right, "position", Vector2(1166.0, 100.0), 0.1)
+	_tween.parallel().tween_callback(LevelBus.true_end_shake.emit)  # 屏幕震动
 	
 	_tween.tween_property(sin_arm_left, "position", sin_arm_left.position + Vector2(0, 3), 0.075)
 	_tween.parallel().tween_property(sin_arm_right, "position", sin_arm_right.position + Vector2(0, 3), 0.075)
@@ -96,10 +111,10 @@ func _start() -> void:
 	
 	_tween.tween_interval(0.5)
 	
-	
-	# 跳跃
+	# 跳跃 回收部分
 	_tween.tween_property(sin_psition_left, "position", Vector2(115.0, -37), 0.1)
 	_tween.parallel().tween_property(sin_psition_right, "position", Vector2(1166.0, -37), 0.1)
+	_tween.parallel().tween_callback(LevelBus.true_end_shake.emit).set_delay(0.1)  # 屏幕震动
 	
 	_tween.parallel().tween_property(sin_arm_left, "position", Vector2(253.0, 371.0), 0.1)
 	_tween.parallel().tween_property(sin_arm_right, "position", Vector2(1029.0, 371.0), 0.1)
@@ -116,9 +131,14 @@ func _start() -> void:
 	_tween.tween_method(_sin_gears_fps_change, 0.0, 0.4, 0.8)
 	_tween.parallel().tween_callback(func(): _background_state_change())
 	_tween.parallel().tween_callback(func(): _sin_gears_fps_change(1.0)).set_delay(1)
+	
+	_tween.parallel().tween_callback(func(): _first_calrtop_delete()).set_delay(0.25) # 初排地刺处理
+	
+	_tween.tween_callback(func(): chain_attack_set._start(self)) # 闪光链条攻击的开始
 
-# 成功结束
+# 成功结束 -> 如果是死亡的话直接调regame
 func _end() -> void:
+	judgement.show()
 	judgement.stop()
 	judgement.play("default")
 
@@ -133,6 +153,13 @@ func _background_state_change() -> void:
 
 # 背景板移动部分
 func _process(delta: float) -> void:
+	
+	# 额外的帧检测
+	_frame_counter += 1
+	if _frame_counter >= 10:
+		_frame_counter = 0
+		LevelBus.delta_judge.emit(LevelHelper._get_map_loacl(LevelManager.hero))
+
 	if back_move:
 		background.position.y -= back_speed * delta # 背景板移动
 		back_px += back_speed * delta # 距离变化
@@ -168,7 +195,26 @@ func _process(delta: float) -> void:
 			this_time_added = true
 			tile_px = 0.0
 
-var this_time_added: bool = true
+# 添加最初的地刺组
+func _add_first_calrtop() -> void:
+	for i in range(5, 12):
+		_first_calrtop.append(LevelHelper._add_entity_at_map(Vector2i(i, tile_map_y), LevelHelper.CALTROP)) # 上面一排
+		_first_calrtop.append(LevelHelper._add_entity_at_map(Vector2i(i, tile_map_y + 6), LevelHelper.CALTROP)) # 下面一排
+	tile_map_y += 1
+# 第一列地刺的清除
+func _first_calrtop_delete() -> void:
+	for caltrop: Caltrop in _first_calrtop:
+		caltrop.type = 3 # 赋予类型
+		caltrop._is_working = false # 设置特定条件
+		caltrop._anima_change() # 内部清除方法传递
+	var spe_add_calrtop: Array[Caltrop] = []
+	for i in range(5, 12): # 特殊处理 补下面一行的空缺
+		spe_add_calrtop.append(LevelHelper._add_entity_at_map(Vector2i(i, tile_map_y + 6), LevelHelper.CALTROP)) # 下面一排
+	await get_tree().create_timer(0.6).timeout
+	for caltrop: Caltrop in spe_add_calrtop:
+		caltrop.type = 3 # 赋予类型
+		caltrop._is_working = false # 设置特定条件
+		caltrop._anima_change() # 内部清除方法传递
 
 # 开始活动过后没隔一段时间放置带生命周期的地刺 当然初始也要放 并且设置一个开启生命周期信号
 func _add_caltrop() -> void:

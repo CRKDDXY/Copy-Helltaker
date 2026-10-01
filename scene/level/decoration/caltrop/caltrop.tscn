@@ -75,6 +75,6 @@ script = ExtResource("2_tcj6q")
 position = Vector2(50, 68.99999)
 scale = Vector2(0.66, 0.66)
 sprite_frames = SubResource("SpriteFrames_xbaxw")
-animation = &"hide"
+animation = &"show"
 autoplay = "idle"
 frame = 4

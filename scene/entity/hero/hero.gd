@@ -109,7 +109,6 @@ func _get_hurt(attacker: Variant = null) -> void:
 	_blood_tween.tween_property(anima, "modulate", Color(1.0, 0.0, 0.0, 1.0), 0.1)
 	_blood_tween.tween_property(anima, "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.1)
 
-
 # 角色移动部分
 # 正常向空白格子移动
 func _easy_move(dir: Vector2) -> void:
@@ -139,6 +138,8 @@ func _easy_move(dir: Vector2) -> void:
 # 再次尝试移动 此方法传来的entitys大小必为1
 func _try_again_move(entitys: Array, dir: Vector2) -> bool:
 	if LevelHelper._has_type(entitys, Caltrop): # 地刺
+		_easy_move(dir)
+	elif LevelHelper._has_type(entitys, ChainAttack):
 		_easy_move(dir)
 	elif LevelHelper._has_type(entitys, Key): # 钥匙
 		_easy_move(dir)

@@ -33,6 +33,7 @@
 [ext_resource type="Texture2D" uid="uid://t0uhd6qjbpg2" path="res://asset/helltaker/texture/boss/room/sin_piston/sinPiston0011.png" id="31_10sw4"]
 [ext_resource type="Texture2D" uid="uid://c2dtsg2j54jha" path="res://asset/helltaker/texture/boss/room/sin_piston/sinPiston0012.png" id="32_5jtq5"]
 [ext_resource type="Texture2D" uid="uid://blytynk56kf3k" path="res://asset/helltaker/texture/sinPanel.png" id="33_6yks4"]
+[ext_resource type="Script" uid="uid://bbhmdtvnui1jq" path="res://scene/level/l/level9/boss_room/hp_and_level_index.gd" id="33_q2jc2"]
 [ext_resource type="Texture2D" uid="uid://d0d6efnpyrbsq" path="res://asset/helltaker/texture/sinPyre0001.png" id="34_qcivl"]
 [ext_resource type="Texture2D" uid="uid://crfx7yfq485du" path="res://asset/helltaker/texture/map/decoration/fire/fire0001.png" id="35_3kqke"]
 [ext_resource type="Texture2D" uid="uid://b1l2monpsjnjh" path="res://asset/helltaker/texture/map/decoration/fire/fire0002.png" id="36_vk0gl"]
@@ -101,6 +102,8 @@
 [ext_resource type="Texture2D" uid="uid://dlpiydug2vrv0" path="res://asset/helltaker/texture/entity/hero/die/death_P20016.png" id="99_o87bi"]
 [ext_resource type="Texture2D" uid="uid://cimo68kakjdrj" path="res://asset/helltaker/texture/entity/hero/die/death_P20017.png" id="100_x4pbo"]
 [ext_resource type="Texture2D" uid="uid://cq6032scous4x" path="res://asset/helltaker/texture/entity/hero/die/death_P20018.png" id="101_qvncb"]
+[ext_resource type="Script" uid="uid://c5ufcf54sm120" path="res://scene/level/l/level9/boss_room/shake_control.gd" id="102_2qmjh"]
+[ext_resource type="Script" uid="uid://cu0827j5a7xmq" path="res://scene/level/l/level9/boss_room/chain_attack_set_1.gd" id="103_xslwt"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_swgvu"]
 animations = [{
@@ -511,6 +514,7 @@ flip_h = true
 metadata/_edit_lock_ = true
 
 [node name="NotMoving" type="Node2D" parent="." unique_id=1657761238]
+z_index = 4
 metadata/_edit_lock_ = true
 
 [node name="SinShieldRight" type="Sprite2D" parent="NotMoving" unique_id=138560102]
@@ -543,6 +547,7 @@ texture = ExtResource("20_l482r")
 metadata/_edit_lock_ = true
 
 [node name="TextureUnder" type="ColorRect" parent="NotMoving" unique_id=1678012838]
+z_index = -4
 offset_left = 308.0
 offset_top = 457.00003
 offset_right = 905.30945
@@ -552,6 +557,7 @@ color = Color(0.007843138, 0.007843138, 0.105882354, 1)
 metadata/_edit_lock_ = true
 
 [node name="TextureCenter" type="ColorRect" parent="NotMoving" unique_id=1786478030]
+z_index = -4
 offset_left = 282.0
 offset_top = 190.0
 offset_right = 925.94617
@@ -603,8 +609,10 @@ sprite_frames = SubResource("SpriteFrames_upgik")
 flip_h = true
 metadata/_edit_lock_ = true
 
-[node name="HpAndLevelIndex" type="Node2D" parent="." unique_id=286283442]
+[node name="HpAndLevelIndex" type="Node2D" parent="." unique_id=286283442 node_paths=PackedStringArray("hp_fire")]
 z_index = 7
+script = ExtResource("33_q2jc2")
+hp_fire = [NodePath("H1"), NodePath("H2"), NodePath("H3"), NodePath("H4")]
 metadata/_edit_lock_ = true
 
 [node name="BackLeft" type="Sprite2D" parent="HpAndLevelIndex" unique_id=1718056529]
@@ -948,6 +956,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("83_ps2w7")
+metadata/_edit_lock_ = true
 
 [node name="Blackground" type="ColorRect" parent="Died" unique_id=1947363301]
 layout_mode = 1
@@ -963,6 +972,7 @@ offset_bottom = 648.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.007843138, 0.007843138, 0.10980392, 0)
+metadata/_edit_lock_ = true
 
 [node name="Point" type="Control" parent="Died" unique_id=897496021]
 anchors_preset = 0
@@ -971,9 +981,20 @@ offset_top = 368.5
 offset_right = 502.5
 offset_bottom = 368.5
 scale = Vector2(0.666, 0.666)
+metadata/_edit_lock_ = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Died/Point" unique_id=584180263]
 modulate = Color(1, 1, 1, 0)
 position = Vector2(1.5290527, -264.0817)
 sprite_frames = SubResource("SpriteFrames_cyy35")
 animation = &"die"
+metadata/_edit_lock_ = true
+
+[node name="ShakeControl" type="Node" parent="." unique_id=1745798098 node_paths=PackedStringArray("controlled_node")]
+script = ExtResource("102_2qmjh")
+controlled_node = NodePath("..")
+shake_intensity = Vector2(4, 2)
+update_interval = 10
+
+[node name="ChainAttackSet" type="Node" parent="." unique_id=835073527]
+script = ExtResource("103_xslwt")

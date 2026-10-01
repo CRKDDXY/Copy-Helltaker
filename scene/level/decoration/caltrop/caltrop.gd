@@ -8,7 +8,13 @@ var type: int = 0 # 枚举状态
 var _is_working: bool = true # 地刺凹凸状态
 
 func _ready() -> void:
+	LevelBus.delta_judge.connect(_delta_judge)
 	anima.frame_changed.connect(_anima_frame_changed)
+
+# 帧检测 判定玩家某帧是否在地刺上
+func _delta_judge(hero_pos: Vector2i) -> void:
+	if _is_working and LevelHelper._get_map_loacl(self) == hero_pos:
+		LevelBus.hero_died_no_pos.emit()
 
 func _set_type(t: int) -> void:
 	type = t
@@ -20,12 +26,18 @@ func _set_type(t: int) -> void:
 		_fase_set_anima()
 	elif type == 3: # 第九关特用
 		_anima_change()
+		_is_working = false
 		await get_tree().create_timer(1).timeout # 地刺存在时间是固定的
-		_type_1_change() # -> _anima_frame_changed()
+		_type_3_change() # -> _anima_frame_changed()
 
-# 玩家移动
+# 玩家移动 -> 推箱子关卡随行动当帧变化
 func _type_1_change() -> void:
 	_is_working = !_is_working
+	_anima_change()
+
+# 第九关上下两排地刺 -> 即时移动 随动画+帧数变化
+func _type_3_change() -> void:
+	_is_working = false
 	_anima_change()
 
 func _anima_change() -> void:
@@ -59,5 +71,10 @@ func _anima_frame_changed() -> void:
 
 # 第九关地刺的特定处理
 func _for_levle_nine() -> void:
-	if anima.animation == "hide" and anima.frame == 4:
-		LevelHelper._delete_map(self) # 从地图中删除 - 其中带有queue
+	if anima.animation == "hide":
+		if anima.frame == 2:
+			_is_working = false
+		if anima.frame == 4:
+			LevelHelper._delete_map(self) # 从地图中删除 - 其中带有queue
+	elif anima.animation == "show" and anima.frame == 3:
+		_is_working = true

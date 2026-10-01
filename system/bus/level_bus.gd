@@ -5,6 +5,7 @@ extends Node
 @warning_ignore_start("UNUSED_SIGNAL")
 signal choose_level_first() # 关卡选择的时候选择了第一关
 signal hero_died(hero_pos: Vector2) # 玩家死亡
+signal hero_died_no_pos() # 玩家死亡 - 位置从levelmanager里面拿
 signal level_pass() # 设置界面 - 跳过本关
 
 # 地图初始化部分
@@ -43,6 +44,7 @@ signal lh_appear()
 # 第九关演绎部分
 signal dialogue_back_appear()
 signal jud_put_hand()
+signal delta_judge(hero_pos: Vector2i) # 间隔帧检测
 
 # 彩蛋发现部分
 signal easter_egg_find(type: int)

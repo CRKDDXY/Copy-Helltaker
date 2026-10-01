@@ -10,6 +10,10 @@ var _tween: Tween
 
 func _ready() -> void:
 	LevelBus.hero_died.connect(_hero_died)
+	LevelBus.hero_died_no_pos.connect(_hero_died_no_pos)
+
+func _hero_died_no_pos() -> void:
+	_hero_died(LevelManager.hero.global_position + LevelManager.hero.size / 2 - Vector2(0, 10))
 
 func _hero_died(hero_pos: Vector2) -> void:
 	LevelManager._set_game_state(LevelManager.GAME_STATE.DIE) # 立马切换到死亡状态

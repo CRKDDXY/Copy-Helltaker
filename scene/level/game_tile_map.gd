@@ -36,7 +36,7 @@ func _is_caltrop(pos: Vector2, caltrop: Caltrop, t: int) -> void:
 	caltrop.position = pos
 	caltrop._set_type(t) # 设置生命周期类型
 # 在代码这边向某个地块添加对象
-func _entity_add(local_pos: Vector2i, entity: PackedScene, type: int = 0) -> void:
+func _entity_add(local_pos: Vector2i, entity: PackedScene, type: int = 0) -> Node:
 	var e: Node = entity.instantiate() # 初始化
 	
 	# 公共设置
@@ -49,6 +49,10 @@ func _entity_add(local_pos: Vector2i, entity: PackedScene, type: int = 0) -> voi
 		_is_caltrop(corrected_map_to_local(local_pos), e, type)
 	elif e is EasterEgg:
 		e.type = type
+	elif e is ChainAttack:
+		e._anyway = (type == 0)
+	
+	return e # 新增返回添加对象的索引
 
 # 修改对象的本地坐标映射
 func _entity_map_change(node: Node) -> void:

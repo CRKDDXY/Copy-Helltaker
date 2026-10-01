@@ -42,6 +42,8 @@ var spe_playing: bool = false # 是否处于特殊演绎中 这段时间 对话�
 func _set_game_state(state: GAME_STATE) -> void:
 	past_state = game_state
 	game_state = state
+func _reset_state_normal() -> void: # 重置
+	_set_game_state(GAME_STATE.NORMAL)
 # 设置进入下一关
 func _set_to_next() -> void:
 	_set_game_state(GAME_STATE.TONEXT)

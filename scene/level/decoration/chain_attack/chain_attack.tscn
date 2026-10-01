@@ -1,0 +1,223 @@
+[gd_scene format=3 uid="uid://cu88o8omo1ld7"]
+
+[ext_resource type="Texture2D" uid="uid://bxi3kjki15oix" path="res://asset/helltaker/texture/map/box/boxExport0001.png" id="1_1ht1w"]
+[ext_resource type="Texture2D" uid="uid://b3glw3w51uf6x" path="res://asset/helltaker/texture/chainlink2.png" id="1_88wc1"]
+[ext_resource type="Script" uid="uid://bc4mlrv764w6m" path="res://scene/level/decoration/chain_attack/chain_attack.gd" id="2_y23ou"]
+[ext_resource type="Shader" uid="uid://brqr6hwvjvi4l" path="res://script/shader/white.gdshader" id="3_imyy3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1ht1w"]
+shader = ExtResource("3_imyy3")
+shader_parameter/white_blend = 1.0
+
+[node name="ChainAttack" type="TextureRect" unique_id=219680370]
+self_modulate = Color(1, 1, 1, 0)
+z_index = 1
+offset_left = -50.0
+offset_top = -70.0
+offset_right = 50.0
+offset_bottom = 70.0
+texture = ExtResource("1_1ht1w")
+flip_h = true
+script = ExtResource("2_y23ou")
+
+[node name="ChainLinks" type="Node2D" parent="." unique_id=1516157658]
+z_index = 3
+position = Vector2(50, 70)
+scale = Vector2(0.5, 0.5)
+metadata/_edit_lock_ = true
+
+[node name="ChainlinkLeft1" type="Sprite2D" parent="ChainLinks" unique_id=986518554]
+material = SubResource("ShaderMaterial_1ht1w")
+position = Vector2(0, -2712)
+texture = ExtResource("1_88wc1")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="ChainlinkLeft2" type="Sprite2D" parent="ChainLinks" unique_id=1844528933]
+material = SubResource("ShaderMaterial_1ht1w")
+position = Vector2(0, -2512)
+texture = ExtResource("1_88wc1")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="ChainlinkLeft3" type="Sprite2D" parent="ChainLinks" unique_id=930655918]
+material = SubResource("ShaderMaterial_1ht1w")
+position = Vector2(0, -2312)
+texture = ExtResource("1_88wc1")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="ChainlinkLeft4" type="Sprite2D" parent="ChainLinks" unique_id=663981202]
+material = SubResource("ShaderMaterial_1ht1w")
+position = Vector2(0, -2112)
+texture = ExtResource("1_88wc1")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="ChainlinkLeft5" type="Sprite2D" parent="ChainLinks" unique_id=1037859282]
+material = SubResource("ShaderMaterial_1ht1w")
+position = Vector2(0, -1912)
+texture = ExtResource("1_88wc1")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="ChainlinkLeft6" type="Sprite2D" parent="ChainLinks" unique_id=1972265700]
+material = SubResource("ShaderMaterial_1ht1w")
+position = Vector2(0, -1712)
+texture = ExtResource("1_88wc1")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="ChainlinkLeft7" type="Sprite2D" parent="ChainLinks" unique_id=810079808]
+material = SubResource("ShaderMaterial_1ht1w")
+position = Vector2(0, -1512)
+texture = ExtResource("1_88wc1")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="ChainlinkLeft8" type="Sprite2D" parent="ChainLinks" unique_id=1412000461]
+material = SubResource("ShaderMaterial_1ht1w")
+position = Vector2(0, -1312)
+texture = ExtResource("1_88wc1")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="ChainlinkLeft9" type="Sprite2D" parent="ChainLinks" unique_id=219281777]
+material = SubResource("ShaderMaterial_1ht1w")
+position = Vector2(0, -1112)
+texture = ExtResource("1_88wc1")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="ChainlinkLeft10" type="Sprite2D" parent="ChainLinks" unique_id=709898532]
+material = SubResource("ShaderMaterial_1ht1w")
+position = Vector2(0, -912)
+texture = ExtResource("1_88wc1")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="ChainlinkLeft11" type="Sprite2D" parent="ChainLinks" unique_id=853229859]
+material = SubResource("ShaderMaterial_1ht1w")
+position = Vector2(0, -712)
+texture = ExtResource("1_88wc1")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="ChainlinkLeft12" type="Sprite2D" parent="ChainLinks" unique_id=344719645]
+material = SubResource("ShaderMaterial_1ht1w")
+position = Vector2(0, -512)
+texture = ExtResource("1_88wc1")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="ChainlinkLeft13" type="Sprite2D" parent="ChainLinks" unique_id=715858032]
+material = SubResource("ShaderMaterial_1ht1w")
+position = Vector2(0, -312)
+texture = ExtResource("1_88wc1")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="ChainlinkLeft14" type="Sprite2D" parent="ChainLinks" unique_id=1288964487]
+material = SubResource("ShaderMaterial_1ht1w")
+position = Vector2(0, -112)
+texture = ExtResource("1_88wc1")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="ChainlinkLeft15" type="Sprite2D" parent="ChainLinks" unique_id=1053912187]
+material = SubResource("ShaderMaterial_1ht1w")
+position = Vector2(0, 88)
+texture = ExtResource("1_88wc1")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="ChainlinkLeft16" type="Sprite2D" parent="ChainLinks" unique_id=1131548479]
+material = SubResource("ShaderMaterial_1ht1w")
+position = Vector2(0, 288)
+texture = ExtResource("1_88wc1")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="ChainlinkLeft17" type="Sprite2D" parent="ChainLinks" unique_id=1866235735]
+material = SubResource("ShaderMaterial_1ht1w")
+position = Vector2(0, 488)
+texture = ExtResource("1_88wc1")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="ChainlinkLeft18" type="Sprite2D" parent="ChainLinks" unique_id=1301346151]
+material = SubResource("ShaderMaterial_1ht1w")
+position = Vector2(0, 688)
+texture = ExtResource("1_88wc1")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="ChainlinkLeft19" type="Sprite2D" parent="ChainLinks" unique_id=773181712]
+material = SubResource("ShaderMaterial_1ht1w")
+position = Vector2(0, 888)
+texture = ExtResource("1_88wc1")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="ChainlinkLeft20" type="Sprite2D" parent="ChainLinks" unique_id=972604081]
+material = SubResource("ShaderMaterial_1ht1w")
+position = Vector2(0, 1088)
+texture = ExtResource("1_88wc1")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="ChainlinkLeft21" type="Sprite2D" parent="ChainLinks" unique_id=1622695109]
+material = SubResource("ShaderMaterial_1ht1w")
+position = Vector2(0, 1288)
+texture = ExtResource("1_88wc1")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="ChainlinkLeft22" type="Sprite2D" parent="ChainLinks" unique_id=1787674029]
+material = SubResource("ShaderMaterial_1ht1w")
+position = Vector2(0, 1488)
+texture = ExtResource("1_88wc1")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="ChainlinkLeft23" type="Sprite2D" parent="ChainLinks" unique_id=994898710]
+material = SubResource("ShaderMaterial_1ht1w")
+position = Vector2(0, 1688)
+texture = ExtResource("1_88wc1")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="ChainlinkLeft24" type="Sprite2D" parent="ChainLinks" unique_id=1224004611]
+material = SubResource("ShaderMaterial_1ht1w")
+position = Vector2(0, 1888)
+texture = ExtResource("1_88wc1")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="ChainlinkLeft25" type="Sprite2D" parent="ChainLinks" unique_id=206530479]
+material = SubResource("ShaderMaterial_1ht1w")
+position = Vector2(0, 2088)
+texture = ExtResource("1_88wc1")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="ChainlinkLeft26" type="Sprite2D" parent="ChainLinks" unique_id=285836662]
+material = SubResource("ShaderMaterial_1ht1w")
+position = Vector2(0, 2288)
+texture = ExtResource("1_88wc1")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="ChainlinkLeft27" type="Sprite2D" parent="ChainLinks" unique_id=194808159]
+material = SubResource("ShaderMaterial_1ht1w")
+position = Vector2(0, 2488)
+texture = ExtResource("1_88wc1")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="ChainlinkLeft28" type="Sprite2D" parent="ChainLinks" unique_id=188505520]
+material = SubResource("ShaderMaterial_1ht1w")
+position = Vector2(0, 2688)
+texture = ExtResource("1_88wc1")
+flip_h = true
+metadata/_edit_lock_ = true

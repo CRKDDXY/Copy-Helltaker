@@ -8,6 +8,7 @@ const KEY: PackedScene = preload("res://scene/level/decoration/key/key_vfx/key_v
 
 const BOX: PackedScene = preload("res://scene/level/decoration/box/box.tscn") # 石头
 const CALTROP: PackedScene = preload("res://scene/level/decoration/caltrop/caltrop.tscn") # 地刺
+const CHAIN: PackedScene = preload("res://scene/level/decoration/chain_attack/chain_attack.tscn") # 锁链
 const EASTER_EGG: PackedScene = preload("res://scene/level/decoration/easter_egg/easter_egg.tscn") # 彩蛋
 
 const WRECKAGE: PackedScene = preload("res://scene/entity/enemy/skeleton/wreckage/wreckage.tscn") # 骷髅兵的残骸
@@ -52,8 +53,8 @@ static func _delete_map(node: Node) -> void:
 static func _get_map_loacl(node: Node) -> Vector2i:
 	return LevelManager.game_map._get_map_loacl(node)
 # 在代码这边向某个地块添加对象
-static func _add_entity_at_map(local_pos: Vector2i, entity: PackedScene, type: int = 0) -> void:
-	LevelManager.game_map._entity_add(local_pos, entity, type)
+static func _add_entity_at_map(local_pos: Vector2i, entity: PackedScene, type: int = 0) -> Node:
+	return LevelManager.game_map._entity_add(local_pos, entity, type)
 
 # 判断玩家脚下是否有地刺
 static func _stand_on_caltrop(hero: TextureRect) -> bool:

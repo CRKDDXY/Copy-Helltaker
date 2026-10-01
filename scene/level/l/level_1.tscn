@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://c0tlxhpx34uve" path="res://scene/level/level_base.tscn" id="1_yx7xd"]
 [ext_resource type="Script" uid="uid://ba0igxo0d4jwq" path="res://scene/level/level.gd" id="2_ab7p8"]
-[ext_resource type="Script" uid="uid://cvasi607gl2n" path="res://scene/level/l/help.gd" id="3_p1quh"]
 [ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="3_y1ji2"]
 [ext_resource type="Resource" uid="uid://b8xt217gnotms" path="res://resource/cc_data/level/1/help/1.tres" id="4_1tgtw"]
 [ext_resource type="Resource" uid="uid://dwykj52lqyehb" path="res://resource/cc_data/level/1/help/2.tres" id="5_5pvly"]
@@ -52,7 +51,7 @@ help_cc = Array[ExtResource("3_y1ji2")]([ExtResource("4_1tgtw"), ExtResource("5_
 end_cc = Array[ExtResource("3_y1ji2")]([ExtResource("8_rvkk6"), ExtResource("9_mtn31"), ExtResource("10_7e560"), ExtResource("11_q65qe")])
 success_pos = Array[Vector2i]([Vector2i(10, 6)])
 
-[node name="TileMapLayer" parent="Shake" parent_id_path=PackedInt32Array(704649351) index="3" unique_id=94995104]
+[node name="TileMapLayer" parent="Shake" parent_id_path=PackedInt32Array(704649351) index="2" unique_id=94995104]
 tile_map_data = PackedByteArray("AAAJAAMAAAAAAAAAAgAIAAQAAAAAAAAAAgAKAAQAAAAAAAAAAgAMAAcAAAAAAAAAAwAHAAYAAAAAAAAABAAHAAcAAAAAAAAABAAKAAYAAAAAAAAABAAJAAcAAAAAAAAABAAMAAgAAAAAAAAABQALAAgAAAAAAAAABQAKAAgAAAAAAAAABQAJAAgAAAAAAAAABQAIAAgAAAAAAAAABQAHAAgAAAAAAAAABQAGAAgAAAAAAAAABQAFAAcAAAAAAAAABQAFAAYAAAAAAAAABQAFAAUAAAAAAAAABQAGAAQAAAAAAAAABQAGAAMAAAAAAAAABQAHAAIAAAAAAAAABQAIAAIAAAAAAAAABQAJAAIAAAAAAAAABQAKAAEAAAAAAAAABQALAAEAAAAAAAAABQAMAAIAAAAAAAAABQAMAAMAAAAAAAAABQAIAAUAAAAAAAAABQAJAAUAAAAAAAAABQAKAAUAAAAAAAAABQALAAUAAAAAAAAABQAMAAYAAAAAAAAABQANAAcAAAAAAAAABQALAAQAAAAAAAAABQALAAIAAAAAAAAAAQA=")
 
 [node name="Point" parent="Shake/Died" parent_id_path=PackedInt32Array(1610623922) index="1" unique_id=1745006091]
@@ -65,10 +64,7 @@ offset_bottom = 182.0
 frame = 0
 frame_progress = 0.0
 
-[node name="Help" parent="." index="1" unique_id=296868669]
-script = ExtResource("3_p1quh")
-
-[node name="BackColor" parent="Help" index="1" unique_id=118042420]
+[node name="BackColor" parent="Help" parent_id_path=PackedInt32Array(296868669) index="1" unique_id=118042420]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -79,14 +75,13 @@ offset_top = -484.5
 offset_right = 821.0
 offset_bottom = 484.5
 
-[node name="DialogueBack" parent="Help" index="2" unique_id=347616388]
-visible = true
+[node name="DialogueBack" parent="Help" parent_id_path=PackedInt32Array(296868669) index="2" unique_id=347616388]
 material = SubResource("ShaderMaterial_7e560")
 
-[node name="Left" parent="Help" index="3" unique_id=1120193469]
+[node name="Left" parent="Help" parent_id_path=PackedInt32Array(296868669) index="3" unique_id=1120193469]
 offset_bottom = 10.000122
 
-[node name="Right" parent="Help" index="4" unique_id=1856337882]
+[node name="Right" parent="Help" parent_id_path=PackedInt32Array(296868669) index="4" unique_id=1856337882]
 offset_right = 6.999756
 
 [node name="PauseUi" parent="." index="3" unique_id=2126577789]

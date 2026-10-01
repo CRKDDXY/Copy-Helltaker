@@ -1,20 +1,18 @@
 shader_type canvas_item;
 
-// 导出一个混合参数，范围0~1
 uniform float white_blend : hint_range(0.0, 1.0) = 0.0;
 
 void fragment() {
-    // 获取原始纹理颜色
-    vec4 tex_color = texture(TEXTURE, UV);
-    
-    // 如果透明度为0（完全透明），直接输出原始颜色，不做任何处理
-    if (tex_color.a == 0.0) {
-        COLOR = tex_color;
-    }
-    
-    // 纯白色（保留原始透明度）
-    vec4 white_color = vec4(1.0, 1.0, 1.0, tex_color.a);
-    
-    // 根据 white_blend 混合原始颜色和白色
-    COLOR = mix(tex_color, white_color, white_blend);
+    // 进入时 COLOR = tex_color * modulate（已含节点的染色和透明度）
+    // 保存进入时的值，作为"原始带 modulate 的颜色"
+    vec4 base_color = COLOR;
+
+    // 纯白色，但保留 base_color 的 alpha
+    vec4 white_color = vec4(1.0, 1.0, 1.0, base_color.a);
+
+    // 混合 RGB：在"带 modulate 的原色"和白色之间插值
+    COLOR.rgb = mix(base_color.rgb, white_color.rgb, white_blend);
+
+    // alpha 保持 base_color.a（即 tex_color.a * modulate.a），不动即可
+    COLOR.a = base_color.a;
 }
