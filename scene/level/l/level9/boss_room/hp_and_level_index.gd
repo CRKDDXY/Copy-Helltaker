@@ -12,7 +12,7 @@ func _ready() -> void:
 		func(_attacker: Variant):
 			hp_fire[hp].texture = UN_FIRE # 切换背景
 			hp_fire[hp].get_node("Fire").hide() # 火苗动画隐藏
-			hp += 1
+			# hp += 1
 			if hp == 4:
 				LevelBus.hero_died_no_pos.emit() # 玩家死亡
 	)

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dw6r2mleunqvu"]
+
+[ext_resource type="Shader" uid="uid://brqr6hwvjvi4l" path="res://script/shader/white.gdshader" id="1_c7roo"]
+[ext_resource type="Texture2D" uid="uid://c6buqbswxhrwo" path="res://asset/helltaker/texture/chain25angle.png" id="2_t04wn"]
+[ext_resource type="Texture2D" uid="uid://b6udpyattal2t" path="res://asset/helltaker/texture/chain25angleBroken.png" id="3_8k2gp"]
+[ext_resource type="Script" uid="uid://0f7iv0c3wg8" path="res://scene/level/l/level9/boss_room/chain_angle/chain_angle.gd" id="3_t04wn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xslwt"]
+shader = ExtResource("1_c7roo")
+shader_parameter/white_blend = 1.0
+
+[node name="Chain25Angle1" type="Sprite2D" unique_id=1356383166]
+z_index = 5
+material = SubResource("ShaderMaterial_xslwt")
+rotation = -0.43633235
+scale = Vector2(0.65999997, 0.65999997)
+texture = ExtResource("2_t04wn")
+script = ExtResource("3_t04wn")
+metadata/_edit_lock_ = true
+
+[node name="Broken" type="Sprite2D" parent="." unique_id=1391329767]
+visible = false
+texture = ExtResource("3_8k2gp")

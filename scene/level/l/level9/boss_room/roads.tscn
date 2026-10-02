@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://chqaphxsl7c1o"]
+
+[ext_resource type="Script" uid="uid://bx0bwrquuhqya" path="res://scene/level/l/level9/boss_room/roads.gd" id="1_j08jr"]
+[ext_resource type="PackedScene" uid="uid://dbdr1uwflrp7k" path="res://scene/level/l/level9/boss_room/road.tscn" id="2_dybei"]
+
+[node name="Roads" type="Node2D" unique_id=1071642589]
+script = ExtResource("1_j08jr")
+
+[node name="Road1" parent="." unique_id=1447956120 instance=ExtResource("2_dybei")]
+
+[node name="Road2" parent="." unique_id=783132615 instance=ExtResource("2_dybei")]
+position = Vector2(0, 600)
+
+[node name="Road3" parent="." unique_id=2063978121 instance=ExtResource("2_dybei")]
+position = Vector2(0, 1200)
+
+[node name="Road4" parent="." unique_id=374886528 instance=ExtResource("2_dybei")]
+position = Vector2(0, 1800)

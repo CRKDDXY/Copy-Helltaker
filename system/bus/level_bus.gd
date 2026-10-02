@@ -45,6 +45,7 @@ signal lh_appear()
 signal dialogue_back_appear()
 signal jud_put_hand()
 signal delta_judge(hero_pos: Vector2i) # 间隔帧检测
+signal chain_attack_end() # 锁链攻击结束信号
 
 # 彩蛋发现部分
 signal easter_egg_find(type: int)

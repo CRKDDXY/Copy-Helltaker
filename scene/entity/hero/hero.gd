@@ -105,7 +105,7 @@ func _anima_finished() -> void:
 func _get_hurt(attacker: Variant = null) -> void:
 	LevelBus.hero_get_hurt.emit(attacker) # 角色受伤信号
 	LevelHelper._vfx_add(position, LevelHelper.HERO_HURT)
-	_blood_tween = TweenHelper.reset(self, _tween)
+	_blood_tween = TweenHelper.reset(self, _blood_tween)
 	_blood_tween.tween_property(anima, "modulate", Color(1.0, 0.0, 0.0, 1.0), 0.1)
 	_blood_tween.tween_property(anima, "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.1)
 
@@ -170,7 +170,20 @@ func _to_handle(obstacle: Obstacle, dir: Vector2) -> void:
 	_anima_change("kick")
 	obstacle._handle(dir, _tween) # 对应的传递给对象自身去处理
 
+# 目标点位不只一个对象
 func _other_action_tyep(entitys: Array, dir: Vector2) -> void:
+	
+	# 补丁 -> 末尾双地刺的情况
+	if LevelManager.level_index == 9:
+		if entitys.size() == 2:
+			var number: int = 0
+			for entity in entitys:
+				if entity is Caltrop:
+					number += 1
+			if number == 2:
+				_easy_move(dir)
+				return
+	
 	for entity in entitys:
 		if entity is EasterEgg:
 			continue

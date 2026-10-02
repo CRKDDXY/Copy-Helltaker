@@ -52,10 +52,9 @@
 [ext_resource type="Texture2D" uid="uid://caop5a2paxdx2" path="res://asset/helltaker/texture/sinArm.png" id="49_kfoo8"]
 [ext_resource type="Texture2D" uid="uid://bcc2dw7t6osm6" path="res://asset/helltaker/texture/sinSkull0002.png" id="50_svg10"]
 [ext_resource type="Texture2D" uid="uid://wxctx41g5rpe" path="res://asset/helltaker/texture/sinSkull0001.png" id="51_aj7qh"]
-[ext_resource type="Texture2D" uid="uid://cmasai1govtda" path="res://asset/helltaker/texture/bridgeInner.png" id="52_k87x1"]
-[ext_resource type="Texture2D" uid="uid://d01ka182oo814" path="res://asset/helltaker/texture/bridgeOuter.png" id="53_m8d6n"]
 [ext_resource type="Texture2D" uid="uid://b3glw3w51uf6x" path="res://asset/helltaker/texture/chainlink2.png" id="54_j0ab7"]
 [ext_resource type="Texture2D" uid="uid://p8tlfbxfbv6y" path="res://asset/helltaker/texture/entity/demon/judgement/judgement_jump0001.png" id="55_dhkyl"]
+[ext_resource type="PackedScene" uid="uid://chqaphxsl7c1o" path="res://scene/level/l/level9/boss_room/roads.tscn" id="55_u2v2f"]
 [ext_resource type="Texture2D" uid="uid://ruxxf4yywgej" path="res://asset/helltaker/texture/entity/demon/judgement/judgement_jump0002.png" id="56_lbci5"]
 [ext_resource type="Texture2D" uid="uid://daagemgfdersg" path="res://asset/helltaker/texture/entity/demon/judgement/judgement_jump0003.png" id="57_h6qi1"]
 [ext_resource type="Texture2D" uid="uid://d0dc0d01u5obp" path="res://asset/helltaker/texture/entity/demon/judgement/judgement_jump0004.png" id="58_t6kph"]
@@ -81,8 +80,8 @@
 [ext_resource type="PackedScene" uid="uid://csjfmkej06bp0" path="res://scene/level/decoration/key/Key.tscn" id="78_4ekg6"]
 [ext_resource type="PackedScene" uid="uid://chyh2twnv2ado" path="res://scene/level/decoration/door/door.tscn" id="79_wst03"]
 [ext_resource type="Script" uid="uid://d0131vinceeou" path="res://scene/level/game_tile_map.gd" id="80_i65he"]
-[ext_resource type="Texture2D" uid="uid://c6buqbswxhrwo" path="res://asset/helltaker/texture/chain25angle.png" id="81_6eo6q"]
-[ext_resource type="Texture2D" uid="uid://b6udpyattal2t" path="res://asset/helltaker/texture/chain25angleBroken.png" id="82_q7xeb"]
+[ext_resource type="PackedScene" uid="uid://dw6r2mleunqvu" path="res://scene/level/l/level9/boss_room/chain_angle/chain_angle.tscn" id="81_u2v2f"]
+[ext_resource type="Shader" uid="uid://brqr6hwvjvi4l" path="res://script/shader/white.gdshader" id="82_26oox"]
 [ext_resource type="Script" uid="uid://d2qbhp85lvpo1" path="res://scene/level/died.gd" id="83_ps2w7"]
 [ext_resource type="Texture2D" uid="uid://jgqc54e05gur" path="res://asset/helltaker/texture/entity/hero/die/death_P20001.png" id="84_a45tv"]
 [ext_resource type="Texture2D" uid="uid://jrc3ulcegc5b" path="res://asset/helltaker/texture/entity/hero/die/death_P20002.png" id="85_43ffn"]
@@ -289,6 +288,27 @@ animations = [{
 "speed": 15.0
 }]
 
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_desh6"]
+scenes/1/scene = ExtResource("65_edoa3")
+scenes/2/scene = ExtResource("72_s8egc")
+scenes/3/scene = ExtResource("73_h8r5f")
+scenes/4/scene = ExtResource("74_7fsb6")
+scenes/5/scene = ExtResource("75_33xji")
+scenes/6/scene = ExtResource("76_4yar3")
+scenes/7/scene = ExtResource("77_fft63")
+scenes/8/scene = ExtResource("78_4ekg6")
+scenes/9/scene = ExtResource("79_wst03")
+scenes/10/scene = ExtResource("66_d85ei")
+scenes/11/scene = ExtResource("67_bi5uu")
+scenes/12/scene = ExtResource("68_l6kwa")
+scenes/13/scene = ExtResource("69_hsyqj")
+scenes/14/scene = ExtResource("70_v7c15")
+scenes/15/scene = ExtResource("71_ksck2")
+
+[sub_resource type="TileSet" id="TileSet_jj42o"]
+tile_size = Vector2i(67, 67)
+sources/0 = SubResource("TileSetScenesCollectionSource_desh6")
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_2rrim"]
 animations = [{
 "frames": [{
@@ -324,26 +344,9 @@ animations = [{
 "speed": 10.0
 }]
 
-[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_desh6"]
-scenes/1/scene = ExtResource("65_edoa3")
-scenes/2/scene = ExtResource("72_s8egc")
-scenes/3/scene = ExtResource("73_h8r5f")
-scenes/4/scene = ExtResource("74_7fsb6")
-scenes/5/scene = ExtResource("75_33xji")
-scenes/6/scene = ExtResource("76_4yar3")
-scenes/7/scene = ExtResource("77_fft63")
-scenes/8/scene = ExtResource("78_4ekg6")
-scenes/9/scene = ExtResource("79_wst03")
-scenes/10/scene = ExtResource("66_d85ei")
-scenes/11/scene = ExtResource("67_bi5uu")
-scenes/12/scene = ExtResource("68_l6kwa")
-scenes/13/scene = ExtResource("69_hsyqj")
-scenes/14/scene = ExtResource("70_v7c15")
-scenes/15/scene = ExtResource("71_ksck2")
-
-[sub_resource type="TileSet" id="TileSet_jj42o"]
-tile_size = Vector2i(67, 67)
-sources/0 = SubResource("TileSetScenesCollectionSource_desh6")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xslwt"]
+shader = ExtResource("82_26oox")
+shader_parameter/white_blend = 1.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_cyy35"]
 animations = [{
@@ -532,20 +535,6 @@ texture = ExtResource("19_fnnua")
 flip_h = true
 metadata/_edit_lock_ = true
 
-[node name="SinPistonLeft" type="Sprite2D" parent="NotMoving" unique_id=569282804]
-z_index = 2
-position = Vector2(114.99999, 897.00006)
-scale = Vector2(0.68, 0.68)
-texture = ExtResource("20_l482r")
-metadata/_edit_lock_ = true
-
-[node name="SinPistonRight" type="Sprite2D" parent="NotMoving" unique_id=1034824020]
-z_index = 2
-position = Vector2(1165.0001, 896.99994)
-scale = Vector2(0.68, 0.68)
-texture = ExtResource("20_l482r")
-metadata/_edit_lock_ = true
-
 [node name="TextureUnder" type="ColorRect" parent="NotMoving" unique_id=1678012838]
 z_index = -4
 offset_left = 308.0
@@ -567,19 +556,22 @@ color = Color(0.11764706, 0.015686275, 0.11764706, 1)
 metadata/_edit_lock_ = true
 
 [node name="SinCoreLeft" type="Sprite2D" parent="NotMoving" unique_id=855283585]
+z_index = -4
 position = Vector2(235.445, 341.361)
 scale = Vector2(0.665, 0.665)
 texture = ExtResource("21_t0fo8")
 metadata/_edit_lock_ = true
 
 [node name="SinCoreRight" type="Sprite2D" parent="NotMoving" unique_id=926229308]
+z_index = -4
 position = Vector2(1046.564, 341.361)
 scale = Vector2(0.665, 0.665)
 texture = ExtResource("21_t0fo8")
 flip_h = true
 metadata/_edit_lock_ = true
 
-[node name="SinPistonLeft" type="AnimatedSprite2D" parent="." unique_id=586723010]
+[node name="SinPistonLeft" type="AnimatedSprite2D" parent="NotMoving" unique_id=586723010]
+unique_name_in_owner = true
 z_index = 1
 position = Vector2(115, -37)
 scale = Vector2(0.66, 0.66)
@@ -588,13 +580,15 @@ frame = 6
 frame_progress = 1.0
 metadata/_edit_lock_ = true
 
-[node name="SinPsitonLeftUp" type="AnimatedSprite2D" parent="SinPistonLeft" unique_id=776049974]
+[node name="SinPsitonLeftUp" type="AnimatedSprite2D" parent="NotMoving/SinPistonLeft" unique_id=776049974]
+unique_name_in_owner = true
 z_index = 2
 scale = Vector2(0.99999994, 0.99999994)
 sprite_frames = SubResource("SpriteFrames_upgik")
 metadata/_edit_lock_ = true
 
-[node name="SinPistonRight" type="AnimatedSprite2D" parent="." unique_id=628117807]
+[node name="SinPistonRight" type="AnimatedSprite2D" parent="NotMoving" unique_id=628117807]
+unique_name_in_owner = true
 z_index = 1
 position = Vector2(1166.0001, -37.000004)
 scale = Vector2(0.66, 0.66)
@@ -602,7 +596,38 @@ sprite_frames = SubResource("SpriteFrames_08sa0")
 flip_h = true
 metadata/_edit_lock_ = true
 
-[node name="SinPsitonRightUp" type="AnimatedSprite2D" parent="SinPistonRight" unique_id=1030721695]
+[node name="SinPsitonRightUp" type="AnimatedSprite2D" parent="NotMoving/SinPistonRight" unique_id=1030721695]
+unique_name_in_owner = true
+z_index = 2
+scale = Vector2(0.99999994, 0.99999994)
+sprite_frames = SubResource("SpriteFrames_upgik")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="SinPistonLeftDown" type="AnimatedSprite2D" parent="." unique_id=1475764981]
+z_index = 4
+position = Vector2(115, 889.00006)
+scale = Vector2(0.66, 0.66)
+sprite_frames = SubResource("SpriteFrames_tvk1c")
+frame = 6
+frame_progress = 1.0
+metadata/_edit_lock_ = true
+
+[node name="SinPsitonLeftUp" type="AnimatedSprite2D" parent="SinPistonLeftDown" unique_id=1778434892]
+z_index = 2
+scale = Vector2(0.99999994, 0.99999994)
+sprite_frames = SubResource("SpriteFrames_upgik")
+metadata/_edit_lock_ = true
+
+[node name="SinPistonRightDown" type="AnimatedSprite2D" parent="." unique_id=1754292834]
+z_index = 4
+position = Vector2(1165, 890.00006)
+scale = Vector2(0.66, 0.66)
+sprite_frames = SubResource("SpriteFrames_08sa0")
+flip_h = true
+metadata/_edit_lock_ = true
+
+[node name="SinPsitonRightUp" type="AnimatedSprite2D" parent="SinPistonRightDown" unique_id=479717381]
 z_index = 2
 scale = Vector2(0.99999994, 0.99999994)
 sprite_frames = SubResource("SpriteFrames_upgik")
@@ -610,7 +635,7 @@ flip_h = true
 metadata/_edit_lock_ = true
 
 [node name="HpAndLevelIndex" type="Node2D" parent="." unique_id=286283442 node_paths=PackedStringArray("hp_fire")]
-z_index = 7
+z_index = 9
 script = ExtResource("33_q2jc2")
 hp_fire = [NodePath("H1"), NodePath("H2"), NodePath("H3"), NodePath("H4")]
 metadata/_edit_lock_ = true
@@ -709,7 +734,7 @@ texture = ExtResource("49_kfoo8")
 metadata/_edit_lock_ = true
 
 [node name="SinSkullUp" type="Sprite2D" parent="SinArmLeft" unique_id=1888099833]
-z_index = 2
+z_index = 6
 position = Vector2(-209.09085, -42.424316)
 scale = Vector2(0.9999999, 0.9999999)
 texture = ExtResource("50_svg10")
@@ -729,7 +754,7 @@ flip_h = true
 metadata/_edit_lock_ = true
 
 [node name="SinSkullUp" type="Sprite2D" parent="SinArmRight" unique_id=1743108334]
-z_index = 2
+z_index = 6
 position = Vector2(207.57556, -42.424255)
 scale = Vector2(0.9999999, 0.9999999)
 texture = ExtResource("50_svg10")
@@ -741,73 +766,18 @@ scale = Vector2(0.99999994, 0.99999994)
 texture = ExtResource("51_aj7qh")
 metadata/_edit_lock_ = true
 
-[node name="Road1" type="Sprite2D" parent="." unique_id=1695846927]
-position = Vector2(640, 30.999992)
-scale = Vector2(0.664, 0.664)
-texture = ExtResource("52_k87x1")
-metadata/_edit_lock_ = true
+[node name="Roads" parent="." unique_id=749023292 instance=ExtResource("55_u2v2f")]
+position = Vector2(640.00006, 29.000015)
+scale = Vector2(0.67, 0.67)
 
-[node name="BridgeOuterLeft" type="Sprite2D" parent="Road1" unique_id=1552048278]
-position = Vector2(-438.83, 0)
-texture = ExtResource("53_m8d6n")
-metadata/_edit_lock_ = true
-
-[node name="BridgeOuterRight" type="Sprite2D" parent="Road1" unique_id=2063042409]
-position = Vector2(438.83, 0)
-texture = ExtResource("53_m8d6n")
-flip_h = true
-metadata/_edit_lock_ = true
-
-[node name="Road2" type="Sprite2D" parent="Road1" unique_id=713632117]
-position = Vector2(0, 598.0875)
-texture = ExtResource("52_k87x1")
-metadata/_edit_lock_ = true
-
-[node name="BridgeOuterLeft" type="Sprite2D" parent="Road1/Road2" unique_id=208061066]
-position = Vector2(-438.8296, 0)
-texture = ExtResource("53_m8d6n")
-metadata/_edit_lock_ = true
-
-[node name="BridgeOuterRight" type="Sprite2D" parent="Road1/Road2" unique_id=2036129976]
-position = Vector2(438.82996, 0)
-texture = ExtResource("53_m8d6n")
-flip_h = true
-metadata/_edit_lock_ = true
-
-[node name="Road3" type="Sprite2D" parent="Road1" unique_id=1495339498]
-position = Vector2(0, 1196.2759)
-texture = ExtResource("52_k87x1")
-metadata/_edit_lock_ = true
-
-[node name="BridgeOuterLeft" type="Sprite2D" parent="Road1/Road3" unique_id=1191001075]
-position = Vector2(-438.83, 0)
-texture = ExtResource("53_m8d6n")
-metadata/_edit_lock_ = true
-
-[node name="BridgeOuterRight" type="Sprite2D" parent="Road1/Road3" unique_id=4113289]
-position = Vector2(438.83, 0)
-texture = ExtResource("53_m8d6n")
-flip_h = true
-metadata/_edit_lock_ = true
-
-[node name="Road4" type="Sprite2D" parent="Road1" unique_id=1083365423]
-position = Vector2(0, 1794.264)
-texture = ExtResource("52_k87x1")
-metadata/_edit_lock_ = true
-
-[node name="BridgeOuterLeft" type="Sprite2D" parent="Road1/Road4" unique_id=418446000]
-position = Vector2(-438.83, 0)
-texture = ExtResource("53_m8d6n")
-metadata/_edit_lock_ = true
-
-[node name="BridgeOuterRight" type="Sprite2D" parent="Road1/Road4" unique_id=1463772110]
-position = Vector2(438.83, 0)
-texture = ExtResource("53_m8d6n")
-flip_h = true
-metadata/_edit_lock_ = true
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=633117215]
+position = Vector2(2, -7)
+tile_map_data = PackedByteArray(0, 0, 9, 0, 6, 0, 0, 0, 0, 0, 0, 0, 1, 0)
+tile_set = SubResource("TileSet_jj42o")
+script = ExtResource("80_i65he")
 
 [node name="ChainlinkLeft" type="Sprite2D" parent="." unique_id=233900213]
-z_index = 1
+z_index = 5
 position = Vector2(115.00001, 88)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("54_j0ab7")
@@ -857,7 +827,7 @@ flip_h = true
 metadata/_edit_lock_ = true
 
 [node name="ChainlinkRight" type="Sprite2D" parent="." unique_id=1717203853]
-z_index = 1
+z_index = 5
 position = Vector2(1166, 88)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("54_j0ab7")
@@ -913,39 +883,19 @@ scale = Vector2(0.13751177, 1.3124714)
 texture = ExtResource("64_1bd4a")
 metadata/_edit_lock_ = true
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=633117215]
-position = Vector2(2, -7)
-tile_map_data = PackedByteArray(0, 0, 9, 0, 6, 0, 0, 0, 0, 0, 0, 0, 1, 0)
-tile_set = SubResource("TileSet_jj42o")
-script = ExtResource("80_i65he")
-
-[node name="Chain25Angle1" type="Sprite2D" parent="." unique_id=2087674033]
-modulate = Color(1, 1, 1, 0)
-self_modulate = Color(1, 1, 1, 0.8)
-z_index = 3
-position = Vector2(221.00002, 141.99998)
-rotation = -0.43633232
-scale = Vector2(0.66, 0.66)
-texture = ExtResource("81_6eo6q")
-metadata/_edit_lock_ = true
-
-[node name="Broken" type="Sprite2D" parent="Chain25Angle1" unique_id=1802035686]
+[node name="ChainAngleS" type="Node2D" parent="." unique_id=218005195]
 visible = false
-texture = ExtResource("82_q7xeb")
+z_index = 2
+position = Vector2(0, 40)
 
-[node name="Chain25Angle2" type="Sprite2D" parent="." unique_id=1254330876]
-visible = false
-z_index = 3
-position = Vector2(1059, 142)
+[node name="Chain25Angle1" parent="ChainAngleS" unique_id=1356383166 instance=ExtResource("81_u2v2f")]
+position = Vector2(218.60503, 142.00002)
+
+[node name="Chain25Angle3" parent="ChainAngleS" unique_id=497826462 instance=ExtResource("81_u2v2f")]
+material = SubResource("ShaderMaterial_xslwt")
+position = Vector2(1060.515, 142)
 rotation = 0.43633232
-scale = Vector2(0.66, 0.66)
-texture = ExtResource("81_6eo6q")
 flip_h = true
-metadata/_edit_lock_ = true
-
-[node name="Broken" type="Sprite2D" parent="Chain25Angle2" unique_id=563127592]
-visible = false
-texture = ExtResource("82_q7xeb")
 
 [node name="Died" type="Control" parent="." unique_id=149871107]
 z_index = 102

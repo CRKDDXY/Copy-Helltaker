@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dbdr1uwflrp7k"]
+
+[ext_resource type="Texture2D" uid="uid://cmasai1govtda" path="res://asset/helltaker/texture/bridgeInner.png" id="1_0ddrk"]
+[ext_resource type="Texture2D" uid="uid://d01ka182oo814" path="res://asset/helltaker/texture/bridgeOuter.png" id="2_rigsj"]
+
+[node name="Road1" type="Sprite2D" unique_id=1447956120]
+texture = ExtResource("1_0ddrk")
+metadata/_edit_lock_ = true
+
+[node name="BridgeOuterLeft" type="Sprite2D" parent="." unique_id=1942072903]
+position = Vector2(-438.83, 0)
+texture = ExtResource("2_rigsj")
+metadata/_edit_lock_ = true
+
+[node name="BridgeOuterRight" type="Sprite2D" parent="." unique_id=1692545075]
+position = Vector2(438.83, 0)
+texture = ExtResource("2_rigsj")
+flip_h = true
+metadata/_edit_lock_ = true
