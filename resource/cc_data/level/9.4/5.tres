@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://d16k3stndbuhr"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_dosiu"]
+[ext_resource type="Texture2D" uid="uid://coa6nhhhy5spf" path="res://asset/helltaker/texture/entity/demon/malina/mal_puzzled.png" id="2_dosiu"]
+
+[resource]
+script = ExtResource("1_dosiu")
+is_appear = true
+side_image = ExtResource("2_dosiu")
+talker_name = "• 玛丽娜, 毒舌恶魔 •"
+content = "就算他知道了我的运气, 他依旧让我和他一起走."
+metadata/_custom_type_script = "uid://blily6d647468"

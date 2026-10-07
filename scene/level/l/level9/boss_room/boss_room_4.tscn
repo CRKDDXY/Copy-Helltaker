@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://ck5ma5o6kyu4"]
+
+[ext_resource type="PackedScene" uid="uid://iudtc0dasr11" path="res://scene/level/l/level9/boss_room/boss_room_1.tscn" id="1_75i0k"]
+[ext_resource type="PackedScene" uid="uid://dw6r2mleunqvu" path="res://scene/level/l/level9/boss_room/chain_angle/chain_angle.tscn" id="2_4cs3e"]
+[ext_resource type="Script" uid="uid://csevrpw0ws3xr" path="res://scene/level/l/level9/boss_room/chain_attack_set_4.gd" id="2_ccho2"]
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="2_slhqf"]
+[ext_resource type="Resource" uid="uid://dcm11m1hy3inv" path="res://resource/cc_data/level/9.5/1.tres" id="3_au6w8"]
+[ext_resource type="Shader" uid="uid://brqr6hwvjvi4l" path="res://script/shader/white.gdshader" id="3_r0o4a"]
+[ext_resource type="Resource" uid="uid://b486brs55emsg" path="res://resource/cc_data/level/9.5/2.tres" id="4_mlwko"]
+[ext_resource type="PackedScene" uid="uid://bmn38aygxc3d" path="res://scene/level/l/level9/boss_room/success/success.tscn" id="5_r0o4a"]
+[ext_resource type="Resource" uid="uid://x0nfw7ia4k70" path="res://resource/cc_data/level/9.5/3.tres" id="5_yg286"]
+[ext_resource type="PackedScene" uid="uid://cqjffu46wqjmy" path="res://scene/entity/demon/judgement/judgement.tscn" id="6_lgbr1"]
+[ext_resource type="Resource" uid="uid://b1utwlbsscsq" path="res://resource/cc_data/level/9.5/4.tres" id="6_p72ij"]
+[ext_resource type="Resource" uid="uid://cmplos6v85rvv" path="res://resource/cc_data/level/9.5/5.tres" id="7_chbho"]
+[ext_resource type="Resource" uid="uid://csq8nwitawab" path="res://resource/cc_data/level/9.5/6.tres" id="8_mbu07"]
+[ext_resource type="Resource" uid="uid://qgmstbjiyd31" path="res://resource/cc_data/level/9.5/7.tres" id="9_w5ns1"]
+[ext_resource type="Resource" uid="uid://b622c4tgoh3ge" path="res://resource/cc_data/level/9.5/8.tres" id="10_mlbc4"]
+[ext_resource type="Resource" uid="uid://b7loui8m1ckdx" path="res://resource/cc_data/level/9.5/9.tres" id="11_t61mi"]
+[ext_resource type="Resource" uid="uid://c20ybv6d313dh" path="res://resource/cc_data/level/9.5/10.tres" id="12_drw7x"]
+[ext_resource type="Resource" uid="uid://d1q7vd2xyp5tg" path="res://resource/cc_data/level/9.5/11.tres" id="13_3p2va"]
+[ext_resource type="Resource" uid="uid://dnjoiai05lpsi" path="res://resource/cc_data/level/9.5/12.tres" id="14_n88a7"]
+[ext_resource type="Resource" uid="uid://bm47orbndsf10" path="res://resource/cc_data/level/9.5/13.tres" id="15_nirgv"]
+[ext_resource type="Resource" uid="uid://cugdjvusb40u3" path="res://resource/cc_data/level/9.5/14.tres" id="16_i0lrc"]
+[ext_resource type="Resource" uid="uid://c018uqjyl3snv" path="res://resource/cc_data/level/9.5/15.tres" id="17_rrxah"]
+[ext_resource type="Resource" uid="uid://b8o2b1gagwp6l" path="res://resource/cc_data/level/9.5/16.tres" id="18_q217q"]
+[ext_resource type="Resource" uid="uid://cyq3nkssekrc3" path="res://resource/cc_data/level/9.5/17.tres" id="19_hgo4r"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xslwt"]
+shader = ExtResource("3_r0o4a")
+shader_parameter/white_blend = 1.0
+
+[node name="BossRoom4" unique_id=435714024 instance=ExtResource("1_75i0k")]
+goal_rotation = -288.0
+child_level_index = 5
+
+[node name="ChainTotalHp" parent="." index="3" unique_id=323890438]
+_total_hp = 24
+end_ccs = Array[ExtResource("2_slhqf")]([ExtResource("3_au6w8"), ExtResource("4_mlwko"), ExtResource("5_yg286"), ExtResource("6_p72ij"), ExtResource("7_chbho"), ExtResource("8_mbu07"), ExtResource("9_w5ns1"), ExtResource("10_mlbc4"), ExtResource("11_t61mi"), ExtResource("12_drw7x"), ExtResource("13_3p2va"), ExtResource("14_n88a7"), ExtResource("15_nirgv"), ExtResource("16_i0lrc"), ExtResource("17_rrxah"), ExtResource("18_q217q"), ExtResource("19_hgo4r")])
+
+[node name="Label" parent="ChainTotalHp" index="0" unique_id=1488068590]
+text = "[font_size=25]Ⅳ.[font_size=40]绝望的锁链"
+
+[node name="SinWheel" parent="HpAndLevelIndex" parent_id_path=PackedInt32Array(286283442) index="5" unique_id=439702074]
+rotation = -3.7699113
+
+[node name="Chain25Angle1" parent="ChainAngleS" parent_id_path=PackedInt32Array(218005195) index="0" unique_id=1356383166]
+position = Vector2(218.605, 270)
+_slef_tile_local_pos = Vector2i(4, 39)
+
+[node name="Chain25Angle3" parent="ChainAngleS" parent_id_path=PackedInt32Array(218005195) index="1" unique_id=497826462]
+position = Vector2(1060.515, 270)
+_slef_tile_local_pos = Vector2i(12, 39)
+
+[node name="Chain25Angle4" parent="ChainAngleS" parent_id_path=PackedInt32Array(218005195) index="2" unique_id=1606735462 instance=ExtResource("2_4cs3e")]
+material = SubResource("ShaderMaterial_xslwt")
+position = Vector2(218.605, 0)
+_slef_tile_local_pos = Vector2i(4, 35)
+
+[node name="Chain25Angle5" parent="ChainAngleS" parent_id_path=PackedInt32Array(218005195) index="3" unique_id=286045327 instance=ExtResource("2_4cs3e")]
+material = SubResource("ShaderMaterial_xslwt")
+position = Vector2(1060.515, 0)
+rotation = 0.43633232
+flip_h = true
+_slef_tile_local_pos = Vector2i(12, 35)
+
+[node name="ChainAttackSet" parent="." index="19" unique_id=835073527 node_paths=PackedStringArray("judg_anima", "judgement")]
+script = ExtResource("2_ccho2")
+judg_anima = NodePath("../judgement")
+judgement = NodePath("../Judgement")
+
+[node name="Success" parent="Help" parent_id_path=PackedInt32Array(19565106) index="7" unique_id=1958867913 instance=ExtResource("5_r0o4a")]
+layout_mode = 1
+
+[node name="Judgement" parent="." index="22" unique_id=1567448690 instance=ExtResource("6_lgbr1")]
+visible = false
+z_index = 6
+layout_mode = 0
+offset_left = 590.0
+offset_top = 39.0
+offset_right = 690.0
+offset_bottom = 179.0
+scale = Vector2(0.66, 0.66)
+
+[editable path="PauseUi"]

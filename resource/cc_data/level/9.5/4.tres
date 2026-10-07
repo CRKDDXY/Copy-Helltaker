@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://b1utwlbsscsq"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_8w7pa"]
+[ext_resource type="Texture2D" uid="uid://c6duycnlbgsp5" path="res://asset/helltaker/texture/entity/demon/judgement/J_introAnim4.png" id="2_8w7pa"]
+
+[resource]
+script = ExtResource("1_8w7pa")
+side_image = ExtResource("2_8w7pa")
+talker_name = "•  审判, 高级检察官  •"
+content = "别再给我放彩虹屁了! 你让我更难执行工作!"
+selete = Array[String](["但我还是要说, 你这眼睛真好看.", "我说没说过我有多喜欢我的头发?"])
+metadata/_custom_type_script = "uid://blily6d647468"

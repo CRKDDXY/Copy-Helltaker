@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://bctk5nq3yexah"]
+
+[ext_resource type="Script" uid="uid://38vh5iuh8nfo" path="res://scene/level/l/level9/boss_room/bind_anim/bind_anim.gd" id="1_exuyi"]
+[ext_resource type="Texture2D" uid="uid://d2rb5wlgw7tba" path="res://asset/helltaker/texture/entity/demon/judgement/j_bindAnim (1).png" id="1_mxuxf"]
+[ext_resource type="Texture2D" uid="uid://ckgjetq2n3643" path="res://asset/helltaker/texture/entity/demon/judgement/j_bindChainF.png" id="2_6rdxh"]
+[ext_resource type="Shader" uid="uid://brqr6hwvjvi4l" path="res://script/shader/white.gdshader" id="2_8f5nw"]
+[ext_resource type="Texture2D" uid="uid://cjjsc614tprjt" path="res://asset/helltaker/texture/entity/demon/judgement/j_bindChainB.png" id="3_lhvcp"]
+[ext_resource type="Texture2D" uid="uid://cbxpqgch0tlck" path="res://asset/helltaker/texture/entity/demon/judgement/j_bindAnim (1b).png" id="4_6rdxh"]
+[ext_resource type="Texture2D" uid="uid://3klc36nuboms" path="res://asset/helltaker/texture/entity/demon/judgement/j_bindAnim (6).png" id="8_bou6t"]
+[ext_resource type="Texture2D" uid="uid://b08mj3q4ohuot" path="res://asset/helltaker/texture/entity/demon/judgement/j_bindAnim (7).png" id="9_hfsj8"]
+[ext_resource type="Texture2D" uid="uid://cgkutjqaajopf" path="res://asset/helltaker/texture/entity/demon/judgement/j_bindAnim (8).png" id="10_4osmg"]
+[ext_resource type="Texture2D" uid="uid://bbfgfdjlxps34" path="res://asset/helltaker/texture/entity/demon/judgement/j_bindAnim (9).png" id="11_g63pp"]
+[ext_resource type="Texture2D" uid="uid://3yins518rnyt" path="res://asset/helltaker/texture/entity/demon/judgement/j_bindAnim (2).png" id="14_bou6t"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8f5nw"]
+shader = ExtResource("2_8f5nw")
+shader_parameter/white_blend = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_exuyi"]
+shader = ExtResource("2_8f5nw")
+shader_parameter/white_blend = 1.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_swgvu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_bou6t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_hfsj8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_4osmg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_g63pp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_4osmg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_hfsj8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_bou6t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_hfsj8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_4osmg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_g63pp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_4osmg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_g63pp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_4osmg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_hfsj8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_bou6t")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="JBindAnim" type="Node2D" unique_id=1229972745]
+script = ExtResource("1_exuyi")
+
+[node name="JBindAnim" type="Sprite2D" parent="." unique_id=1676827753]
+z_index = 2
+texture = ExtResource("1_mxuxf")
+
+[node name="BindChain" type="Sprite2D" parent="." unique_id=1735780999]
+modulate = Color(1, 1, 1, 0)
+z_index = 2
+material = SubResource("ShaderMaterial_8f5nw")
+position = Vector2(0, 197)
+scale = Vector2(0.918, 0.918)
+texture = ExtResource("2_6rdxh")
+
+[node name="JBindChainB" type="Sprite2D" parent="BindChain" unique_id=813405694]
+z_index = -1
+material = SubResource("ShaderMaterial_8f5nw")
+texture = ExtResource("3_lhvcp")
+
+[node name="BindChain2" type="Sprite2D" parent="." unique_id=1615828102]
+modulate = Color(1, 1, 1, 0)
+z_index = 2
+material = SubResource("ShaderMaterial_exuyi")
+position = Vector2(0, 123.00002)
+scale = Vector2(0.771, 0.771)
+texture = ExtResource("2_6rdxh")
+
+[node name="JBindChainB" type="Sprite2D" parent="BindChain2" unique_id=256026086]
+z_index = -1
+material = SubResource("ShaderMaterial_exuyi")
+texture = ExtResource("3_lhvcp")
+
+[node name="JBindAnim(1b)" type="Sprite2D" parent="." unique_id=869892832]
+position = Vector2(0, 155)
+texture = ExtResource("4_6rdxh")
+
+[node name="Handle" type="Sprite2D" parent="." unique_id=403659911]
+visible = false
+texture = ExtResource("14_bou6t")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1398364499]
+visible = false
+sprite_frames = SubResource("SpriteFrames_swgvu")

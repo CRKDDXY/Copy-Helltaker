@@ -25,7 +25,7 @@ func _in_loading() -> void:
 	in_helper.hide()
 	for i in range(1, _in_full.size()):
 		image.texture = _in_full[i]
-		await get_tree().create_timer(0.04).timeout
+		await get_tree().create_timer(0.04, false).timeout
 
 # 结束加载
 func _out_loading() -> void:
@@ -33,7 +33,7 @@ func _out_loading() -> void:
 	image.position = Vector2.ZERO # 这里归位防出错 和 测试
 	for i in range(_out_full.size()):
 		image.texture = _out_full[i]
-		await get_tree().create_timer(0.04).timeout
+		await get_tree().create_timer(0.04, false).timeout
 	# 非满图 -> 这里对图进行了一点适配上的修改
 	out_helper.show()
 	_tween = TweenHelper.reset(self, _tween)

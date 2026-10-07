@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://cqjffu46wqjmy"]
+
+[ext_resource type="PackedScene" uid="uid://3gihs5j14nod" path="res://scene/entity/demon/pandemonica/pandemonica.tscn" id="1_efuqb"]
+[ext_resource type="Texture2D" uid="uid://drdfywdjx4ot7" path="res://asset/helltaker/texture/entity/demon/judgement/judgement_finalModel0001.png" id="2_dkxg0"]
+[ext_resource type="Texture2D" uid="uid://beypksgg821wq" path="res://asset/helltaker/texture/entity/demon/judgement/judgement_finalModel0002.png" id="3_38mfb"]
+[ext_resource type="Texture2D" uid="uid://xhhi8rs5smc1" path="res://asset/helltaker/texture/entity/demon/judgement/judgement_finalModel0003.png" id="4_m84i1"]
+[ext_resource type="Texture2D" uid="uid://dma85mp6mh2ye" path="res://asset/helltaker/texture/entity/demon/judgement/judgement_finalModel0004.png" id="5_y5ncs"]
+[ext_resource type="Texture2D" uid="uid://cadt1bwrds1ys" path="res://asset/helltaker/texture/entity/demon/judgement/judgement_finalModel0005.png" id="6_mn741"]
+[ext_resource type="Texture2D" uid="uid://dbfxv23mnqtfv" path="res://asset/helltaker/texture/entity/demon/judgement/judgement_finalModel0006.png" id="7_1kk86"]
+[ext_resource type="Texture2D" uid="uid://bwjxu6tol08t0" path="res://asset/helltaker/texture/entity/demon/judgement/judgement_finalModel0007.png" id="8_t7h3h"]
+[ext_resource type="Texture2D" uid="uid://cd0xucq1bkhi7" path="res://asset/helltaker/texture/entity/demon/judgement/judgement_finalModel0008.png" id="9_3nm5s"]
+[ext_resource type="Texture2D" uid="uid://dnuxat2nu4s17" path="res://asset/helltaker/texture/entity/demon/judgement/judgement_finalModel0009.png" id="10_u1r6i"]
+[ext_resource type="Texture2D" uid="uid://c10q1rkaqjti8" path="res://asset/helltaker/texture/entity/demon/judgement/judgement_finalModel0010.png" id="11_5dmt5"]
+[ext_resource type="Texture2D" uid="uid://bolq8cwotxur3" path="res://asset/helltaker/texture/entity/demon/judgement/judgement_finalModel0011.png" id="12_ayael"]
+[ext_resource type="Texture2D" uid="uid://0otjrer1i7mk" path="res://asset/helltaker/texture/entity/demon/judgement/judgement_finalModel0012.png" id="13_muddm"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_efuqb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_dkxg0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_38mfb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_m84i1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_y5ncs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_mn741")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_1kk86")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_t7h3h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_3nm5s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_u1r6i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_5dmt5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_ayael")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_muddm")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 15.0
+}]
+
+[node name="Judgement" unique_id=1567448690 instance=ExtResource("1_efuqb")]
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1951267461]
+sprite_frames = SubResource("SpriteFrames_efuqb")
+frame_progress = 0.59835243
+
+[node name="Lovesign" parent="." index="1" unique_id=2123616046]
+visible = false
+
+[node name="ParticleLovesControl" parent="." index="4" unique_id=1257846947]
+visible = false
+
+[editable path="TrueEnd"]

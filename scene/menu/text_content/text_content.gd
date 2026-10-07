@@ -22,7 +22,10 @@ func _update_size_and_sentence(cc: CcData, end: int = 1) -> void:
 		if [
 			LevelBus.SPEBUS.LH_APPEAR,
 			LevelBus.SPEBUS.DIALOGUE_BACK_APPEAR_9,
-			LevelBus.SPEBUS.JUD_PUT_HAND
+			LevelBus.SPEBUS.JUD_PUT_HAND,
+			LevelBus.SPEBUS.CHAIN_ANIMA,
+			LevelBus.SPEBUS.JUDG_POSE,
+			LevelBus.SPEBUS.END_SUCCESS
 		].find(cc.spe_bus) == -1: # 自动触发部分 不需要另起一个data
 			return
 	
@@ -93,3 +96,6 @@ func _sep_bus_handle(type: LevelBus.SPEBUS) -> void:
 		# 第九关小关卡演绎部分
 		LevelBus.SPEBUS.DIALOGUE_BACK_APPEAR_9: LevelBus.dialogue_back_appear.emit()
 		LevelBus.SPEBUS.JUD_PUT_HAND: LevelBus.jud_put_hand.emit()
+		LevelBus.SPEBUS.CHAIN_ANIMA: LevelBus.chain_anima.emit()
+		LevelBus.SPEBUS.JUDG_POSE: LevelBus.judg_pose.emit()
+		LevelBus.SPEBUS.END_SUCCESS: LevelBus.end_success.emit()

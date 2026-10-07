@@ -19,13 +19,23 @@
 [ext_resource type="Texture2D" uid="uid://c4vutth403d0x" path="res://asset/helltaker/texture/boss/room/sin_gears/sinGears0014.png" id="17_qln1y"]
 [ext_resource type="Texture2D" uid="uid://bpon6tf00glm6" path="res://asset/helltaker/texture/boss/room/sin_gears/sinGears0015.png" id="18_ygrrg"]
 [ext_resource type="Texture2D" uid="uid://dl6y6grluqjug" path="res://asset/helltaker/texture/sinShield.png" id="19_fnnua"]
+[ext_resource type="Texture2D" uid="uid://dv10yk3gmviki" path="res://asset/helltaker/texture/ui/pause/button_small.png" id="19_q2jc2"]
+[ext_resource type="Script" uid="uid://bx3w47dqfkyay" path="res://scene/level/l/level9/boss_room/chain_total_hp.gd" id="19_u2v2f"]
 [ext_resource type="Texture2D" uid="uid://cfp50x5nwp7xx" path="res://asset/helltaker/texture/boss/room/sin_piston/sinPiston0001.png" id="20_l482r"]
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="20_ygrrg"]
+[ext_resource type="Resource" uid="uid://bxxd6undquot7" path="res://resource/cc_data/level/9.2/1.tres" id="21_fnnua"]
 [ext_resource type="Texture2D" uid="uid://b1t6rw47bidnc" path="res://asset/helltaker/texture/sinCore.png" id="21_t0fo8"]
+[ext_resource type="Resource" uid="uid://tgi0mkjls4i8" path="res://resource/cc_data/level/9.2/2.tres" id="22_l482r"]
 [ext_resource type="Texture2D" uid="uid://ttu7xmi467o6" path="res://asset/helltaker/texture/boss/room/sin_piston/sinPiston0002.png" id="22_oixul"]
 [ext_resource type="Texture2D" uid="uid://cpx6xhuiaa1al" path="res://asset/helltaker/texture/boss/room/sin_piston/sinPiston0003.png" id="23_gjnfs"]
+[ext_resource type="Resource" uid="uid://dcohxvxmfjk6n" path="res://resource/cc_data/level/9.2/3.tres" id="23_t0fo8"]
 [ext_resource type="Texture2D" uid="uid://be5k63h7dfmd8" path="res://asset/helltaker/texture/boss/room/sin_piston/sinPiston0004.png" id="24_cwa0s"]
+[ext_resource type="Resource" uid="uid://05bbsmp8dbcs" path="res://resource/cc_data/level/9.2/4.tres" id="24_oixul"]
 [ext_resource type="Texture2D" uid="uid://tlbakmxul66g" path="res://asset/helltaker/texture/boss/room/sin_piston/sinPiston0005.png" id="25_g3t8p"]
+[ext_resource type="Resource" uid="uid://cy0x5hkx3ofer" path="res://resource/cc_data/level/9.2/5.tres" id="25_gjnfs"]
+[ext_resource type="Resource" uid="uid://cspd8f15vpmd" path="res://resource/cc_data/level/9.2/6.tres" id="26_cwa0s"]
 [ext_resource type="Texture2D" uid="uid://pp6tysh8wfwq" path="res://asset/helltaker/texture/boss/room/sin_piston/sinPiston0006.png" id="26_v81gd"]
+[ext_resource type="Resource" uid="uid://ehvih1402oyg" path="res://resource/cc_data/level/9.2/7.tres" id="27_g3t8p"]
 [ext_resource type="Texture2D" uid="uid://bbqyvessi2ect" path="res://asset/helltaker/texture/boss/room/sin_piston/sinPiston0007.png" id="27_j3vo2"]
 [ext_resource type="Texture2D" uid="uid://djrmfc41bjf0u" path="res://asset/helltaker/texture/boss/room/sin_piston/sinPiston0008.png" id="28_wqc1n"]
 [ext_resource type="Texture2D" uid="uid://dbqbfbi7udh6o" path="res://asset/helltaker/texture/boss/room/sin_piston/sinPiston0009.png" id="29_q547s"]
@@ -90,19 +100,35 @@
 [ext_resource type="Texture2D" uid="uid://dsbjjw4a0fxlo" path="res://asset/helltaker/texture/entity/hero/die/death_P20005.png" id="88_mwt5d"]
 [ext_resource type="Texture2D" uid="uid://b3exekgyew1vb" path="res://asset/helltaker/texture/entity/hero/die/death_P20006.png" id="89_gc2h3"]
 [ext_resource type="Texture2D" uid="uid://efbj6o6v1q23" path="res://asset/helltaker/texture/entity/hero/die/death_P20007.png" id="90_c0bir"]
+[ext_resource type="Texture2D" uid="uid://cavehikcslaxj" path="res://asset/helltaker/texture/map/decoration/move_bubble/small_vfx0001.png" id="90_j3vo2"]
+[ext_resource type="Script" uid="uid://bbli562apxyjc" path="res://scene/level/l/level9/boss_room/judgement.gd" id="90_wqc1n"]
 [ext_resource type="Texture2D" uid="uid://dgtll556k2yvs" path="res://asset/helltaker/texture/entity/hero/die/death_P20008.png" id="91_5au0x"]
+[ext_resource type="Texture2D" uid="uid://do4nal6hm5aam" path="res://asset/helltaker/texture/map/decoration/move_bubble/small_vfx0002.png" id="91_wqc1n"]
+[ext_resource type="Texture2D" uid="uid://bbkd5xekhdshr" path="res://asset/helltaker/texture/map/decoration/move_bubble/small_vfx0003.png" id="92_q547s"]
 [ext_resource type="Texture2D" uid="uid://dy72wyvab7j16" path="res://asset/helltaker/texture/entity/hero/die/death_P20009.png" id="92_yxwkp"]
+[ext_resource type="Texture2D" uid="uid://bn6lns5hwwxye" path="res://asset/helltaker/texture/map/decoration/move_bubble/small_vfx0004.png" id="93_i78ci"]
 [ext_resource type="Texture2D" uid="uid://cwwlq1niqpeg8" path="res://asset/helltaker/texture/entity/hero/die/death_P20010.png" id="93_ibn6u"]
+[ext_resource type="Texture2D" uid="uid://hjr686fimxhx" path="res://asset/helltaker/texture/map/decoration/move_bubble/small_vfx0005.png" id="94_10sw4"]
 [ext_resource type="Texture2D" uid="uid://dqvo2p7gs2brs" path="res://asset/helltaker/texture/entity/hero/die/death_P20011.png" id="94_ftai6"]
+[ext_resource type="Texture2D" uid="uid://uarylxb32sdq" path="res://asset/helltaker/texture/map/decoration/move_bubble/small_vfx0006.png" id="95_5jtq5"]
 [ext_resource type="Texture2D" uid="uid://dedlnq3ngvi6x" path="res://asset/helltaker/texture/entity/hero/die/death_P20012.png" id="95_hvot8"]
+[ext_resource type="Texture2D" uid="uid://bpqh0p21hwny0" path="res://asset/helltaker/texture/map/decoration/move_bubble/small_vfx0007.png" id="96_6yks4"]
 [ext_resource type="Texture2D" uid="uid://vrmkrioiwhcx" path="res://asset/helltaker/texture/entity/hero/die/death_P20013.png" id="96_qcd66"]
 [ext_resource type="Texture2D" uid="uid://b108m2pfvx63j" path="res://asset/helltaker/texture/entity/hero/die/death_P20014.png" id="97_7kekn"]
+[ext_resource type="Texture2D" uid="uid://dm0q3twsloukn" path="res://asset/helltaker/texture/map/decoration/move_bubble/small_vfx0008.png" id="97_qcivl"]
+[ext_resource type="Texture2D" uid="uid://bxjy0pxt42ajw" path="res://asset/helltaker/texture/map/decoration/move_bubble/small_vfx0009.png" id="98_3kqke"]
 [ext_resource type="Texture2D" uid="uid://c4xyp7jv12omi" path="res://asset/helltaker/texture/entity/hero/die/death_P20015.png" id="98_migj2"]
 [ext_resource type="Texture2D" uid="uid://dlpiydug2vrv0" path="res://asset/helltaker/texture/entity/hero/die/death_P20016.png" id="99_o87bi"]
 [ext_resource type="Texture2D" uid="uid://cimo68kakjdrj" path="res://asset/helltaker/texture/entity/hero/die/death_P20017.png" id="100_x4pbo"]
 [ext_resource type="Texture2D" uid="uid://cq6032scous4x" path="res://asset/helltaker/texture/entity/hero/die/death_P20018.png" id="101_qvncb"]
 [ext_resource type="Script" uid="uid://c5ufcf54sm120" path="res://scene/level/l/level9/boss_room/shake_control.gd" id="102_2qmjh"]
 [ext_resource type="Script" uid="uid://cu0827j5a7xmq" path="res://scene/level/l/level9/boss_room/chain_attack_set_1.gd" id="103_xslwt"]
+[ext_resource type="Script" uid="uid://cvasi607gl2n" path="res://scene/level/l/help.gd" id="106_7pqwp"]
+[ext_resource type="Texture2D" uid="uid://dnvqrdb8nhkdo" path="res://asset/helltaker/texture/ui/dialogue_background/dialogueBG_hell.png" id="107_35v8r"]
+[ext_resource type="Texture2D" uid="uid://bffcit0oiah0q" path="res://asset/helltaker/texture/map/hud/mainUIexport_fUI0001.png" id="108_snx1y"]
+[ext_resource type="PackedScene" uid="uid://68aqp3iubvyf" path="res://scene/menu/side_image/side_image.tscn" id="109_n3uka"]
+[ext_resource type="PackedScene" uid="uid://pgd05cr3351" path="res://scene/menu/text_content/text_content.tscn" id="110_u2bca"]
+[ext_resource type="PackedScene" uid="uid://d2nhalk5ou45v" path="res://scene/pause_ui/pause_ui.tscn" id="129_q547s"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_swgvu"]
 animations = [{
@@ -344,6 +370,57 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_yvdcg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("90_j3vo2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("91_wqc1n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("92_q547s")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vk0gl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("93_i78ci")
+}, {
+"duration": 1.0,
+"texture": ExtResource("94_10sw4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("95_5jtq5")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_psl8b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("96_6yks4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("97_qcivl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("98_3kqke")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 8.0
+}]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xslwt"]
 shader = ExtResource("82_26oox")
 shader_parameter/white_blend = 1.0
@@ -410,6 +487,31 @@ animations = [{
 "speed": 15.0
 }]
 
+[sub_resource type="Shader" id="Shader_gptsr"]
+code = "shader_type canvas_item;
+
+uniform float reveal : hint_range(0.0, 1.0) = 0.0;
+
+void fragment() {
+    // 将 UV 原点移到中心，范围变为 -0.5 到 0.5
+    vec2 centered_uv = UV - vec2(0.5, 0.5);
+    
+    // 计算当前展开高度占整个纹理的比例
+    float half_height = reveal * 0.5;
+    
+    // 如果当前像素的纵向位置在展开范围外，则丢弃（透明）
+    if (abs(centered_uv.y) > half_height) {
+        discard;
+    }
+    
+    // 在展开范围内的像素正常采样纹理
+    COLOR = texture(TEXTURE, UV);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wvteh"]
+shader = SubResource("Shader_gptsr")
+shader_parameter/reveal = 0.0
+
 [node name="BossRoom" type="Control" unique_id=435714024]
 layout_mode = 3
 anchors_preset = 15
@@ -418,6 +520,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_31bxi")
+goal_rotation = -72.0
 child_level_index = 2
 metadata/_edit_lock_ = true
 
@@ -515,6 +618,56 @@ autoplay = "default"
 frame_progress = 0.50185907
 flip_h = true
 metadata/_edit_lock_ = true
+
+[node name="ChainTotalHp" type="Control" parent="." unique_id=323890438 node_paths=PackedStringArray("help", "judge")]
+visible = false
+z_index = 6
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("19_u2v2f")
+help = NodePath("../Help")
+_total_hp = 12
+judge = NodePath("../judgement")
+end_ccs = Array[ExtResource("20_ygrrg")]([ExtResource("21_fnnua"), ExtResource("22_l482r"), ExtResource("23_t0fo8"), ExtResource("24_oixul"), ExtResource("25_gjnfs"), ExtResource("26_cwa0s"), ExtResource("27_g3t8p")])
+metadata/_edit_lock_ = true
+
+[node name="Label" type="RichTextLabel" parent="ChainTotalHp" unique_id=1488068590]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 89.0
+grow_horizontal = 2
+bbcode_enabled = true
+text = "[font_size=25]Ⅰ.[font_size=40]傲慢的锁链"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="ButtonSmall" type="Sprite2D" parent="ChainTotalHp" unique_id=103966694]
+position = Vector2(532.00006, 96)
+scale = Vector2(0.658, 0.658)
+texture = ExtResource("19_q2jc2")
+
+[node name="ColorRect" type="ColorRect" parent="ChainTotalHp" unique_id=1946917556]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 464.0
+offset_top = 92.0
+offset_right = -464.0
+offset_bottom = -622.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ButtonSmall2" type="Sprite2D" parent="ChainTotalHp" unique_id=16505657]
+position = Vector2(748.00006, 96)
+scale = Vector2(0.658, 0.658)
+texture = ExtResource("19_q2jc2")
+flip_h = true
 
 [node name="NotMoving" type="Node2D" parent="." unique_id=1657761238]
 z_index = 4
@@ -769,6 +922,7 @@ metadata/_edit_lock_ = true
 [node name="Roads" parent="." unique_id=749023292 instance=ExtResource("55_u2v2f")]
 position = Vector2(640.00006, 29.000015)
 scale = Vector2(0.67, 0.67)
+metadata/_edit_lock_ = true
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=633117215]
 position = Vector2(2, -7)
@@ -868,13 +1022,37 @@ position = Vector2(0, 1400)
 texture = ExtResource("54_j0ab7")
 metadata/_edit_lock_ = true
 
-[node name="judgement" type="AnimatedSprite2D" parent="." unique_id=615383834]
+[node name="judgement" type="AnimatedSprite2D" parent="." unique_id=615383834 node_paths=PackedStringArray("bubbles")]
 visible = false
-z_index = 1
+z_index = 5
 position = Vector2(640, 90.00001)
 scale = Vector2(0.66, 0.66)
 sprite_frames = SubResource("SpriteFrames_2rrim")
+frame = 1
+script = ExtResource("90_wqc1n")
+bubbles = [NodePath("Bubble"), NodePath("Bubble2"), NodePath("Bubble3")]
 metadata/_edit_lock_ = true
+
+[node name="Bubble" type="AnimatedSprite2D" parent="judgement" unique_id=1594975100]
+modulate = Color(1, 0.5882353, 0.64705884, 1)
+position = Vector2(-43.939392, 25.757568)
+sprite_frames = SubResource("SpriteFrames_yvdcg")
+frame = 2
+frame_progress = 1.0
+
+[node name="Bubble2" type="AnimatedSprite2D" parent="judgement" unique_id=1751594590]
+modulate = Color(1, 0.5882353, 0.64705884, 1)
+position = Vector2(-19.69696, 54.545456)
+sprite_frames = SubResource("SpriteFrames_vk0gl")
+frame = 2
+frame_progress = 1.0
+
+[node name="Bubble3" type="AnimatedSprite2D" parent="judgement" unique_id=161590276]
+modulate = Color(1, 0.5882353, 0.64705884, 1)
+position = Vector2(48.484802, 37.8788)
+sprite_frames = SubResource("SpriteFrames_psl8b")
+frame = 2
+frame_progress = 1.0
 
 [node name="DialogueBgAbyss02Grad" type="Sprite2D" parent="." unique_id=186113989]
 position = Vector2(640.47107, 236.30312)
@@ -890,12 +1068,14 @@ position = Vector2(0, 40)
 
 [node name="Chain25Angle1" parent="ChainAngleS" unique_id=1356383166 instance=ExtResource("81_u2v2f")]
 position = Vector2(218.60503, 142.00002)
+_slef_tile_local_pos = Vector2i(4, 35)
 
 [node name="Chain25Angle3" parent="ChainAngleS" unique_id=497826462 instance=ExtResource("81_u2v2f")]
 material = SubResource("ShaderMaterial_xslwt")
 position = Vector2(1060.515, 142)
 rotation = 0.43633232
 flip_h = true
+_slef_tile_local_pos = Vector2i(12, 35)
 
 [node name="Died" type="Control" parent="." unique_id=149871107]
 z_index = 102
@@ -948,3 +1128,155 @@ update_interval = 10
 
 [node name="ChainAttackSet" type="Node" parent="." unique_id=835073527]
 script = ExtResource("103_xslwt")
+
+[node name="Help" type="Control" parent="." unique_id=19565106]
+unique_name_in_owner = true
+z_index = 13
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("106_7pqwp")
+metadata/_edit_lock_ = true
+
+[node name="TextTips" type="HBoxContainer" parent="Help" unique_id=1628117641]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -239.0
+offset_top = -50.0
+offset_right = 262.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 120
+alignment = 1
+
+[node name="Tip" type="Label" parent="Help/TextTips" unique_id=1862438662]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "· 提示[L或者LB] ·"
+
+[node name="ReLevel" type="Label" parent="Help/TextTips" unique_id=1485333016]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "· 重新开始[R或者RB] ·"
+
+[node name="BackColor" type="ColorRect" parent="Help" unique_id=935690396]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.007843138, 0.007843138, 0.105882354, 0)
+
+[node name="DialogueBack" type="TextureRect" parent="Help" unique_id=66632605]
+material = SubResource("ShaderMaterial_wvteh")
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -13.0
+offset_top = -248.0
+offset_right = 12.0
+offset_bottom = 115.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("107_35v8r")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Left" type="TextureRect" parent="Help" unique_id=860719054]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -457.83997
+offset_right = 331.84
+offset_bottom = 10.0
+grow_vertical = 0
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("108_snx1y")
+expand_mode = 1
+
+[node name="StepNumber" type="Label" parent="Help/Left" unique_id=940417206]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -137.92
+offset_top = -37.977966
+offset_right = 86.07999
+offset_bottom = 186.02203
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(112, 112)
+theme_override_font_sizes/font_size = 87
+text = "23"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Right" type="TextureRect" parent="Help" unique_id=1829017281]
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -324.8399
+offset_top = -457.83997
+offset_right = 7.0
+offset_bottom = 10.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("108_snx1y")
+expand_mode = 1
+flip_h = true
+
+[node name="LevelTag" type="Label" parent="Help/Right" unique_id=784459571]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 81.839966
+offset_top = 199.96246
+offset_right = -26.0
+offset_bottom = -43.877533
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 71
+text = "Ⅰ"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SideImage" parent="Help" unique_id=1729183773 instance=ExtResource("109_n3uka")]
+layout_mode = 1
+
+[node name="TextContent" parent="Help" unique_id=123131175 instance=ExtResource("110_u2bca")]
+visible = false
+layout_mode = 1
+
+[node name="PauseUi" parent="." unique_id=2126577789 instance=ExtResource("129_q547s")]
+visible = false
+z_index = 10
+layout_mode = 1
+
+[node name="Label" parent="PauseUi/ScaleControl/Selets/PassLevel" parent_id_path=PackedInt32Array(2126577789, 1577593267) index="1" unique_id=1142931001]
+text = "上帝模式"
+
+[editable path="PauseUi"]

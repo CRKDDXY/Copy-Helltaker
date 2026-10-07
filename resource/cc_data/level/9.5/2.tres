@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://b486brs55emsg"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_5oy0v"]
+[ext_resource type="Texture2D" uid="uid://c6duycnlbgsp5" path="res://asset/helltaker/texture/entity/demon/judgement/J_introAnim4.png" id="2_5oy0v"]
+
+[resource]
+script = ExtResource("1_5oy0v")
+side_image = ExtResource("2_5oy0v")
+talker_name = "•  审判, 高级检察官  •"
+content = "在真正的痛苦开始之前有啥遗言没?"
+selete = Array[String](["唯一一件事就是后悔没有早点找你.", "被你惩罚使得所有的罪孽都变得有意义了."])
+metadata/_custom_type_script = "uid://blily6d647468"

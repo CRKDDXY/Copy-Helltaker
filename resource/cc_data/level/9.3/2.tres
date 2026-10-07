@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://ceboau5p3bc6n"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_r4spk"]
+[ext_resource type="Texture2D" uid="uid://bqaw3htf5j1pb" path="res://asset/helltaker/texture/entity/demon/judgement/j_laugh2.png" id="2_r4spk"]
+
+[resource]
+script = ExtResource("1_r4spk")
+side_image = ExtResource("2_r4spk")
+talker_name = "•  审判, 高级检察官  •"
+content = "你的自我, 贪婪, 欲望, 你就是你自己的拷问者."
+metadata/_custom_type_script = "uid://blily6d647468"

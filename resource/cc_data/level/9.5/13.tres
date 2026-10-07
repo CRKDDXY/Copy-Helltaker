@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://bm47orbndsf10"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_d1gbn"]
+[ext_resource type="Texture2D" uid="uid://drvsm6t8knpky" path="res://asset/helltaker/texture/entity/demon/judgement/judg_angry.png" id="2_wm6s2"]
+
+[resource]
+script = ExtResource("1_d1gbn")
+side_image = ExtResource("2_wm6s2")
+talker_name = "•  审判, 高级检察官  •"
+content = "啥？你想让我加入你的后宫？别在这开玩笑了！"
+metadata/_custom_type_script = "uid://blily6d647468"

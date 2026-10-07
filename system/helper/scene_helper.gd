@@ -3,7 +3,7 @@ class_name SceneHelper
 # 跳转辅助
 static func _reto_level(index: int) -> void:
 	# print_stack()
-	if LevelManager.child_level_index > 0:
+	if LevelManager.child_level_index > 0 and index == 9:
 		_reto_level_mini()
 		return
 	match index:
@@ -23,3 +23,6 @@ static func _reto_level_mini() -> void:
 	if LevelManager.level_index == 9:
 		match LevelManager.child_level_index:
 			2: SceneManager.change_scene_async("res://scene/level/l/level9/boss_room/boss_room_1.tscn", true)
+			3: SceneManager.change_scene_async("res://scene/level/l/level9/boss_room/boss_room_2.tscn", true)
+			4: SceneManager.change_scene_async("res://scene/level/l/level9/boss_room/boss_room_3.tscn", true)
+			5: SceneManager.change_scene_async("res://scene/level/l/level9/boss_room/boss_room_4.tscn", true)

@@ -18,6 +18,8 @@ var cost: int = 0: # 本次移动调用的步数
 		if cost != 0: # 添加此信号过后需要控制每次的设置次数
 			LevelBus.confirm_step.emit() # 有效移动时候的信号
 
+var invincible: bool = false # 是否处于上帝模式
+
 func _ready() -> void:
 	
 	LevelManager.hero = self
@@ -118,8 +120,10 @@ func _easy_move(dir: Vector2) -> void:
 		# 左右限位
 		var now_pos: Vector2i = LevelHelper._get_map_loacl(self)
 		if now_pos.x == 11 and dir.x == 1:
+			LevelBus.hit_chain_angle.emit(now_pos, dir)
 			return
 		if now_pos.x == 5 and dir.x == -1:
+			LevelBus.hit_chain_angle.emit(now_pos, dir)
 			return
 	
 	cost = 1

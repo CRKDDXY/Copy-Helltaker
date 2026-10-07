@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://wjc06v8vrsy4"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_h53wr"]
+
+[resource]
+script = ExtResource("1_h53wr")
+talker_name = "•  审判, 高级检察官  •"
+content = "绝望的锁链可是最让人愉快的."
+metadata/_custom_type_script = "uid://blily6d647468"

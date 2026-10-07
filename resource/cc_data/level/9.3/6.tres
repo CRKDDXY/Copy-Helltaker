@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://uah48r0lxxni"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_absde"]
+[ext_resource type="Texture2D" uid="uid://cxny0q4w30hoh" path="res://asset/helltaker/texture/entity/angel/azazel/az_note.png" id="2_absde"]
+
+[resource]
+script = ExtResource("1_absde")
+is_appear = true
+side_image = ExtResource("2_absde")
+talker_name = "•  阿撒兹勒, 好奇天使 •"
+content = "是的, 请继续. 这可是目前唯个A+."
+metadata/_custom_type_script = "uid://blily6d647468"

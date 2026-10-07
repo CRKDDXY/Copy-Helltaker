@@ -26,4 +26,4 @@ class_name CcData extends Resource
 @export var error: bool # 选错了 -> 下一步跳转死亡演绎
 
 # 特殊部分
-@export var spe_bus: LevelBus.SPEBUS = LevelBus.SPEBUS.NONE # 默认为空
+@export var spe_bus: LevelBus.SPEBUS = LevelBus.SPEBUS.NONE # 默认为空 

@@ -33,12 +33,13 @@ func _hero_died() -> void:
 	_is_shaking = true
 
 func _process(_delta: float) -> void:
-	if _is_shaking == false and total_shake_delta <= 0:
+	if total_shake_delta <= 0:
 		return
 	if _is_shaking == false:
 		total_shake_delta -= 1
 		if total_shake_delta <= 0:
 			controlled_node.position = Vector2.ZERO  # 恢复固定位置 - 保证震动结束的时候会归位
+			return
 	# 频率控制
 	_frame_count += 1
 	if _frame_count % update_interval != 0:

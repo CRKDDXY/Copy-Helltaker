@@ -93,7 +93,6 @@ func _next_c(c: CcData) -> void:
 			else:
 				if LevelManager.level_index == 9:
 					_spc_scene_jump()
-					return
 				# 成功部分 -> 这里直接全局状态为最终状态 阻止后续输入直到关卡跳转重置
 				await _end()
 				if state == Answer.SUCCESS and _is_form_demon:
@@ -171,3 +170,5 @@ func _spc_scene_jump() -> void:
 	if LevelManager.level_index == 9:
 		match LevelManager.child_level_index:
 			1: SceneManager.change_scene_async("res://scene/level/l/level9/boss_room/boss_room_1.tscn", true)
+			2: SceneManager.change_scene_async("res://scene/level/l/level9/boss_room/boss_room_2.tscn", true)
+			3: SceneManager.change_scene_async("res://scene/level/l/level9/boss_room/boss_room_3.tscn", true)

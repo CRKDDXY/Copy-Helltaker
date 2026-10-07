@@ -36,6 +36,7 @@ class_name BossRoom extends Control
 
 # 关卡刻度
 @onready var sin_wheel: Sprite2D = $HpAndLevelIndex/SinWheel
+@export var goal_rotation: float # 转盘角度
 
 # 审判小人
 @onready var judgement: AnimatedSprite2D = $judgement
@@ -45,6 +46,9 @@ class_name BossRoom extends Control
 
 # 光链本体组
 @onready var chain_angles: Node2D = $ChainAngleS
+
+# 设置界面
+@onready var pause_set: PauseUi = $PauseUi
 
 @export var back_speed: float = 43.0 # 背景板的移动速度
 @export var chainlink_speed: float = 115.0 # 锁链的移动速度 - 也是地图的移动速度
@@ -71,6 +75,7 @@ var chain_attack_end: bool = false: # 光链条攻击结束
 	set(value):
 		chain_attack_end = value
 		chain_angles.show()
+		$ChainTotalHp.show() # 血条
 		for chain_angle: ChainAngle in chain_angles.get_children():
 			chain_angle._start()
 
@@ -82,6 +87,7 @@ func _ready() -> void:
 	
 	LevelManager._reset_state_normal() # 重置全局状态
 	LevelManager.game_map = $TileMapLayer # 地板索引
+	LevelManager.will_die = false # hero控制标志位重置
 	LevelManager.level_index = 9 # 设置关卡
 	LevelManager.child_level_index = child_level_index # 小关卡索引
 	
@@ -98,13 +104,16 @@ func _ready() -> void:
 	)
 	LevelBus.chain_attack_end.connect(_end) # 攻击结束 平台停止移动
 	
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(1.0, false).timeout
 	_start()
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey:
 		if event.is_action_pressed("ui_regame"):
 			SceneHelper._reto_level(LevelManager.level_index)
+		elif event.is_action_pressed("ui_cancel") and LevelManager._can_open_set():
+			position = Vector2.ZERO # 归位一下放置在晃动状态中打开了设置界面 -> 这里是因为没归类好HUD与视口
+			pause_set.show()
 
 # 启动
 func _start() -> void:
@@ -138,7 +147,7 @@ func _start() -> void:
 	_tween.parallel().tween_property(sin_arm_left, "position", Vector2(253.0, 371.0), 0.1)
 	_tween.parallel().tween_property(sin_arm_right, "position", Vector2(1029.0, 371.0), 0.1)
 	
-	_tween.parallel().tween_property(sin_wheel, "rotation_degrees", -72.0, 0.1) # 关卡标识转动
+	_tween.parallel().tween_property(sin_wheel, "rotation_degrees", goal_rotation, 0.1) # 关卡标识转动
 	
 	# 锁链与地板下垂
 	_tween.parallel().tween_property(road, "position", road.position + Vector2(0, 10), 0.3)
@@ -288,7 +297,7 @@ func _first_calrtop_delete() -> void:
 	var spe_add_calrtop: Array[Caltrop] = []
 	for i in range(5, 12): # 特殊处理 补下面一行的空缺
 		spe_add_calrtop.append(LevelHelper._add_entity_at_map(Vector2i(i, tile_map_y + 6), LevelHelper.CALTROP)) # 下面一排
-	await get_tree().create_timer(0.6).timeout
+	await get_tree().create_timer(0.6, false).timeout
 	for caltrop: Caltrop in spe_add_calrtop:
 		caltrop.type = 3 # 赋予类型
 		caltrop._is_working = false # 设置特定条件

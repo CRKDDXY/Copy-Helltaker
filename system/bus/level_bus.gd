@@ -16,6 +16,7 @@ signal bad_end(tip_content: String) # 选错选项 演绎匕首刺穿心脏的CG
 signal true_end() # 正确结局 -> 举手
 signal true_end_shake() # 复用地刺震动
 signal true_stage_change(value: int) # 动作衔接
+signal chain_all_died() # 全部光链死亡
 
 # 使用步数移动
 signal step_change(cost: int)
@@ -36,7 +37,11 @@ enum SPEBUS{
 	
 	# 9_1 演绎部分
 	DIALOGUE_BACK_APPEAR_9,
-	JUD_PUT_HAND
+	JUD_PUT_HAND,
+	# 场景三
+	CHAIN_ANIMA,
+	JUDG_POSE,
+	END_SUCCESS
 }
 signal server_rating()
 signal lh_appear()
@@ -44,8 +49,14 @@ signal lh_appear()
 # 第九关演绎部分
 signal dialogue_back_appear()
 signal jud_put_hand()
+signal chain_anima()
+signal judg_pose()
+signal end_success()
+
 signal delta_judge(hero_pos: Vector2i) # 间隔帧检测
 signal chain_attack_end() # 锁链攻击结束信号
+signal hit_chain_angle(hero_pos: Vector2i, dir: Vector2i) # 尝试攻击锁链
+signal chain_angle_injured() # 锁链确认受伤
 
 # 彩蛋发现部分
 signal easter_egg_find(type: int)

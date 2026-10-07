@@ -1,0 +1,172 @@
+[gd_scene format=3 uid="uid://dw5twg4efd864"]
+
+[ext_resource type="Texture2D" uid="uid://lcn6isodlgn5" path="res://asset/helltaker/texture/entity/demon/judgement/j_poseAnim (1).png" id="1_gm3v0"]
+[ext_resource type="Script" uid="uid://dwxmmm736stoo" path="res://scene/level/l/level9/boss_room/judg_pose/judg_pose.gd" id="1_r4n0f"]
+[ext_resource type="Texture2D" uid="uid://3yucjm3nes7i" path="res://asset/helltaker/texture/entity/demon/judgement/j_poseAnim (3).png" id="2_r4n0f"]
+[ext_resource type="Texture2D" uid="uid://c7dpr5qkma5m1" path="res://asset/helltaker/texture/entity/demon/judgement/j_poseAnim (4).png" id="3_yf8gy"]
+[ext_resource type="Texture2D" uid="uid://dtci2m3yt2fxv" path="res://asset/helltaker/texture/ui/dialogue_background/dialBG_darkHell.png" id="5_3usrf"]
+[ext_resource type="Texture2D" uid="uid://3r6ffph757ow" path="res://asset/helltaker/texture/ui/dialogue_background/dialBG_litHell.png" id="6_ptgn8"]
+[ext_resource type="Texture2D" uid="uid://dd8qb84qa7unq" path="res://asset/helltaker/texture/ui/dialogue_background/dialogueBG_sinM2.png" id="7_rh00g"]
+[ext_resource type="Texture2D" uid="uid://b6t64p846ar23" path="res://asset/helltaker/texture/ui/dialogue_background/dialogueBG_sin.png" id="8_b35ms"]
+[ext_resource type="Texture2D" uid="uid://ceuxn34kgcicg" path="res://asset/helltaker/texture/entity/demon/judgement/j_flyAnim (1).png" id="9_fcx5d"]
+[ext_resource type="Texture2D" uid="uid://bpsfo606qbctd" path="res://asset/helltaker/texture/entity/demon/judgement/j_flyAnim (2).png" id="10_ohklt"]
+[ext_resource type="Texture2D" uid="uid://c4n8b6tjmuxay" path="res://asset/helltaker/texture/entity/demon/judgement/j_flyAnim (3).png" id="11_gds7d"]
+[ext_resource type="Texture2D" uid="uid://dmdk3gvgj8f7d" path="res://asset/helltaker/texture/entity/demon/judgement/j_flyAnim (4).png" id="12_22667"]
+[ext_resource type="Texture2D" uid="uid://b33e1gi88x0gx" path="res://asset/helltaker/texture/entity/demon/judgement/j_flyAnim (5).png" id="13_tp2qp"]
+[ext_resource type="Texture2D" uid="uid://bf117c53r71jp" path="res://asset/helltaker/texture/pentaGraphic 1.png" id="14_ohklt"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_swgvu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_yf8gy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_r4n0f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_gm3v0")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 20.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rh00g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_tp2qp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_22667")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_gds7d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ohklt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_fcx5d")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 20.0
+}]
+
+[node name="JudgPose" type="Node2D" unique_id=1060107381]
+z_index = 4
+script = ExtResource("1_r4n0f")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=135542721]
+z_index = 2
+sprite_frames = SubResource("SpriteFrames_swgvu")
+metadata/_edit_lock_ = true
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1689351169]
+z_index = 1
+offset_left = -2066.0
+offset_top = -1003.0
+offset_right = 2071.0
+offset_bottom = -205.0
+color = Color(0.007843138, 0.007843138, 0.105882354, 1)
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=390334868]
+visible = false
+z_index = 2
+position = Vector2(0, 56)
+scale = Vector2(1.078, 1.078)
+sprite_frames = SubResource("SpriteFrames_rh00g")
+
+[node name="PentaGraphic1" type="Sprite2D" parent="." unique_id=145527082]
+modulate = Color(1, 1, 1, 0)
+z_index = 1
+position = Vector2(0, -29.00003)
+rotation = -0.13962634
+scale = Vector2(0.3234, 0.3234)
+texture = ExtResource("14_ohklt")
+metadata/_edit_lock_ = true
+
+[node name="PentaGraphic2" type="Sprite2D" parent="." unique_id=132076481]
+modulate = Color(1, 1, 1, 0)
+z_index = 1
+position = Vector2(0, -29)
+rotation = -0.91629785
+scale = Vector2(0.241, 0.241)
+texture = ExtResource("14_ohklt")
+metadata/_edit_lock_ = true
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1079768013]
+z_index = 2
+offset_left = -2066.0
+offset_top = 361.0
+offset_right = 2071.0
+offset_bottom = 1159.0
+color = Color(0.007843138, 0.007843138, 0.105882354, 1)
+metadata/_edit_lock_ = true
+
+[node name="TrueBack" type="TextureRect" parent="." unique_id=785232892]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -625.0001
+offset_top = -698.0
+offset_right = 654.9999
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.589, 1.589)
+pivot_offset = Vector2(640, 360)
+texture = ExtResource("5_3usrf")
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_lock_ = true
+
+[node name="LightBack" type="TextureRect" parent="TrueBack" unique_id=862631007]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_ptgn8")
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_lock_ = true
+
+[node name="BGM2" type="TextureRect" parent="." unique_id=1183634516]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1213.4922
+offset_top = -1154.1255
+offset_right = 1832.3259
+offset_bottom = 493.5055
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.666, 0.666)
+pivot_offset = Vector2(652.5, 181.5)
+texture = ExtResource("7_rh00g")
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_lock_ = true
+
+[node name="Castle2" type="TextureRect" parent="BGM2" unique_id=1128549094]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -208.86261
+offset_top = 852.66724
+offset_right = 1318.6194
+offset_bottom = 1759.9662
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.666, 0.666)
+pivot_offset = Vector2(652.5, 181.5)
+texture = ExtResource("8_b35ms")
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_lock_ = true

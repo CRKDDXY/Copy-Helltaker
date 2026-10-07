@@ -9,6 +9,10 @@
 shader = ExtResource("1_c7roo")
 shader_parameter/white_blend = 1.0
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oc18a"]
+shader = ExtResource("1_c7roo")
+shader_parameter/white_blend = 1.0
+
 [node name="Chain25Angle1" type="Sprite2D" unique_id=1356383166]
 z_index = 5
 material = SubResource("ShaderMaterial_xslwt")
@@ -20,4 +24,5 @@ metadata/_edit_lock_ = true
 
 [node name="Broken" type="Sprite2D" parent="." unique_id=1391329767]
 visible = false
+material = SubResource("ShaderMaterial_oc18a")
 texture = ExtResource("3_8k2gp")

@@ -1,9 +1,9 @@
-class_name ChainAttackSet extends Node
+extends ChainAttackSet
 
 var boss_room: BossRoom = null
 
 func _start(room_node: Node) -> void:
-	await get_tree().create_timer(1.5).timeout
+	await get_tree().create_timer(1.5, false).timeout
 	boss_room = room_node # 获取索引 -> 横向链条的实时取值
 	
 	# 开始
@@ -56,4 +56,4 @@ func _vertical(ver: int) -> Vector2i:
 
 # 一般延迟
 func _pause() -> void:
-	await get_tree().create_timer(0.6).timeout
+	await get_tree().create_timer(0.6, false).timeout

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://bmoe4rqcr0hs6"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_rljpr"]
+[ext_resource type="Texture2D" uid="uid://c6duycnlbgsp5" path="res://asset/helltaker/texture/entity/demon/judgement/J_introAnim4.png" id="2_w4yr0"]
+
+[resource]
+script = ExtResource("1_rljpr")
+side_image = ExtResource("2_w4yr0")
+talker_name = "•  审判, 高级检察官 •"
+content = "没错! 为你的所作所为后悔吧!"
+selete = Array[String](["我喜欢你的发型.", "那件衣服好好看哦! 满分满分!"])
+metadata/_custom_type_script = "uid://blily6d647468"

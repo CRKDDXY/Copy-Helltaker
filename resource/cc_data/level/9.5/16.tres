@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://b8o2b1gagwp6l"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_b6cxn"]
+[ext_resource type="Texture2D" uid="uid://dt17wcdacx2cb" path="res://asset/helltaker/texture/entity/demon/judgement/judg_shock.png" id="2_b6cxn"]
+
+[resource]
+script = ExtResource("1_b6cxn")
+side_image = ExtResource("2_b6cxn")
+talker_name = "•  审判, 高级检察官  •"
+content = "等下, 你认真的?"
+spe_bus = 9
+metadata/_custom_type_script = "uid://blily6d647468"

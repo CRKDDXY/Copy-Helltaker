@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dbqwi4ybf8x0x"]
+
+[ext_resource type="PackedScene" uid="uid://iudtc0dasr11" path="res://scene/level/l/level9/boss_room/boss_room_1.tscn" id="1_iqmpr"]
+[ext_resource type="Script" uid="uid://b1q4quq5yjwub" path="res://scene/level/l/level9/boss_room/chain_attack_set_2.gd" id="2_0vjpw"]
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="2_oowu0"]
+[ext_resource type="Resource" uid="uid://dsu53ojdaq1vk" path="res://resource/cc_data/level/9.3/1.tres" id="3_5qqiq"]
+[ext_resource type="Resource" uid="uid://ceboau5p3bc6n" path="res://resource/cc_data/level/9.3/2.tres" id="4_iqki7"]
+[ext_resource type="Resource" uid="uid://b7e08547e673a" path="res://resource/cc_data/level/9.3/3.tres" id="5_vk81a"]
+[ext_resource type="Resource" uid="uid://gnebduju648w" path="res://resource/cc_data/level/9.3/4.tres" id="6_boqkh"]
+[ext_resource type="Resource" uid="uid://1rnrmyvguuov" path="res://resource/cc_data/level/9.3/5.tres" id="7_xgvnv"]
+[ext_resource type="Resource" uid="uid://uah48r0lxxni" path="res://resource/cc_data/level/9.3/6.tres" id="8_k871c"]
+[ext_resource type="Resource" uid="uid://y15quvuttnsn" path="res://resource/cc_data/level/9.3/7.tres" id="9_jjaue"]
+
+[node name="BossRoom2" unique_id=435714024 instance=ExtResource("1_iqmpr")]
+goal_rotation = -144.0
+child_level_index = 3
+
+[node name="ChainTotalHp" parent="." index="3" unique_id=323890438]
+end_ccs = Array[ExtResource("2_oowu0")]([ExtResource("3_5qqiq"), ExtResource("4_iqki7"), ExtResource("5_vk81a"), ExtResource("6_boqkh"), ExtResource("7_xgvnv"), ExtResource("8_k871c"), ExtResource("9_jjaue")])
+
+[node name="Label" parent="ChainTotalHp" index="0" unique_id=1488068590]
+text = "[font_size=25]Ⅱ.[font_size=40]贪婪的锁链"
+
+[node name="SinWheel" parent="HpAndLevelIndex" parent_id_path=PackedInt32Array(286283442) index="5" unique_id=439702074]
+rotation = -1.2566371
+
+[node name="Chain25Angle1" parent="ChainAngleS" parent_id_path=PackedInt32Array(218005195) index="0" unique_id=1356383166]
+position = Vector2(218.605, 280)
+_slef_tile_local_pos = Vector2i(4, 37)
+
+[node name="Chain25Angle3" parent="ChainAngleS" parent_id_path=PackedInt32Array(218005195) index="1" unique_id=497826462]
+position = Vector2(1060.515, 10)
+_slef_tile_local_pos = Vector2i(12, 33)
+
+[node name="ChainAttackSet" parent="." index="19" unique_id=835073527]
+script = ExtResource("2_0vjpw")
+
+[editable path="PauseUi"]

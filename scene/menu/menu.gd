@@ -40,7 +40,7 @@ func _ready() -> void:
 			preload("res://resource/cc_data/menu/return_from_level/pp.tres")
 		]
 		_normal_talk()
-		await get_tree().create_timer(0.3).timeout
+		await get_tree().create_timer(0.3, false).timeout
 		_normal_talk()
 	CcBus.anima_tip_show.emit()
 

@@ -53,7 +53,7 @@ func _spawn_stars() -> void:
 		l_tween.parallel().tween_property(l, "position", Vector2.ZERO, 0.3)
 		l_tween.parallel().tween_property(l, "scale", Vector2.ONE * 1.3, 0.15).set_delay(0.15) # 最后还要缩小
 		l_tween.parallel().tween_callback(func(): l.queue_free()).set_delay(0.28) # 移动到位置后清除本体
-		await get_tree().create_timer(randf_range(0.01, 0.015)).timeout # 添加一个极短的时间差营造出星星远远不断而不是同时向中心移动
+		await get_tree().create_timer(randf_range(0.01, 0.015), false).timeout # 添加一个极短的时间差营造出星星远远不断而不是同时向中心移动
 
 # 逐渐变白
 func _gradually_white(value: float) -> void:
@@ -112,10 +112,10 @@ func _spawn_loves_and_starts() -> void:
 			t_tween.parallel().tween_callback(func(): LevelBus.true_stage_change.emit(2)).set_delay(0.4) # 延迟插手
 		
 		t_tween.tween_callback(func(): t.queue_free()) # 回调中释放
-		await get_tree().create_timer(0.005).timeout # 添加一个极短的时间差营造出星星远远不断而不是同时向中心移动
+		await get_tree().create_timer(0.005, false).timeout # 添加一个极短的时间差营造出星星远远不断而不是同时向中心移动
 	
 	# 最后保持大笑
-	await get_tree().create_timer(1.4).timeout
+	await get_tree().create_timer(1.4, false).timeout
 	LevelBus.true_stage_change.emit(3)
-	await get_tree().create_timer(0.6).timeout
+	await get_tree().create_timer(0.6, false).timeout
 	SceneHelper._reto_level(LevelManager.level_index + 1)

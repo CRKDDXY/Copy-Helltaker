@@ -1,0 +1,203 @@
+[gd_scene format=3 uid="uid://bmn38aygxc3d"]
+
+[ext_resource type="Script" uid="uid://3wbmoodg31ga" path="res://scene/level/l/level9/boss_room/success/success.gd" id="1_e6rgf"]
+[ext_resource type="Texture2D" uid="uid://ds25ojkfvtb84" path="res://asset/helltaker/texture/success0009.png" id="9_6h31s"]
+[ext_resource type="Texture2D" uid="uid://djnd1acmxf1k2" path="res://asset/helltaker/texture/entity/demon/xiao_di/mainUIexport_oUI_idle0001.png" id="9_380x6"]
+[ext_resource type="Texture2D" uid="uid://dimvcraqbh2xg" path="res://asset/helltaker/texture/entity/demon/xiao_di/mainUIexport_oUI_idle0002.png" id="10_4r0x6"]
+[ext_resource type="Texture2D" uid="uid://bj55n2n2mbr8b" path="res://asset/helltaker/texture/success0010.png" id="10_eieu0"]
+[ext_resource type="Shader" uid="uid://brqr6hwvjvi4l" path="res://script/shader/white.gdshader" id="10_w7ure"]
+[ext_resource type="Texture2D" uid="uid://bs4kxeac6t1sa" path="res://asset/helltaker/texture/success0011.png" id="11_0p3wi"]
+[ext_resource type="Texture2D" uid="uid://bvb7ktadle35i" path="res://asset/helltaker/texture/entity/demon/xiao_di/mainUIexport_oUI_idle0003.png" id="11_e6rgf"]
+[ext_resource type="Texture2D" uid="uid://b63f8ro8pxsrv" path="res://asset/helltaker/texture/success0012.png" id="12_fowf3"]
+[ext_resource type="Texture2D" uid="uid://dlrahjumi5agg" path="res://asset/helltaker/texture/entity/demon/xiao_di/mainUIexport_oUI_idle0004.png" id="12_w7ure"]
+[ext_resource type="Texture2D" uid="uid://c710afrrx63f2" path="res://asset/helltaker/texture/success0013.png" id="13_avxhy"]
+[ext_resource type="Texture2D" uid="uid://cdsc8480gs27r" path="res://asset/helltaker/texture/entity/demon/xiao_di/mainUIexport_oUI_idle0005.png" id="13_uqi5w"]
+[ext_resource type="Texture2D" uid="uid://bkswqp722xdfq" path="res://asset/helltaker/texture/success0014.png" id="14_cg4qr"]
+[ext_resource type="Texture2D" uid="uid://ckm85xmn0iqxv" path="res://asset/helltaker/texture/entity/demon/xiao_di/mainUIexport_oUI_idle0006.png" id="14_otkrg"]
+[ext_resource type="Texture2D" uid="uid://jitlss1t8gxv" path="res://asset/helltaker/texture/entity/demon/xiao_di/mainUIexport_oUI_idle0007.png" id="15_dhu7h"]
+[ext_resource type="Texture2D" uid="uid://c0rjtleu1hm4a" path="res://asset/helltaker/texture/success0015.png" id="15_f1qgr"]
+[ext_resource type="Texture2D" uid="uid://bt34nn6wmfuj3" path="res://asset/helltaker/texture/success0016.png" id="16_mvqbp"]
+[ext_resource type="Texture2D" uid="uid://d6xmghkilgpj" path="res://asset/helltaker/texture/entity/demon/xiao_di/mainUIexport_oUI_idle0008.png" id="16_tyb2w"]
+[ext_resource type="Texture2D" uid="uid://55vj6ufb2gqh" path="res://asset/helltaker/texture/entity/demon/xiao_di/mainUIexport_oUI_start0001.png" id="17_a5lb8"]
+[ext_resource type="Texture2D" uid="uid://ccix5a8ghs6nv" path="res://asset/helltaker/texture/entity/demon/xiao_di/mainUIexport_oUI_start0002.png" id="18_4awdw"]
+[ext_resource type="Texture2D" uid="uid://cdm1tnarlpr67" path="res://asset/helltaker/texture/entity/demon/xiao_di/mainUIexport_oUI_start0003.png" id="19_iyyky"]
+[ext_resource type="Texture2D" uid="uid://bxuee1sk8nmmy" path="res://asset/helltaker/texture/entity/demon/xiao_di/mainUIexport_oUI_start0004.png" id="20_p4tgp"]
+[ext_resource type="Texture2D" uid="uid://bn3eogj0axwla" path="res://asset/helltaker/texture/entity/demon/xiao_di/mainUIexport_oUI_start0005.png" id="21_cy7qh"]
+[ext_resource type="Texture2D" uid="uid://cvsciywy4jojx" path="res://asset/helltaker/texture/entity/demon/xiao_di/mainUIexport_oUI_start0006.png" id="22_qghvk"]
+[ext_resource type="Texture2D" uid="uid://c7y4fp2c124hj" path="res://asset/helltaker/texture/entity/demon/xiao_di/mainUIexport_oUI_start0007.png" id="23_agc5k"]
+[ext_resource type="Texture2D" uid="uid://d1vqkue0q2e7d" path="res://asset/helltaker/texture/entity/demon/xiao_di/mainUIexport_oUI_start0008.png" id="24_xfo2n"]
+[ext_resource type="Texture2D" uid="uid://cuyl10kgth7xq" path="res://asset/helltaker/texture/entity/demon/xiao_di/mainUIexport_oUI_start0009.png" id="25_o5d7k"]
+[ext_resource type="Texture2D" uid="uid://b3wdg1obqiixv" path="res://asset/helltaker/texture/entity/demon/xiao_di/mainUIexport_oUI_start0010.png" id="26_8pslg"]
+[ext_resource type="Texture2D" uid="uid://dyptiawjr8xby" path="res://asset/helltaker/texture/entity/demon/xiao_di/mainUIexport_oUI_start0011.png" id="27_t10ua"]
+[ext_resource type="Texture2D" uid="uid://c07wl15urvb7q" path="res://asset/helltaker/texture/entity/demon/xiao_di/mainUIexport_oUI_start0012.png" id="28_5n0j4"]
+[ext_resource type="Texture2D" uid="uid://l5y631wupih7" path="res://asset/helltaker/texture/entity/demon/xiao_di/mainUIexport_oUI_start0013.png" id="29_7cg4r"]
+[ext_resource type="Texture2D" uid="uid://cakqh3kff3u3r" path="res://asset/helltaker/texture/entity/demon/xiao_di/mainUIexport_oUI_start0014.png" id="30_7pp7a"]
+[ext_resource type="Texture2D" uid="uid://bdify6uc1nmoj" path="res://asset/helltaker/texture/entity/demon/xiao_di/mainUIexport_oUI_start0015.png" id="31_lh5dy"]
+[ext_resource type="Texture2D" uid="uid://dcte0vif6coad" path="res://asset/helltaker/texture/entity/demon/xiao_di/mainUIexport_oUI_start0016.png" id="32_jogqe"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_swgvu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_6h31s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_eieu0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_0p3wi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_fowf3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_avxhy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_cg4qr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_f1qgr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_mvqbp")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 20.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_swgvu"]
+shader = ExtResource("10_w7ure")
+shader_parameter/white_blend = 1.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tvk1c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_a5lb8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_4awdw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_iyyky")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_p4tgp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_cy7qh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_qghvk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_agc5k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_xfo2n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_o5d7k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_8pslg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_t10ua")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_5n0j4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_7cg4r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_7pp7a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_lh5dy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_jogqe")
+}],
+"loop": 0,
+"name": &"Appear",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_380x6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_4r0x6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_e6rgf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_w7ure")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_uqi5w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_otkrg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_dhu7h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_tyb2w")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 15.0
+}]
+
+[node name="Success" type="Control" unique_id=1958867913]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_e6rgf")
+
+[node name="Fonts" type="Control" parent="." unique_id=269956903]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -74.0
+offset_bottom = -74.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.66, 0.66)
+
+[node name="SuccessAnima" type="AnimatedSprite2D" parent="Fonts" unique_id=1990379018]
+sprite_frames = SubResource("SpriteFrames_swgvu")
+frame = 7
+frame_progress = 1.0
+
+[node name="XDL" type="AnimatedSprite2D" parent="." unique_id=395047087]
+material = SubResource("ShaderMaterial_swgvu")
+position = Vector2(214.00002, 537.0001)
+scale = Vector2(0.667, 0.667)
+sprite_frames = SubResource("SpriteFrames_tvk1c")
+animation = &"Idle"
+frame = 2
+
+[node name="XDR" type="AnimatedSprite2D" parent="." unique_id=1684506146]
+material = SubResource("ShaderMaterial_swgvu")
+position = Vector2(1064, 535.00006)
+scale = Vector2(0.677, 0.677)
+sprite_frames = SubResource("SpriteFrames_tvk1c")
+animation = &"Idle"
+frame = 2
+frame_progress = 0.8636862
+flip_h = true

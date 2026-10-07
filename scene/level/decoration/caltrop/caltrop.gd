@@ -13,6 +13,7 @@ func _ready() -> void:
 
 # 帧检测 判定玩家某帧是否在地刺上
 func _delta_judge(hero_pos: Vector2i) -> void:
+	# print(hero_pos)
 	if _is_working and LevelHelper._get_map_loacl(self) == hero_pos:
 		LevelBus.hero_died_no_pos.emit()
 
@@ -27,7 +28,7 @@ func _set_type(t: int) -> void:
 	elif type == 3: # 第九关特用
 		_anima_change()
 		_is_working = false
-		await get_tree().create_timer(1).timeout # 地刺存在时间是固定的
+		await get_tree().create_timer(1, false).timeout # 地刺存在时间是固定的
 		_type_3_change() # -> _anima_frame_changed()
 
 # 玩家移动 -> 推箱子关卡随行动当帧变化

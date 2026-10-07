@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://c8ljn6x5q0df0"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_lh0ta"]
+[ext_resource type="Texture2D" uid="uid://d2rb5wlgw7tba" path="res://asset/helltaker/texture/entity/demon/judgement/j_bindAnim (1).png" id="2_lh0ta"]
+
+[resource]
+script = ExtResource("1_lh0ta")
+side_image = ExtResource("2_lh0ta")
+talker_name = "•  审判, 高级检察官  •"
+content = "你应该知道的... 希望通往的是失望, 失望通往的是绝望."
+spe_bus = 7
+metadata/_custom_type_script = "uid://blily6d647468"

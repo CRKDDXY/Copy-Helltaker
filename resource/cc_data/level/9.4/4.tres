@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://dctau4v4c0pgy"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_q6s8a"]
+[ext_resource type="Texture2D" uid="uid://c6lnndc0gtton" path="res://asset/helltaker/texture/entity/demon/zdrada/z_idle.png" id="2_q6s8a"]
+
+[resource]
+script = ExtResource("1_q6s8a")
+is_appear = true
+side_image = ExtResource("2_q6s8a")
+talker_name = "•  扎达拉达, 碧池恶魔  •"
+content = "你绝对是被诅咒了, 玛琳卡, 你找到了一个书呆子.
+而且他已经完蛋了."
+metadata/_custom_type_script = "uid://blily6d647468"

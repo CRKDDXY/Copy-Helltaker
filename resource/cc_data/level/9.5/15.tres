@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://c018uqjyl3snv"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_52imd"]
+[ext_resource type="Texture2D" uid="uid://drvsm6t8knpky" path="res://asset/helltaker/texture/entity/demon/judgement/judg_angry.png" id="2_veh20"]
+
+[resource]
+script = ExtResource("1_52imd")
+side_image = ExtResource("2_veh20")
+talker_name = "•  审判, 高级检察官  •"
+content = "你想和一个痛苦的化身住在一个屋里,
+就算我随时都想杀了你?"
+selete = Array[String](["不需要别的了, 就这样吧.", "相信我, 我的后宫已经够糟的了."])
+metadata/_custom_type_script = "uid://blily6d647468"

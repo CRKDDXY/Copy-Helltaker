@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://cenxb7sq520ss"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_2vfv3"]
+[ext_resource type="Texture2D" uid="uid://c7dpr5qkma5m1" path="res://asset/helltaker/texture/entity/demon/judgement/j_poseAnim (4).png" id="2_2vfv3"]
+
+[resource]
+script = ExtResource("1_2vfv3")
+side_image = ExtResource("2_2vfv3")
+talker_name = "•  审判, 高级检察官 •"
+content = "是这样吗? 那样的话, 谢谢你! 我应该要这么说?"
+metadata/_custom_type_script = "uid://blily6d647468"

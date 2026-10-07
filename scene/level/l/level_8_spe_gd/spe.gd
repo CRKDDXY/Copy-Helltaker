@@ -17,22 +17,22 @@ func _ready() -> void:
 
 func _lh_appear() -> void:
 	LevelManager.spe_playing = true
-	await get_tree().create_timer(0.45).timeout
+	await get_tree().create_timer(0.45, false).timeout
 	SideImageBus.side_image_hide.emit()
 	show()
 	anima_main.play("default")
 	await anima_main.animation_finished
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.3, false).timeout
 	_tween = TweenHelper.reset(self, _tween)
 	_tween.tween_method(_xiaodi_appear.bind(_le), _le.position + Vector2(100, 0), _le.position, 0.2).set_ease(Tween.EASE_OUT)
 	_tween.parallel().tween_property(_le, "modulate:a", 1.0, 0.2).set_ease(Tween.EASE_OUT)
 	_tween.parallel().tween_method(_xiaodi_appear.bind(_ri), _ri.position + Vector2(100, 0), _ri.position, 0.2).set_delay(0.15).set_ease(Tween.EASE_OUT)
 	_tween.parallel().tween_property(_ri, "modulate:a", 1.0, 0.2).set_delay(0.15).set_ease(Tween.EASE_OUT)
 	await _tween.finished
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.3, false).timeout
 	anima_face.play("default")
 	await anima_face.animation_finished
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(1.0, false).timeout
 	anima_main.hide() # 动画这边隐藏 让立绘回归side节点控制
 	CcBus.help_next_c.emit(FIRST_TALK)
 	# 附加后续的第一个选项

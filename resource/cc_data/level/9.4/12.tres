@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://fwh1se4gw22r"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_yortd"]
+
+[resource]
+script = ExtResource("1_yortd")
+talker_name = "•  审判, 高级检察官 •"
+content = "让我们继续惩罚!"
+spe_bus = 8
+metadata/_custom_type_script = "uid://blily6d647468"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://de3kiali03alg"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_fj143"]
+[ext_resource type="Texture2D" uid="uid://c6duycnlbgsp5" path="res://asset/helltaker/texture/entity/demon/judgement/J_introAnim4.png" id="2_2tct1"]
+
+[resource]
+script = ExtResource("1_fj143")
+side_image = ExtResource("2_2tct1")
+talker_name = "•  审判, 高级检察官 •"
+content = "谎话!! 它们不会把你从你的命运中拉出来的!"
+metadata/_custom_type_script = "uid://blily6d647468"

@@ -52,6 +52,7 @@
 [ext_resource type="Texture2D" uid="uid://bnbnqfw14eh7i" path="res://asset/helltaker/texture/entity/hero/idle/hero0050.png" id="25_54n6h"]
 [ext_resource type="Texture2D" uid="uid://7ptcv1echplq" path="res://asset/helltaker/texture/entity/hero/idle/hero0051.png" id="26_xtlp2"]
 [ext_resource type="Texture2D" uid="uid://23x4anf6jbk4" path="res://asset/helltaker/texture/entity/hero/idle/hero0052.png" id="27_lvm5k"]
+[ext_resource type="Script" uid="uid://dqegov71t567p" path="res://scene/entity/hero/particle_loves.gd" id="53_po272"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_swgvu"]
 animations = [{
@@ -291,3 +292,7 @@ sprite_frames = SubResource("SpriteFrames_swgvu")
 animation = &"idle"
 autoplay = "idle"
 frame_progress = 0.7133512
+
+[node name="ParticleLovesControl" type="Node2D" parent="." unique_id=1257846947]
+position = Vector2(50, 55)
+script = ExtResource("53_po272")

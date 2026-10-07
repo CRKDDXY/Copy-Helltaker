@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://cyq3nkssekrc3"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_cwb1w"]
+[ext_resource type="Texture2D" uid="uid://dt17wcdacx2cb" path="res://asset/helltaker/texture/entity/demon/judgement/judg_shock.png" id="2_llovd"]
+
+[resource]
+script = ExtResource("1_cwb1w")
+side_image = ExtResource("2_llovd")
+success_anima = true
+talker_name = "•  审判, 高级检察官  •"
+content = "考虑到我们都已经脱离了常规, 我觉得我可以试试."
+success = true
+metadata/_custom_type_script = "uid://blily6d647468"

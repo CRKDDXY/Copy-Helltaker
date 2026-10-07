@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://b0wkbl1tvih3x"]
+
+[ext_resource type="PackedScene" uid="uid://iudtc0dasr11" path="res://scene/level/l/level9/boss_room/boss_room_1.tscn" id="1_myfph"]
+[ext_resource type="Script" uid="uid://cwmjq3x0btnsv" path="res://scene/level/l/level9/boss_room/chain_attack_set_3.gd" id="2_7ltfr"]
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="2_ueusx"]
+[ext_resource type="Resource" uid="uid://ccabbl22vg38i" path="res://resource/cc_data/level/9.4/1.tres" id="3_awpb7"]
+[ext_resource type="Resource" uid="uid://c8ljn6x5q0df0" path="res://resource/cc_data/level/9.4/2.tres" id="4_ikw2r"]
+[ext_resource type="PackedScene" uid="uid://bctk5nq3yexah" path="res://scene/level/l/level9/boss_room/bind_anim/bind_anim.tscn" id="4_ueusx"]
+[ext_resource type="Resource" uid="uid://wjc06v8vrsy4" path="res://resource/cc_data/level/9.4/3.tres" id="5_y4k6h"]
+[ext_resource type="Resource" uid="uid://dctau4v4c0pgy" path="res://resource/cc_data/level/9.4/4.tres" id="6_3nqqq"]
+[ext_resource type="Resource" uid="uid://d16k3stndbuhr" path="res://resource/cc_data/level/9.4/5.tres" id="7_ib41y"]
+[ext_resource type="Resource" uid="uid://cwmy6hudjsln" path="res://resource/cc_data/level/9.4/6.tres" id="8_2lec5"]
+[ext_resource type="Resource" uid="uid://bvlv1pcgc1csa" path="res://resource/cc_data/level/9.4/7.tres" id="9_sfqyb"]
+[ext_resource type="Resource" uid="uid://bmoe4rqcr0hs6" path="res://resource/cc_data/level/9.4/8.tres" id="10_erhj3"]
+[ext_resource type="Resource" uid="uid://de3kiali03alg" path="res://resource/cc_data/level/9.4/9.tres" id="11_u64jt"]
+[ext_resource type="Resource" uid="uid://dirokqye05287" path="res://resource/cc_data/level/9.4/10.tres" id="12_35wni"]
+[ext_resource type="Resource" uid="uid://cenxb7sq520ss" path="res://resource/cc_data/level/9.4/11.tres" id="13_8d4ta"]
+[ext_resource type="Resource" uid="uid://fwh1se4gw22r" path="res://resource/cc_data/level/9.4/12.tres" id="14_sfqyb"]
+[ext_resource type="Resource" uid="uid://de5buu8xhvhcx" path="res://resource/cc_data/level/9.4/13.tres" id="15_erhj3"]
+[ext_resource type="PackedScene" uid="uid://dw5twg4efd864" path="res://scene/level/l/level9/boss_room/judg_pose/judg_pose.tscn" id="16_2lec5"]
+
+[node name="BossRoom3" unique_id=435714024 instance=ExtResource("1_myfph")]
+goal_rotation = -216.0
+child_level_index = 4
+
+[node name="ChainTotalHp" parent="." index="3" unique_id=323890438]
+end_ccs = Array[ExtResource("2_ueusx")]([ExtResource("3_awpb7"), ExtResource("4_ikw2r"), ExtResource("5_y4k6h"), ExtResource("6_3nqqq"), ExtResource("7_ib41y"), ExtResource("8_2lec5"), ExtResource("9_sfqyb"), ExtResource("10_erhj3"), ExtResource("11_u64jt"), ExtResource("12_35wni"), ExtResource("13_8d4ta"), ExtResource("14_sfqyb"), ExtResource("15_erhj3")])
+
+[node name="Label" parent="ChainTotalHp" index="0" unique_id=1488068590]
+text = "[font_size=25]Ⅲ.[font_size=40]淫欲的锁链"
+
+[node name="SinWheel" parent="HpAndLevelIndex" parent_id_path=PackedInt32Array(286283442) index="5" unique_id=439702074]
+rotation = -2.5132742
+
+[node name="Chain25Angle1" parent="ChainAngleS" parent_id_path=PackedInt32Array(218005195) index="0" unique_id=1356383166]
+position = Vector2(218.605, 0)
+
+[node name="Chain25Angle3" parent="ChainAngleS" parent_id_path=PackedInt32Array(218005195) index="1" unique_id=497826462]
+position = Vector2(1060.515, 270)
+_slef_tile_local_pos = Vector2i(12, 39)
+
+[node name="ChainAttackSet" parent="." index="19" unique_id=835073527]
+script = ExtResource("2_7ltfr")
+
+[node name="Name" parent="Help/TextContent/VBoxContainer" parent_id_path=PackedInt32Array(123131175, 1581837155) index="0" unique_id=85836143]
+z_index = 7
+
+[node name="TalkContent" parent="Help/TextContent/VBoxContainer" parent_id_path=PackedInt32Array(123131175, 1581837155) index="1" unique_id=713469494]
+z_index = 7
+
+[node name="JBindAnim" parent="Help" parent_id_path=PackedInt32Array(19565106) index="7" unique_id=1229972745 instance=ExtResource("4_ueusx")]
+visible = false
+position = Vector2(640, 247.00002)
+scale = Vector2(0.659, 0.659)
+
+[node name="JudgPose" parent="Help" parent_id_path=PackedInt32Array(19565106) index="8" unique_id=1060107381 instance=ExtResource("16_2lec5")]
+visible = false
+position = Vector2(640, 247)
+scale = Vector2(0.659, 0.659)
+
+[editable path="Help/TextContent"]
+[editable path="PauseUi"]

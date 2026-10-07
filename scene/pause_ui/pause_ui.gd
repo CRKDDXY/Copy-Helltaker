@@ -10,7 +10,6 @@ class_name PauseUi extends Control
 @onready var egg2: TextureRect = $ScaleControl/Egg2
 @onready var egg3: TextureRect = $ScaleControl/Egg3
 
-var _tween: Tween
 var index: int = 0
 
 var music_index: int = 2 # 音乐
@@ -66,6 +65,7 @@ func _set_easter_egg_texture(type: int) -> void:
 
 # 找下一个正确的选项位置
 # 在对话状态下不能选中 1 - 跳过本关
+# 已经处于上帝模式中 该选项也不可选 不能重新设置
 func _look_for_next_selete(dir: int) -> int:
 	index += dir
 	
@@ -75,10 +75,13 @@ func _look_for_next_selete(dir: int) -> int:
 	elif index > seletes.get_child_count() - 1:
 		index = 0
 	
+	# 布可选中部分
 	if seletes.get_child(index) is HBoxContainer:
 		if LevelManager.past_state == LevelManager.GAME_STATE.DIALOGUE and index == 1:
 			return _look_for_next_selete(dir)
 		elif LevelManager.level_index == 8 and index == 1: # 第八关只能走过去 特殊设置
+			return _look_for_next_selete(dir)
+		elif LevelManager.level_index == 9 and LevelManager.child_level_index != 0 and LevelManager.hero.invincible and index == 1:
 			return _look_for_next_selete(dir)
 		return index
 	else:
@@ -94,14 +97,10 @@ func _change(dir: int, reset: bool = false) -> void:
 		new_selete = _selete(0)
 	else:
 		new_selete = _selete(_look_for_next_selete(dir)) # 选中新的 -> 方法内会修改 index 所以先调用原本的index方法为先
-	_tween = TweenHelper.reset(self, _tween)
-	# 这里很快 但并不是直接设置为目标值 大概有一两帧收扩的样子 所以还是用补间去实现
-	_tween.tween_method(_change_separation.bind(old_selete), _get_selete_sep(old_index), _get_un_selete_sep(old_index), 0.01)
-	_tween.parallel().tween_method(_change_separation.bind(new_selete), _get_un_selete_sep(index), _get_selete_sep(index), 0.01)
-
-# 修改间距
-func _change_separation(sep: int, selete: HBoxContainer) -> void:
-	selete.add_theme_constant_override("separation", sep)
+	
+	# 改为直接设置
+	old_selete.add_theme_constant_override("separation", _get_un_selete_sep(old_index))
+	new_selete.add_theme_constant_override("separation", _get_selete_sep(index))
 
 # 选中
 func _selete(new_index: int) -> HBoxContainer:
@@ -177,6 +176,11 @@ func _ui_accept() -> void:
 	match index:
 		0: hide()
 		1: 
+			# 开启上帝模式
+			if LevelManager.level_index == 9 and LevelManager.child_level_index != 0:
+				LevelManager.hero.invincible = true
+				hide()
+				return
 			hide()
 			LevelBus.level_pass.emit() # 跳过本关
 		6: 

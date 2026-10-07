@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://dirokqye05287"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_art88"]
+[ext_resource type="Texture2D" uid="uid://c6duycnlbgsp5" path="res://asset/helltaker/texture/entity/demon/judgement/J_introAnim4.png" id="2_4wxoh"]
+
+[resource]
+script = ExtResource("1_art88")
+side_image = ExtResource("2_4wxoh")
+talker_name = "•  审判, 高级检察官 •"
+content = "谎话!! 它们不会把你从你的命运中拉出来的!"
+selete = Array[String](["我知道. 所以我说的全是真话.", "这爪子也挺好看!"])
+metadata/_custom_type_script = "uid://blily6d647468"
