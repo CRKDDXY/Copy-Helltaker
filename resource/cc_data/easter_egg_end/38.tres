@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://c3neeyow63df7"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_uc2tk"]
+
+[resource]
+script = ExtResource("1_uc2tk")
+content = "也许你就是那个地狱把妹王?
+你只是忘了你呆在深渊的那段时间."
+metadata/_custom_type_script = "uid://blily6d647468"

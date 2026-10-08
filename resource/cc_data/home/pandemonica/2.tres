@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://51j6285eplbi"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_eqg5j"]
+[ext_resource type="Texture2D" uid="uid://d103hwdcqe7id" path="res://asset/helltaker/texture/entity/demon/pandemonica/pand_cup.png" id="2_eqg5j"]
+
+[resource]
+script = ExtResource("1_eqg5j")
+is_appear = true
+side_image = ExtResource("2_eqg5j")
+talker_name = "•  潘德莫妮卡, 疲倦恶魔 •"
+content = "..."
+metadata/_custom_type_script = "uid://blily6d647468"

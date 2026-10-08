@@ -12,7 +12,8 @@ func _processor(cg_image: Texture, cg_back: bool) -> void:
 	if cg_image != null:
 		_appear(cg_image, cg_back) # 显示
 	else:
-		hide()
+		# hide()
+		pass
 
 # cg出现
 func _appear(cg_image: Texture, cg_back: bool) -> void:

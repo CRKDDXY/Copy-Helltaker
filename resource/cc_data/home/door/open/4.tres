@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://bjsxxhbky1hnm"]
+
+[ext_resource type="Texture2D" uid="uid://ceuqanibmavk8" path="res://asset/helltaker/texture/cg/cutscene_0008_Group-5.png" id="1_hnq5h"]
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_wjcwu"]
+
+[resource]
+script = ExtResource("1_wjcwu")
+cg_image = ExtResource("1_hnq5h")
+cg_back = true
+hide_back = true
+content = "这就是 \"地狱把妹王\"的故事."
+metadata/_custom_type_script = "uid://blily6d647468"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://2xcwrfohlbq1"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_yr3dq"]
+[ext_resource type="Texture2D" uid="uid://dulwtnj2qqwx4" path="res://asset/helltaker/texture/entity/demon/malina/mal_phone.png" id="2_yr3dq"]
+
+[resource]
+script = ExtResource("1_yr3dq")
+is_appear = true
+side_image = ExtResource("2_yr3dq")
+talker_name = "•  玛丽娜, 毒舌恶魔 •"
+content = "你知道找到一个我们可以玩的新回合制策略游戏有多难吗?"
+metadata/_custom_type_script = "uid://blily6d647468"

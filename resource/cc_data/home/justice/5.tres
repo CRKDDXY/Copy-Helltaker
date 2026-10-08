@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://hyabfm57vc6p"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_g78bc"]
+[ext_resource type="Texture2D" uid="uid://nmqwxsoulmit" path="res://asset/helltaker/texture/man_pc.png" id="2_g78bc"]
+
+[resource]
+script = ExtResource("1_g78bc")
+is_appear = true
+side_image = ExtResource("2_g78bc")
+talker_name = "•  地狱把妹王 •"
+content = "我也想问你."
+metadata/_custom_type_script = "uid://blily6d647468"

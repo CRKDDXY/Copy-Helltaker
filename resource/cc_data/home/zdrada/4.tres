@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://6kvxuoltt8kg"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_cscrv"]
+
+[resource]
+script = ExtResource("1_cscrv")
+talker_name = "•  扎达拉达, 碧池恶魔 •"
+content = "然后呢? 你会惩罚我? 来吧, 我本来就是个坏女孩."
+spe_bus = 10
+metadata/_custom_type_script = "uid://blily6d647468"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://d2nemm076ghfp"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_qda3l"]
+[ext_resource type="Texture2D" uid="uid://c51qyjq637ac7" path="res://asset/helltaker/texture/entity/demon/modeus/mod_shy.png" id="2_qda3l"]
+
+[resource]
+script = ExtResource("1_qda3l")
+is_appear = true
+side_image = ExtResource("2_qda3l")
+talker_name = "•  莫迪奥斯, 色魔 •"
+content = "我就知道你是个变态."
+metadata/_custom_type_script = "uid://blily6d647468"

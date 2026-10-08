@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://deeenk68wmrud"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_6kc7m"]
+[ext_resource type="Texture2D" uid="uid://ccqtqfaq2eooq" path="res://asset/helltaker/texture/entity/demon/beelzebub/beel_pc.png" id="2_6kc7m"]
+
+[resource]
+script = ExtResource("1_6kc7m")
+side_image = ExtResource("2_6kc7m")
+talker_name = "•  别西卜, 苍蝇女王 •"
+content = "..."
+metadata/_custom_type_script = "uid://blily6d647468"

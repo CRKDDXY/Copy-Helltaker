@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://culox4ropki2w"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_kuroe"]
+[ext_resource type="Texture2D" uid="uid://o6vfjea8jmbd" path="res://asset/helltaker/texture/entity/demon/cerberus/cer_bad.png" id="2_kuroe"]
+
+[resource]
+script = ExtResource("1_kuroe")
+is_appear = true
+side_image = ExtResource("2_kuroe")
+talker_name = "•  刻耳柏洛斯, 三头犬 •"
+content = "..."
+metadata/_custom_type_script = "uid://blily6d647468"

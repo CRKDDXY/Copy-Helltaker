@@ -93,6 +93,16 @@ func _next_c(c: CcData) -> void:
 			else:
 				if LevelManager.level_index == 9:
 					_spc_scene_jump()
+					return
+				elif LevelManager.level_index == 10:
+					SceneHelper._reto_level(11)
+					return
+				elif LevelManager.level_index == 11 and LevelManager.level_11_end:
+					SceneHelper._to_credits()
+					return
+				elif LevelManager.level_index == 102:
+					SceneHelper._to_credits()
+					return
 				# 成功部分 -> 这里直接全局状态为最终状态 阻止后续输入直到关卡跳转重置
 				await _end()
 				if state == Answer.SUCCESS and _is_form_demon:

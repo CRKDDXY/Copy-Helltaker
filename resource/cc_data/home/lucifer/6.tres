@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://30ryk0ardlee"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_3fueb"]
+[ext_resource type="Texture2D" uid="uid://3hp2iul7rmv3" path="res://asset/helltaker/texture/entity/demon/lucifer/LW_unsure.png" id="2_omvp7"]
+
+[resource]
+script = ExtResource("1_3fueb")
+side_image = ExtResource("2_omvp7")
+talker_name = "•  路西法, 地狱CEO •"
+content = "以及你在空中旋转煎饼的方式, 绝对用了魔法."
+metadata/_custom_type_script = "uid://blily6d647468"

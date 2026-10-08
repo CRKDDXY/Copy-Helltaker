@@ -22,10 +22,14 @@ signal chain_all_died() # 全部光链死亡
 signal step_change(cost: int)
 signal confirm_step() # 确认cost不为0的时候 也就是有效移动
 signal hero_get_hurt(attacker: Variant) # 角色受伤
+signal moved_pos(pos: Vector2i) # 移动后的最终位置
 
 # 判定位置
 signal judge_success()
 signal hero_moving(dir: Vector2i) # 玩家移动
+
+# 判定选择的选项
+signal level_11_seleted(index: int) 
 
 # 特殊演绎信号 单独服务于某ui脚本
 enum SPEBUS{
@@ -41,7 +45,9 @@ enum SPEBUS{
 	# 场景三
 	CHAIN_ANIMA,
 	JUDG_POSE,
-	END_SUCCESS
+	END_SUCCESS,
+	
+	ZDRADA_FIRE
 }
 signal server_rating()
 signal lh_appear()
@@ -52,11 +58,14 @@ signal jud_put_hand()
 signal chain_anima()
 signal judg_pose()
 signal end_success()
-
 signal delta_judge(hero_pos: Vector2i) # 间隔帧检测
 signal chain_attack_end() # 锁链攻击结束信号
 signal hit_chain_angle(hero_pos: Vector2i, dir: Vector2i) # 尝试攻击锁链
 signal chain_angle_injured() # 锁链确认受伤
+signal zdrada_fire() # 点火
 
 # 彩蛋发现部分
 signal easter_egg_find(type: int)
+
+# 家/大结局 对话
+signal talked_with(demon_name: String)

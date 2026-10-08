@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://giv8xdjaw62j"]
+
+[ext_resource type="Texture2D" uid="uid://du3up1s55cjgg" path="res://asset/helltaker/texture/cg/cutscene_0006_Group-6-copy-3.png" id="1_tqgbr"]
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="2_xp7c3"]
+
+[resource]
+script = ExtResource("2_xp7c3")
+cg_image = ExtResource("1_tqgbr")
+content = "然而, 生活没那么顺利.
+它短暂并且充满痛苦."
+metadata/_custom_type_script = "uid://blily6d647468"

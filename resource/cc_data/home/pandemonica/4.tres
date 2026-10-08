@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://djdt4xmb7css7"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_sct5n"]
+[ext_resource type="Texture2D" uid="uid://cp26dyu1f0uom" path="res://asset/helltaker/texture/entity/demon/pandemonica/pandS_idle.png" id="2_sct5n"]
+
+[resource]
+script = ExtResource("1_sct5n")
+side_image = ExtResource("2_sct5n")
+talker_name = "•  潘德莫妮卡, 疲倦恶魔 •"
+content = "啊! 从此以后 \"疲倦恶魔\" 将不复存在了."
+metadata/_custom_type_script = "uid://blily6d647468"

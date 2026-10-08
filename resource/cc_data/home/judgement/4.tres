@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://b7wi80l0cl5y2"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_lh8vw"]
+[ext_resource type="Texture2D" uid="uid://d2haeino3140c" path="res://asset/helltaker/texture/entity/demon/judgement/judg_pc.png" id="2_lh8vw"]
+
+[resource]
+script = ExtResource("1_lh8vw")
+is_appear = true
+side_image = ExtResource("2_lh8vw")
+talker_name = "•  审判, 高级检察官 •"
+content = "行吧, 玩的开心."
+metadata/_custom_type_script = "uid://blily6d647468"

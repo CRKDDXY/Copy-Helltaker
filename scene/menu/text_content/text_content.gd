@@ -25,7 +25,8 @@ func _update_size_and_sentence(cc: CcData, end: int = 1) -> void:
 			LevelBus.SPEBUS.JUD_PUT_HAND,
 			LevelBus.SPEBUS.CHAIN_ANIMA,
 			LevelBus.SPEBUS.JUDG_POSE,
-			LevelBus.SPEBUS.END_SUCCESS
+			LevelBus.SPEBUS.END_SUCCESS,
+			LevelBus.SPEBUS.ZDRADA_FIRE
 		].find(cc.spe_bus) == -1: # 自动触发部分 不需要另起一个data
 			return
 	
@@ -52,6 +53,8 @@ func _update_size_and_sentence(cc: CcData, end: int = 1) -> void:
 	
 	# cg部分
 	cg._processor(cc.cg_image, cc.cg_back)
+	if cc.side_image != null:
+		cg.hide()
 
 	# 成功的小动画
 	success._processor(end)
@@ -99,3 +102,4 @@ func _sep_bus_handle(type: LevelBus.SPEBUS) -> void:
 		LevelBus.SPEBUS.CHAIN_ANIMA: LevelBus.chain_anima.emit()
 		LevelBus.SPEBUS.JUDG_POSE: LevelBus.judg_pose.emit()
 		LevelBus.SPEBUS.END_SUCCESS: LevelBus.end_success.emit()
+		LevelBus.SPEBUS.ZDRADA_FIRE: LevelBus.zdrada_fire.emit()

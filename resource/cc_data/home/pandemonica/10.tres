@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://dg2rrg1lje6vx"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_lyccd"]
+[ext_resource type="Texture2D" uid="uid://dkluyv1cn7le1" path="res://asset/helltaker/texture/man_pc2.png" id="2_xcxxe"]
+
+[resource]
+script = ExtResource("1_lyccd")
+is_appear = true
+side_image = ExtResource("2_xcxxe")
+talker_name = "•  地狱把妹王 •"
+content = "下午5点15分, 再来一杯双倍浓缩咖啡, 对吗?"
+metadata/_custom_type_script = "uid://blily6d647468"

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://dsjy2oprhfuw7"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_sbtbq"]
+
+[resource]
+script = ExtResource("1_sbtbq")
+content = "我知道, 我知道... 这不应该是关于我的故事.
+但我就是控制不住自己."
+metadata/_custom_type_script = "uid://blily6d647468"

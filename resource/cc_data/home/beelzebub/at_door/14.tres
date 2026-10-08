@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://crbs8a3280oo1"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_thfnv"]
+[ext_resource type="Texture2D" uid="uid://dmiftk16f7y0m" path="res://asset/helltaker/texture/entity/demon/justice/jus_idle.png" id="2_thfnv"]
+
+[resource]
+script = ExtResource("1_thfnv")
+is_appear = true
+side_image = ExtResource("2_thfnv")
+talker_name = "•  正义，绝赞恶魔 •"
+content = "那可真绝了. 我希望你看过那场史诗级的战斗."
+metadata/_custom_type_script = "uid://blily6d647468"

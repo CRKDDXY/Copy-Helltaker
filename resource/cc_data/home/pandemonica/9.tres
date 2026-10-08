@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://bo2epcx6mtnuo"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_aqiik"]
+[ext_resource type="Texture2D" uid="uid://cp26dyu1f0uom" path="res://asset/helltaker/texture/entity/demon/pandemonica/pandS_idle.png" id="2_aqiik"]
+
+[resource]
+script = ExtResource("1_aqiik")
+is_appear = true
+side_image = ExtResource("2_aqiik")
+talker_name = "•  潘德莫妮卡, 疲倦恶魔 •"
+content = "但你也可以把那咖啡弄得一团糟.
+事实证明当地的医院还是很称职的."
+metadata/_custom_type_script = "uid://blily6d647468"

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://bbjgqts3un6jb"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="2_smqra"]
+
+[resource]
+script = ExtResource("2_smqra")
+content = "由善良的老别西卜讲述."
+metadata/_custom_type_script = "uid://blily6d647468"

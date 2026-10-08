@@ -83,6 +83,8 @@ func _look_for_next_selete(dir: int) -> int:
 			return _look_for_next_selete(dir)
 		elif LevelManager.level_index == 9 and LevelManager.child_level_index != 0 and LevelManager.hero.invincible and index == 1:
 			return _look_for_next_selete(dir)
+		elif index == 1 and LevelManager.level_index == 11:
+			return _look_for_next_selete(dir)
 		return index
 	else:
 		return _look_for_next_selete(dir)

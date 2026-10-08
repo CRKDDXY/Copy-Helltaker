@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://brc8athjxdhgh"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_k0wqg"]
+[ext_resource type="Texture2D" uid="uid://c3dgjs85pmll5" path="res://asset/helltaker/texture/entity/demon/beelzebub/beel_fly.png" id="2_vygl1"]
+
+[resource]
+script = ExtResource("1_k0wqg")
+side_image = ExtResource("2_vygl1")
+talker_name = "•  别西卜, 苍蝇女王 •"
+content = "我有许多名字. 瘟疫之王, 腐朽的守护者, 苍蝇之母..."
+metadata/_custom_type_script = "uid://blily6d647468"

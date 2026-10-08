@@ -289,9 +289,8 @@ script = ExtResource("1_lhnaq")
 position = Vector2(50, 70.00001)
 scale = Vector2(0.65, 0.65)
 sprite_frames = SubResource("SpriteFrames_swgvu")
-animation = &"idle"
+animation = &"move"
 autoplay = "idle"
-frame_progress = 0.7133512
 
 [node name="ParticleLovesControl" type="Node2D" parent="." unique_id=1257846947]
 position = Vector2(50, 55)

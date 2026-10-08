@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://db3hrgmqejx3s"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_1wtvm"]
+[ext_resource type="Texture2D" uid="uid://3f5hwf5s5pcx" path="res://asset/helltaker/texture/entity/demon/beelzebub/beel_fly_portal.png" id="2_meq6a"]
+
+[resource]
+script = ExtResource("1_1wtvm")
+is_appear = true
+side_image = ExtResource("2_meq6a")
+talker_name = "•  别西卜, 苍蝇女王 •"
+content = "这啥玩意? 最后有人打开传送门了?"
+metadata/_custom_type_script = "uid://blily6d647468"

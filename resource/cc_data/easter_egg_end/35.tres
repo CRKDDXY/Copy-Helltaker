@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://drl8khhb625cv"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_06l3g"]
+
+[resource]
+script = ExtResource("1_06l3g")
+content = "拜托, 请原谅我... 在最后擅自登场的行为."
+metadata/_custom_type_script = "uid://blily6d647468"

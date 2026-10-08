@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://cqc14sv8qyyuo"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_0tj70"]
+[ext_resource type="Texture2D" uid="uid://ccqtqfaq2eooq" path="res://asset/helltaker/texture/entity/demon/beelzebub/beel_pc.png" id="2_xd0h0"]
+
+[resource]
+script = ExtResource("1_0tj70")
+side_image = ExtResource("2_xd0h0")
+talker_name = "•  别西卜, 苍蝇女王 •"
+content = "这是我一生中最美好的时刻."
+spe_bus = 9
+metadata/_custom_type_script = "uid://blily6d647468"

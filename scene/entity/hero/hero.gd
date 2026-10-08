@@ -91,8 +91,7 @@ func _try_move(dir: Vector2) -> void:
 		TweenHelper.kill(_tween)
 	# 最后扣除步数
 	LevelBus.step_change.emit(cost) # 需要传递消耗的步数
-	
-	# print(LevelHelper._get_map_loacl(self)) # 打印最终位置 - 测试用
+	LevelBus.moved_pos.emit(LevelHelper._get_map_loacl(self)) # 移动后的最终位置
 
 # 动画控制
 func _anima_change(anima_name: String) -> void:
@@ -131,6 +130,11 @@ func _easy_move(dir: Vector2) -> void:
 	LevelHelper._vfx_add(position, LevelHelper.MOVE_BUBBLE) # 添加移动气泡
 	# 移动部分
 	LevelBus.hero_moving.emit(dir)
+	
+	# 外部调用移动
+	if TweenHelper.is_valid(_tween) == false:
+		_tween = TweenHelper.reset(self, _tween)
+	
 	_tween.tween_method(LevelHelper._entity_move.bind(self), position, position + dir * Vector2.ONE * 67, 0.08).set_ease(Tween.EASE_OUT_IN)
 	# 对应的更改自身在地图表中的位置 此处装在回调内是因为更新是依靠坐标来的 所以得等到移动到位后才能继续移动
 	_tween.tween_callback(

@@ -1,0 +1,197 @@
+[gd_scene format=3 uid="uid://wk8oani4sk0x"]
+
+[ext_resource type="Script" uid="uid://rvrv4w6obbcj" path="res://scene/level/l/home/page/home_page.gd" id="1_jnupu"]
+[ext_resource type="Script" uid="uid://cvasi607gl2n" path="res://scene/level/l/help.gd" id="2_23idr"]
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="2_80kcw"]
+[ext_resource type="Texture2D" uid="uid://dnvqrdb8nhkdo" path="res://asset/helltaker/texture/ui/dialogue_background/dialogueBG_hell.png" id="3_56ai0"]
+[ext_resource type="Resource" uid="uid://00roo70yccw8" path="res://resource/cc_data/level/homepage/1.tres" id="3_b3way"]
+[ext_resource type="PackedScene" uid="uid://68aqp3iubvyf" path="res://scene/menu/side_image/side_image.tscn" id="4_nm4jb"]
+[ext_resource type="Resource" uid="uid://xwurth7p842p" path="res://resource/cc_data/level/homepage/2.tres" id="4_ucggo"]
+[ext_resource type="PackedScene" uid="uid://pgd05cr3351" path="res://scene/menu/text_content/text_content.tscn" id="5_66s75"]
+[ext_resource type="Resource" uid="uid://giv8xdjaw62j" path="res://resource/cc_data/level/homepage/3.tres" id="5_tvwqg"]
+[ext_resource type="Resource" uid="uid://bkilug5i807an" path="res://resource/cc_data/level/homepage/4.tres" id="6_dr4dr"]
+[ext_resource type="Texture2D" uid="uid://bffcit0oiah0q" path="res://asset/helltaker/texture/map/hud/mainUIexport_fUI0001.png" id="9_b3way"]
+
+[sub_resource type="Shader" id="Shader_ucggo"]
+code = "shader_type canvas_item;
+
+uniform float reveal : hint_range(0.0, 1.0) = 0.0;
+
+void fragment() {
+    // 将 UV 原点移到中心，范围变为 -0.5 到 0.5
+    vec2 centered_uv = UV - vec2(0.5, 0.5);
+    
+    // 计算当前展开高度占整个纹理的比例
+    float half_height = reveal * 0.5;
+    
+    // 如果当前像素的纵向位置在展开范围外，则丢弃（透明）
+    if (abs(centered_uv.y) > half_height) {
+        discard;
+    }
+    
+    // 在展开范围内的像素正常采样纹理
+    COLOR = texture(TEXTURE, UV);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tvwqg"]
+shader = SubResource("Shader_ucggo")
+shader_parameter/reveal = 0.0
+
+[node name="HomePage" type="Control" unique_id=2076089835]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jnupu")
+ccdatas = Array[ExtResource("2_80kcw")]([ExtResource("3_b3way"), ExtResource("4_ucggo"), ExtResource("5_tvwqg"), ExtResource("6_dr4dr")])
+
+[node name="Help" type="Control" parent="." unique_id=245422133]
+unique_name_in_owner = true
+z_index = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_23idr")
+metadata/_edit_lock_ = true
+
+[node name="TextTips" type="HBoxContainer" parent="Help" unique_id=1801834322]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -239.0
+offset_top = -50.0
+offset_right = 262.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 120
+alignment = 1
+
+[node name="Tip" type="Label" parent="Help/TextTips" unique_id=692585732]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "· 提示[L或者LB] ·"
+
+[node name="ReLevel" type="Label" parent="Help/TextTips" unique_id=1595305510]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "· 重新开始[R或者RB] ·"
+
+[node name="BackColor" type="ColorRect" parent="Help" unique_id=678620275]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -821.0
+offset_top = -484.5
+offset_right = 821.0
+offset_bottom = 484.5
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.007843138, 0.007843138, 0.105882354, 0)
+
+[node name="DialogueBack" type="TextureRect" parent="Help" unique_id=2103921924]
+visible = false
+material = SubResource("ShaderMaterial_tvwqg")
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -13.0
+offset_top = -248.0
+offset_right = 12.0
+offset_bottom = 115.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_56ai0")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Left" type="TextureRect" parent="Help" unique_id=627228996]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -457.83997
+offset_right = 331.84
+offset_bottom = 10.000122
+grow_vertical = 0
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("9_b3way")
+expand_mode = 1
+
+[node name="StepNumber" type="Label" parent="Help/Left" unique_id=1585942657]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -137.92
+offset_top = -37.977966
+offset_right = 86.07999
+offset_bottom = 186.02203
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(112, 112)
+theme_override_font_sizes/font_size = 87
+text = "23"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Right" type="TextureRect" parent="Help" unique_id=1108773466]
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -324.8399
+offset_top = -457.83997
+offset_right = 6.999756
+offset_bottom = 10.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("9_b3way")
+expand_mode = 1
+flip_h = true
+
+[node name="LevelTag" type="Label" parent="Help/Right" unique_id=2014500077]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 81.839966
+offset_top = 199.96246
+offset_right = -26.0
+offset_bottom = -43.877533
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 71
+text = "Ⅰ"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SideImage" parent="Help" unique_id=1729183773 instance=ExtResource("4_nm4jb")]
+layout_mode = 1
+
+[node name="TextContent" parent="Help" unique_id=123131175 instance=ExtResource("5_66s75")]
+visible = false
+layout_mode = 1

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cqjffu46wqjmy"]
 
 [ext_resource type="PackedScene" uid="uid://3gihs5j14nod" path="res://scene/entity/demon/pandemonica/pandemonica.tscn" id="1_efuqb"]
+[ext_resource type="Script" uid="uid://ds0ar3mam0tmf" path="res://scene/entity/demon/judgement/judgement.gd" id="2_38mfb"]
 [ext_resource type="Texture2D" uid="uid://drdfywdjx4ot7" path="res://asset/helltaker/texture/entity/demon/judgement/judgement_finalModel0001.png" id="2_dkxg0"]
 [ext_resource type="Texture2D" uid="uid://beypksgg821wq" path="res://asset/helltaker/texture/entity/demon/judgement/judgement_finalModel0002.png" id="3_38mfb"]
 [ext_resource type="Texture2D" uid="uid://xhhi8rs5smc1" path="res://asset/helltaker/texture/entity/demon/judgement/judgement_finalModel0003.png" id="4_m84i1"]
@@ -59,6 +60,8 @@ animations = [{
 }]
 
 [node name="Judgement" unique_id=1567448690 instance=ExtResource("1_efuqb")]
+script = ExtResource("2_38mfb")
+_demon_name = "Judgement"
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1951267461]
 sprite_frames = SubResource("SpriteFrames_efuqb")

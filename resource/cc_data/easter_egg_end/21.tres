@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://c20jtxkufxr1h"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_43ege"]
+[ext_resource type="Texture2D" uid="uid://cqt78xiha8aqx" path="res://asset/helltaker/texture/entity/demon/beelzebub/beel_idle.png" id="2_ynuyi"]
+
+[resource]
+script = ExtResource("1_43ege")
+side_image = ExtResource("2_ynuyi")
+talker_name = "•  别西卜, 苍蝇女王 •"
+content = "我讲到哪儿了? 啊, 是这样..."
+metadata/_custom_type_script = "uid://blily6d647468"

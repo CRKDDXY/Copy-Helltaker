@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://j6dnkju0tmis"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_o65jr"]
+[ext_resource type="Texture2D" uid="uid://c211p8r3xcyrs" path="res://asset/helltaker/texture/entity/demon/lucifer/LW_talk.png" id="2_o65jr"]
+
+[resource]
+script = ExtResource("1_o65jr")
+is_appear = true
+side_image = ExtResource("2_o65jr")
+talker_name = "•  路西法, 地狱CEO •"
+content = "也是. 最好给每个人都尝尝这煎饼."
+metadata/_custom_type_script = "uid://blily6d647468"

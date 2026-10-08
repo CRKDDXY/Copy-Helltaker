@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://c8d8xxx3r21w1"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_w6f55"]
+[ext_resource type="Texture2D" uid="uid://caddcpi106jyv" path="res://asset/helltaker/texture/entity/angel/azazel/az_shock.png" id="2_jbi4u"]
+
+[resource]
+script = ExtResource("1_w6f55")
+is_appear = true
+side_image = ExtResource("2_jbi4u")
+talker_name = "•  阿撒兹勒, 好奇天使 •"
+content = "感觉好像过了几个世纪."
+metadata/_custom_type_script = "uid://blily6d647468"

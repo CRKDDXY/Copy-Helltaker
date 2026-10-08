@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://bjeqf2d5nujo3"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="2_sod7u"]
+
+[resource]
+script = ExtResource("2_sod7u")
+hide_back = true
+content = "关于可怕的人的可怕的故事."
+metadata/_custom_type_script = "uid://blily6d647468"

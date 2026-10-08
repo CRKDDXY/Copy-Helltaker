@@ -18,7 +18,8 @@ func _dip_copy_shader(goal: AnimatedSprite2D) -> void:
 	goal.material = shader
 
 func _start() -> void:
-	LevelManager.help._set_state(true) # 直接设置为正确 方便最后触发胜利信号
+	if LevelManager.level_index != 102:
+		LevelManager.help._set_state(true) # 直接设置为正确 方便最后触发胜利信号
 	show()
 	success_anima.play("default")
 	xdl.play("Appear")

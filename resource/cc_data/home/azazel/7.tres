@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://bfjxvd20xhb30"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_ni3hv"]
+[ext_resource type="Texture2D" uid="uid://caddcpi106jyv" path="res://asset/helltaker/texture/entity/angel/azazel/az_shock.png" id="2_fkc2h"]
+
+[resource]
+script = ExtResource("1_ni3hv")
+side_image = ExtResource("2_fkc2h")
+talker_name = "•  阿撒兹勒, 好奇天使 •"
+content = "我都可以直接写一篇文章了, 但是没有人会相信我.
+这已经是超现实主义了."
+metadata/_custom_type_script = "uid://blily6d647468"

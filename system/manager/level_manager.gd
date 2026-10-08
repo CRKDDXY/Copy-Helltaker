@@ -37,6 +37,7 @@ var will_die: bool = false # 下一步会死了
 var have_key: bool = false # 玩家是否拥有钥匙
 
 var spe_playing: bool = false # 是否处于特殊演绎中 这段时间 对话界面不吃输入
+var level_11_end: bool = false # 家 - 最终演绎部分
 
 # 对外的设置方法
 func _set_game_state(state: GAME_STATE) -> void:
@@ -79,6 +80,8 @@ func _selete_answer_judge(ui : HelpOrEnd, this_selete_index: int) -> void:
 			else:
 				ui._set_state(this_selete_index == 1)
 			selete_index += 1
+		11:
+			LevelBus.level_11_seleted.emit(this_selete_index)
 
 # 获取死亡演绎界面的提示文本
 func _get_bad_end_tip() -> String:

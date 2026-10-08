@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://dsm0y68spg87o"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_c2mss"]
+[ext_resource type="Texture2D" uid="uid://ok5nrmyxv62y" path="res://asset/helltaker/texture/entity/demon/zdrada/z_snap.png" id="2_c2mss"]
+
+[resource]
+script = ExtResource("1_c2mss")
+is_appear = true
+side_image = ExtResource("2_c2mss")
+talker_name = "•  扎达拉达, 碧池恶魔 •"
+content = "你赶紧去死吧."
+metadata/_custom_type_script = "uid://blily6d647468"

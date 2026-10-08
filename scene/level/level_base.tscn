@@ -12,7 +12,9 @@
 [ext_resource type="PackedScene" uid="uid://d3o64iywmfs7f" path="res://scene/level/decoration/air/air.tscn" id="9_iypv0"]
 [ext_resource type="PackedScene" uid="uid://drl0v8jpss2t5" path="res://scene/entity/demon/azazel/azazel.tscn" id="9_myg24"]
 [ext_resource type="PackedScene" uid="uid://btyub1wf6wfdl" path="res://scene/level/decoration/caltrop/caltrop.tscn" id="10_e8ukr"]
+[ext_resource type="PackedScene" uid="uid://whpc12qunj31" path="res://scene/entity/hero/at_home/at_home.tscn" id="10_lf3ha"]
 [ext_resource type="PackedScene" uid="uid://gwl0bhmkc436" path="res://scene/entity/demon/justice/justice.tscn" id="10_rm4yh"]
+[ext_resource type="PackedScene" uid="uid://cqjffu46wqjmy" path="res://scene/entity/demon/judgement/judgement.tscn" id="11_1kecg"]
 [ext_resource type="PackedScene" uid="uid://jpo35r7o4u0" path="res://scene/entity/demon/modeus/modeus.tscn" id="11_huv15"]
 [ext_resource type="PackedScene" uid="uid://csjfmkej06bp0" path="res://scene/level/decoration/key/Key.tscn" id="12_oe86g"]
 [ext_resource type="PackedScene" uid="uid://chyh2twnv2ado" path="res://scene/level/decoration/door/door.tscn" id="13_bhkwa"]
@@ -63,6 +65,8 @@ scenes/12/scene = ExtResource("8_yop17")
 scenes/13/scene = ExtResource("9_myg24")
 scenes/14/scene = ExtResource("10_rm4yh")
 scenes/15/scene = ExtResource("9_gptsr")
+scenes/16/scene = ExtResource("10_lf3ha")
+scenes/17/scene = ExtResource("11_1kecg")
 
 [sub_resource type="TileSet" id="TileSet_jewbg"]
 tile_size = Vector2i(67, 67)

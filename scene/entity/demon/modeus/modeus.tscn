@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://3gihs5j14nod" path="res://scene/entity/demon/pandemonica/pandemonica.tscn" id="1_ngab7"]
 [ext_resource type="Texture2D" uid="uid://rwoslmq6xn12" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0001.png" id="2_b6u15"]
+[ext_resource type="Script" uid="uid://cs4l1a67foxi6" path="res://scene/entity/demon/demon_name.gd" id="2_ow5hu"]
 [ext_resource type="Texture2D" uid="uid://bpxvo72g4i6jf" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0002.png" id="3_ow5hu"]
 [ext_resource type="Texture2D" uid="uid://boe4nvq01rm5x" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0003.png" id="4_87v8r"]
 [ext_resource type="Texture2D" uid="uid://b83nybwcek0jf" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0004.png" id="5_fa2l8"]
@@ -58,7 +59,10 @@ animations = [{
 "speed": 15.0
 }]
 
-[node name="Modeus" unique_id=1567448690 instance=ExtResource("1_ngab7")]
+[node name="Modeus" unique_id=1567448690 node_paths=PackedStringArray("lovesign") instance=ExtResource("1_ngab7")]
+script = ExtResource("2_ow5hu")
+_demon_name = "Modeus"
+lovesign = NodePath("Lovesign")
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1951267461]
 sprite_frames = SubResource("SpriteFrames_ngab7")

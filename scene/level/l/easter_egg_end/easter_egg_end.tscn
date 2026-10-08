@@ -1,0 +1,272 @@
+[gd_scene format=3 uid="uid://bqbicknalavau"]
+
+[ext_resource type="Texture2D" uid="uid://cdnt1vu7xg33a" path="res://asset/helltaker/texture/ui/dialogue_background/dialogueBG_abyss02.png" id="1_a17i5"]
+[ext_resource type="Script" uid="uid://b6xj8l3csl66n" path="res://scene/level/l/easter_egg_end/easter_egg_end.gd" id="1_tn1ih"]
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="2_4wmoj"]
+[ext_resource type="Shader" uid="uid://dsos2lv42e1tn" path="res://script/shader/texture_cutoff.gdshader" id="2_tn1ih"]
+[ext_resource type="Resource" uid="uid://clq6wfw0jnbaw" path="res://resource/cc_data/easter_egg_end/1.tres" id="3_r2vwn"]
+[ext_resource type="Resource" uid="uid://b7cfsarv881ks" path="res://resource/cc_data/easter_egg_end/2.tres" id="4_24yl2"]
+[ext_resource type="Script" uid="uid://cvasi607gl2n" path="res://scene/level/l/help.gd" id="4_nny3y"]
+[ext_resource type="Texture2D" uid="uid://dnvqrdb8nhkdo" path="res://asset/helltaker/texture/ui/dialogue_background/dialogueBG_hell.png" id="5_0fiwh"]
+[ext_resource type="Resource" uid="uid://ctbr7k6k8h584" path="res://resource/cc_data/easter_egg_end/3.tres" id="5_lvl40"]
+[ext_resource type="Texture2D" uid="uid://bffcit0oiah0q" path="res://asset/helltaker/texture/map/hud/mainUIexport_fUI0001.png" id="6_4wmoj"]
+[ext_resource type="Resource" uid="uid://brmm8oqkmkam1" path="res://resource/cc_data/easter_egg_end/4.tres" id="6_a2cqf"]
+[ext_resource type="Resource" uid="uid://b2882yvnvacth" path="res://resource/cc_data/easter_egg_end/5.tres" id="7_d10hm"]
+[ext_resource type="PackedScene" uid="uid://68aqp3iubvyf" path="res://scene/menu/side_image/side_image.tscn" id="7_r2vwn"]
+[ext_resource type="Resource" uid="uid://bwroryynju14w" path="res://resource/cc_data/easter_egg_end/6.tres" id="8_eh8yh"]
+[ext_resource type="PackedScene" uid="uid://pgd05cr3351" path="res://scene/menu/text_content/text_content.tscn" id="8_lp5oy"]
+[ext_resource type="Resource" uid="uid://cj1v877utppsl" path="res://resource/cc_data/easter_egg_end/7.tres" id="9_8ltoc"]
+[ext_resource type="Resource" uid="uid://8l7bi3ejbd3s" path="res://resource/cc_data/easter_egg_end/8.tres" id="10_l4183"]
+[ext_resource type="Resource" uid="uid://jjru232f6qm6" path="res://resource/cc_data/easter_egg_end/9.tres" id="11_wlvfl"]
+[ext_resource type="Resource" uid="uid://cpu8gtqmuqno3" path="res://resource/cc_data/easter_egg_end/10.tres" id="12_s78c4"]
+[ext_resource type="Resource" uid="uid://hqfst8wgnbci" path="res://resource/cc_data/easter_egg_end/11.tres" id="13_mwxgd"]
+[ext_resource type="Resource" uid="uid://73batns67wr5" path="res://resource/cc_data/easter_egg_end/12.tres" id="14_o3poa"]
+[ext_resource type="Resource" uid="uid://dxmnddormypxj" path="res://resource/cc_data/easter_egg_end/13.tres" id="15_mi45d"]
+[ext_resource type="Resource" uid="uid://dftgo07prteq6" path="res://resource/cc_data/easter_egg_end/14.tres" id="16_52o7u"]
+[ext_resource type="Resource" uid="uid://clp0uxrjwg8x1" path="res://resource/cc_data/easter_egg_end/15.tres" id="17_h857n"]
+[ext_resource type="Resource" uid="uid://cuyxn0tm6eix2" path="res://resource/cc_data/easter_egg_end/16.tres" id="18_r6rkc"]
+[ext_resource type="Resource" uid="uid://dcxmjuwduoqh7" path="res://resource/cc_data/easter_egg_end/17.tres" id="19_rjwlx"]
+[ext_resource type="Resource" uid="uid://brc8athjxdhgh" path="res://resource/cc_data/easter_egg_end/18.tres" id="20_j53cb"]
+[ext_resource type="Resource" uid="uid://dfqrw1m6h71jw" path="res://resource/cc_data/easter_egg_end/19.tres" id="21_p7nid"]
+[ext_resource type="Resource" uid="uid://xc0tngd3jpf6" path="res://resource/cc_data/easter_egg_end/20.tres" id="22_4h74a"]
+[ext_resource type="Resource" uid="uid://c20jtxkufxr1h" path="res://resource/cc_data/easter_egg_end/21.tres" id="23_2wayh"]
+[ext_resource type="Resource" uid="uid://s22uhnvn1ach" path="res://resource/cc_data/easter_egg_end/22.tres" id="24_hms16"]
+[ext_resource type="Resource" uid="uid://cpg423qmktm5k" path="res://resource/cc_data/easter_egg_end/23.tres" id="25_ghnau"]
+[ext_resource type="Resource" uid="uid://j3lqlui50khl" path="res://resource/cc_data/easter_egg_end/24.tres" id="26_xvmat"]
+[ext_resource type="Resource" uid="uid://qsi1x73k0xhs" path="res://resource/cc_data/easter_egg_end/25.tres" id="27_vw14u"]
+[ext_resource type="Resource" uid="uid://cck52dlfrn7i7" path="res://resource/cc_data/easter_egg_end/26.tres" id="28_s78c4"]
+[ext_resource type="Resource" uid="uid://nk3ufkfbfknr" path="res://resource/cc_data/easter_egg_end/27.tres" id="29_mwxgd"]
+[ext_resource type="Resource" uid="uid://bm5007alq6hjp" path="res://resource/cc_data/easter_egg_end/28.tres" id="30_o3poa"]
+[ext_resource type="Resource" uid="uid://bfwqb67537ldw" path="res://resource/cc_data/easter_egg_end/29.tres" id="31_mi45d"]
+[ext_resource type="Resource" uid="uid://deeenk68wmrud" path="res://resource/cc_data/easter_egg_end/30.tres" id="32_52o7u"]
+[ext_resource type="Resource" uid="uid://cqc14sv8qyyuo" path="res://resource/cc_data/easter_egg_end/31.tres" id="33_h857n"]
+[ext_resource type="Resource" uid="uid://btx6g0ddwdxqe" path="res://resource/cc_data/easter_egg_end/32.tres" id="34_2wayh"]
+[ext_resource type="Resource" uid="uid://exxfau21ddjq" path="res://resource/cc_data/easter_egg_end/33.tres" id="35_hms16"]
+[ext_resource type="PackedScene" uid="uid://f3m8m6hva1fk" path="res://scene/level/l/easter_egg_end/rubb_hands/rubb_hands.tscn" id="35_lvl40"]
+[ext_resource type="PackedScene" uid="uid://bmn38aygxc3d" path="res://scene/level/l/level9/boss_room/success/success.tscn" id="36_a2cqf"]
+[ext_resource type="Resource" uid="uid://bbjgqts3un6jb" path="res://resource/cc_data/easter_egg_end/34.tres" id="36_ghnau"]
+[ext_resource type="Resource" uid="uid://drl8khhb625cv" path="res://resource/cc_data/easter_egg_end/35.tres" id="37_xvmat"]
+[ext_resource type="Resource" uid="uid://dsjy2oprhfuw7" path="res://resource/cc_data/easter_egg_end/36.tres" id="38_vw14u"]
+[ext_resource type="Resource" uid="uid://bre4vd2r52iux" path="res://resource/cc_data/easter_egg_end/37.tres" id="39_jqgoe"]
+[ext_resource type="Resource" uid="uid://c3neeyow63df7" path="res://resource/cc_data/easter_egg_end/38.tres" id="40_3mtie"]
+[ext_resource type="Resource" uid="uid://mass64j0athk" path="res://resource/cc_data/easter_egg_end/39.tres" id="41_rbui5"]
+[ext_resource type="Resource" uid="uid://b3l20gq31c7ew" path="res://resource/cc_data/easter_egg_end/40.tres" id="42_2pt5q"]
+[ext_resource type="Resource" uid="uid://uult02nodo8u" path="res://resource/cc_data/easter_egg_end/41.tres" id="43_wqbeq"]
+[ext_resource type="Resource" uid="uid://be5fnt6ixykrg" path="res://resource/cc_data/easter_egg_end/42.tres" id="44_gsel8"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a17i5"]
+shader = ExtResource("2_tn1ih")
+shader_parameter/reveal = 0.0
+
+[sub_resource type="Shader" id="Shader_gptsr"]
+code = "shader_type canvas_item;
+
+uniform float reveal : hint_range(0.0, 1.0) = 0.0;
+
+void fragment() {
+    // 将 UV 原点移到中心，范围变为 -0.5 到 0.5
+    vec2 centered_uv = UV - vec2(0.5, 0.5);
+    
+    // 计算当前展开高度占整个纹理的比例
+    float half_height = reveal * 0.5;
+    
+    // 如果当前像素的纵向位置在展开范围外，则丢弃（透明）
+    if (abs(centered_uv.y) > half_height) {
+        discard;
+    }
+    
+    // 在展开范围内的像素正常采样纹理
+    COLOR = texture(TEXTURE, UV);
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ijn5l"]
+shader = SubResource("Shader_gptsr")
+shader_parameter/reveal = 0.0
+
+[node name="EasterEggEnd" type="Control" unique_id=1523547267]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tn1ih")
+end_ccs = Array[ExtResource("2_4wmoj")]([ExtResource("3_r2vwn"), ExtResource("4_24yl2"), ExtResource("5_lvl40"), ExtResource("6_a2cqf"), ExtResource("7_d10hm"), ExtResource("8_eh8yh"), ExtResource("9_8ltoc"), ExtResource("10_l4183"), ExtResource("11_wlvfl"), ExtResource("12_s78c4"), ExtResource("13_mwxgd"), ExtResource("14_o3poa"), ExtResource("15_mi45d"), ExtResource("16_52o7u"), ExtResource("17_h857n"), ExtResource("18_r6rkc"), ExtResource("19_rjwlx"), ExtResource("20_j53cb"), ExtResource("21_p7nid"), ExtResource("22_4h74a"), ExtResource("23_2wayh"), ExtResource("24_hms16"), ExtResource("25_ghnau"), ExtResource("26_xvmat"), ExtResource("27_vw14u"), ExtResource("28_s78c4"), ExtResource("29_mwxgd"), ExtResource("30_o3poa"), ExtResource("31_mi45d"), ExtResource("32_52o7u"), ExtResource("33_h857n"), ExtResource("34_2wayh"), ExtResource("35_hms16"), ExtResource("36_ghnau"), ExtResource("37_xvmat"), ExtResource("38_vw14u"), ExtResource("39_jqgoe"), ExtResource("40_3mtie"), ExtResource("41_rbui5"), ExtResource("42_2pt5q"), ExtResource("43_wqbeq"), ExtResource("44_gsel8")])
+
+[node name="Background" type="ColorRect" parent="." unique_id=530961994]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.007843138, 0.007843138, 0.10980392, 1)
+metadata/_edit_lock_ = true
+
+[node name="Para1" type="Sprite2D" parent="Background" unique_id=798819070]
+material = SubResource("ShaderMaterial_a17i5")
+position = Vector2(-709, 293)
+scale = Vector2(0.668, 0.668)
+texture = ExtResource("1_a17i5")
+
+[node name="Para2" type="Sprite2D" parent="Background/Para1" unique_id=125196820]
+position = Vector2(2032, 0)
+texture = ExtResource("1_a17i5")
+metadata/_edit_lock_ = true
+
+[node name="Help" type="Control" parent="." unique_id=154726103]
+unique_name_in_owner = true
+z_index = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_nny3y")
+metadata/_edit_lock_ = true
+
+[node name="TextTips" type="HBoxContainer" parent="Help" unique_id=2015154915]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -239.0
+offset_top = -50.0
+offset_right = 262.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 120
+alignment = 1
+
+[node name="Tip" type="Label" parent="Help/TextTips" unique_id=832168074]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "· 提示[L或者LB] ·"
+
+[node name="ReLevel" type="Label" parent="Help/TextTips" unique_id=1349417402]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "· 重新开始[R或者RB] ·"
+
+[node name="BackColor" type="ColorRect" parent="Help" unique_id=690452701]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.007843138, 0.007843138, 0.105882354, 0)
+
+[node name="DialogueBack" type="TextureRect" parent="Help" unique_id=1965736480]
+visible = false
+material = SubResource("ShaderMaterial_ijn5l")
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -13.0
+offset_top = -248.0
+offset_right = 12.0
+offset_bottom = 115.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_0fiwh")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Left" type="TextureRect" parent="Help" unique_id=246758672]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -457.83997
+offset_right = 331.84
+offset_bottom = 10.0
+grow_vertical = 0
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("6_4wmoj")
+expand_mode = 1
+
+[node name="StepNumber" type="Label" parent="Help/Left" unique_id=1664691930]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -137.92
+offset_top = -37.977966
+offset_right = 86.07999
+offset_bottom = 186.02203
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(112, 112)
+theme_override_font_sizes/font_size = 87
+text = "23"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Right" type="TextureRect" parent="Help" unique_id=475208135]
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -324.8399
+offset_top = -457.83997
+offset_right = 7.0
+offset_bottom = 10.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.98, 0.98)
+texture = ExtResource("6_4wmoj")
+expand_mode = 1
+flip_h = true
+
+[node name="LevelTag" type="Label" parent="Help/Right" unique_id=767279210]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 81.839966
+offset_top = 199.96246
+offset_right = -26.0
+offset_bottom = -43.877533
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 71
+text = "Ⅰ"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SideImage" parent="Help" unique_id=1729183773 instance=ExtResource("7_r2vwn")]
+layout_mode = 1
+
+[node name="TextContent" parent="Help" unique_id=123131175 instance=ExtResource("8_lp5oy")]
+visible = false
+layout_mode = 1
+
+[node name="AnimatedSprite2D" parent="Help/TextContent/VBoxContainer/Success" parent_id_path=PackedInt32Array(123131175, 1523115688) index="0" unique_id=126484499]
+visible = false
+
+[node name="RubbHands" parent="Help" unique_id=1369946097 instance=ExtResource("35_lvl40")]
+visible = false
+z_index = -1
+layout_mode = 1
+
+[node name="Success" parent="Help" unique_id=1958867913 instance=ExtResource("36_a2cqf")]
+layout_mode = 1
+
+[editable path="Help/TextContent"]

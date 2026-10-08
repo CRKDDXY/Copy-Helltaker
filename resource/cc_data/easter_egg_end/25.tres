@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://qsi1x73k0xhs"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_8u7oy"]
+
+[resource]
+script = ExtResource("1_8u7oy")
+talker_name = "•  别西卜, 苍蝇女王 •"
+content = "是的, 我自己建造的.
+我觉得你一定会惊讶于什么东西可以从黑暗的结构中生成."
+spe_bus = 10
+metadata/_custom_type_script = "uid://blily6d647468"

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://dosevove1ffx8"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_s5dpa"]
+
+[resource]
+script = ExtResource("1_s5dpa")
+hide_back = true
+content = "不过也有可能... 你从里面找到了一点乐子."
+metadata/_custom_type_script = "uid://blily6d647468"

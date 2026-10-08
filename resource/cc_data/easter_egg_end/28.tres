@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://bm5007alq6hjp"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_docx0"]
+[ext_resource type="Texture2D" uid="uid://cqt78xiha8aqx" path="res://asset/helltaker/texture/entity/demon/beelzebub/beel_idle.png" id="2_0jepq"]
+
+[resource]
+script = ExtResource("1_docx0")
+side_image = ExtResource("2_0jepq")
+talker_name = "•  别西卜, 苍蝇女王 •"
+content = "你带了一些东西. 我知道你会给我的, 我想要些甜的东西.
+恶魔都喜欢糖."
+metadata/_custom_type_script = "uid://blily6d647468"

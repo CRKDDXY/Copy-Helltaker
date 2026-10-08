@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://b6t8jm14qr2yw"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_iok5e"]
+[ext_resource type="Texture2D" uid="uid://bha2l42004uo4" path="res://asset/helltaker/texture/entity/demon/justice/jus_blind.png" id="2_iok5e"]
+
+[resource]
+script = ExtResource("1_iok5e")
+is_appear = true
+side_image = ExtResource("2_iok5e")
+talker_name = "•  正义, 绝赞恶魔 •"
+content = "哦, 我? 因为我是个盲人."
+metadata/_custom_type_script = "uid://blily6d647468"

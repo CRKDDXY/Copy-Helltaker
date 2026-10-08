@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://ct3p3ga2wefxf"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_ie1gv"]
+[ext_resource type="Texture2D" uid="uid://dulwtnj2qqwx4" path="res://asset/helltaker/texture/entity/demon/malina/mal_phone.png" id="2_ie1gv"]
+
+[resource]
+script = ExtResource("1_ie1gv")
+side_image = ExtResource("2_ie1gv")
+talker_name = "•  玛丽娜, 毒舌恶魔 •"
+content = "人类做出来的东西要么是烂的要死的续作,
+要么就是抄袭出来的作品."
+metadata/_custom_type_script = "uid://blily6d647468"

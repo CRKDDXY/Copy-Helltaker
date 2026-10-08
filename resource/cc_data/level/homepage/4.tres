@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://bkilug5i807an"]
+
+[ext_resource type="Texture2D" uid="uid://cpwyrpdb0jbqe" path="res://asset/helltaker/texture/cg/cutscene_0007_Group-6-copy-6.png" id="1_q3wtx"]
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="2_n6qfl"]
+
+[resource]
+script = ExtResource("2_n6qfl")
+cg_image = ExtResource("1_q3wtx")
+cg_back = true
+content = "但是不管你怎样生活, 它都充满了痛苦.
+所以当你在做什么的时候, 不妨找点乐子."
+metadata/_custom_type_script = "uid://blily6d647468"

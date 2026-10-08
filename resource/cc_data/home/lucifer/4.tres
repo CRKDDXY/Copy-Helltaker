@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://c0bvr23kiswy6"]
+
+[ext_resource type="Texture2D" uid="uid://3hp2iul7rmv3" path="res://asset/helltaker/texture/entity/demon/lucifer/LW_unsure.png" id="2_irufd"]
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="2_jkqft"]
+
+[resource]
+script = ExtResource("2_jkqft")
+is_appear = true
+side_image = ExtResource("2_irufd")
+talker_name = "•  路西法, 地狱CEO •"
+content = "别客气. 这是我应该做的"
+metadata/_custom_type_script = "uid://blily6d647468"

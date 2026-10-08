@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://bo50etf6w5ouc"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_dqhto"]
+[ext_resource type="Texture2D" uid="uid://drc0v7birnapv" path="res://asset/helltaker/texture/entity/police/police_1.png" id="2_kr854"]
+
+[resource]
+script = ExtResource("1_dqhto")
+side_image = ExtResource("2_kr854")
+talker_name = "•  警察 •"
+content = "警察, 把门打开!"
+selete = Array[String](["开门.(结束游戏)", "不开门."])
+metadata/_custom_type_script = "uid://blily6d647468"

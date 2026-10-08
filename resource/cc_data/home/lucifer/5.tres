@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://bwdamd8kh0dwb"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_r6wh3"]
+[ext_resource type="Texture2D" uid="uid://3hp2iul7rmv3" path="res://asset/helltaker/texture/entity/demon/lucifer/LW_unsure.png" id="2_44fpy"]
+
+[resource]
+script = ExtResource("1_r6wh3")
+side_image = ExtResource("2_44fpy")
+talker_name = "•  路西法, 地狱CEO •"
+content = "但是不得不说, 我还是不知道你是怎么把它做得那么薄的."
+metadata/_custom_type_script = "uid://blily6d647468"

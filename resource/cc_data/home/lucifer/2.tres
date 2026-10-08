@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://dcbn5xabyxnrq"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="2_t2l0y"]
+[ext_resource type="Texture2D" uid="uid://ccarx8et33m3w" path="res://asset/helltaker/texture/entity/demon/lucifer/LW_yum.png" id="3_njupa"]
+
+[resource]
+script = ExtResource("2_t2l0y")
+side_image = ExtResource("3_njupa")
+talker_name = "•  路西法, 地狱CEO •"
+content = "而且还超——好吃..."
+metadata/_custom_type_script = "uid://blily6d647468"

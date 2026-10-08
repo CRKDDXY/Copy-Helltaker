@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://s22uhnvn1ach"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_0srsk"]
+[ext_resource type="Texture2D" uid="uid://npp0m8moi1xn" path="res://asset/helltaker/texture/entity/demon/beelzebub/beel_grand.png" id="2_0srsk"]
+
+[resource]
+script = ExtResource("1_0srsk")
+side_image = ExtResource("2_0srsk")
+talker_name = "•  别西卜, 苍蝇女王 •"
+content = "欢迎来到深渊. 把这里当成你自己的家吧."
+metadata/_custom_type_script = "uid://blily6d647468"

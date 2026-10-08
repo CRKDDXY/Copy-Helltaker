@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://cpg423qmktm5k"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_i322e"]
+[ext_resource type="Texture2D" uid="uid://npp0m8moi1xn" path="res://asset/helltaker/texture/entity/demon/beelzebub/beel_grand.png" id="2_uvh4j"]
+
+[resource]
+script = ExtResource("1_i322e")
+side_image = ExtResource("2_uvh4j")
+talker_name = "•  别西卜, 苍蝇女王 •"
+content = "...我也被称为苍蝇女王和绯红女王. 很高兴认识你."
+metadata/_custom_type_script = "uid://blily6d647468"

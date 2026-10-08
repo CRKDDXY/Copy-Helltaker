@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://dcxmjuwduoqh7"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_3fual"]
+[ext_resource type="Texture2D" uid="uid://c3dgjs85pmll5" path="res://asset/helltaker/texture/entity/demon/beelzebub/beel_fly.png" id="2_cpdoc"]
+
+[resource]
+script = ExtResource("1_3fual")
+side_image = ExtResource("2_cpdoc")
+talker_name = "•  别西卜, 苍蝇女王 •"
+content = "我想我应该做一个自我介绍?"
+metadata/_custom_type_script = "uid://blily6d647468"

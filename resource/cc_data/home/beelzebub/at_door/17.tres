@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://b5qyla3f80leh"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_ka47h"]
+[ext_resource type="Texture2D" uid="uid://3f5hwf5s5pcx" path="res://asset/helltaker/texture/entity/demon/beelzebub/beel_fly_portal.png" id="2_ghbv3"]
+
+[resource]
+script = ExtResource("1_ka47h")
+side_image = ExtResource("2_ghbv3")
+talker_name = "•  别西卜, 苍蝇女王 •"
+content = "一点疯狂会让人感觉很耳目一新.
+但是你在这里能找到的只有黑暗和孤独."
+metadata/_custom_type_script = "uid://blily6d647468"

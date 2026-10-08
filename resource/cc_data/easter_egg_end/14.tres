@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CcData" format=3 uid="uid://dftgo07prteq6"]
+
+[ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_a7osy"]
+[ext_resource type="Texture2D" uid="uid://c3dgjs85pmll5" path="res://asset/helltaker/texture/entity/demon/beelzebub/beel_fly.png" id="2_gbilr"]
+
+[resource]
+script = ExtResource("1_a7osy")
+side_image = ExtResource("2_gbilr")
+talker_name = "•  别西卜, 苍蝇女王 •"
+content = "你真的相信有地狱之王的宝座这种东西? 不, 那是不可能的.
+所以为什么..."
+metadata/_custom_type_script = "uid://blily6d647468"
