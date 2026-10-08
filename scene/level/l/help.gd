@@ -93,7 +93,6 @@ func _next_c(c: CcData) -> void:
 			else:
 				if LevelManager.level_index == 9:
 					_spc_scene_jump()
-					return
 				elif LevelManager.level_index == 10:
 					SceneHelper._reto_level(11)
 					return
