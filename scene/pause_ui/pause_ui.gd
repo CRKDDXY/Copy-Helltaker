@@ -1,4 +1,4 @@
-class_name PauseUi extends Control
+class_name PauseUi extends CanvasLayer
 
 @onready var seletes: VBoxContainer = $ScaleControl/Selets
 

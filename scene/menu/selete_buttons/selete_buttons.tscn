@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dhadjeeykydqr"]
 
 [ext_resource type="Script" uid="uid://da83iv8jp5u5e" path="res://scene/menu/selete_buttons/selete_buttons.gd" id="1_1ka5c"]
-[ext_resource type="Texture2D" uid="uid://brkp1brdu4ba4" path="res://asset/helltaker/texture/ui/selete_button/button0004.png" id="1_ad6if"]
+[ext_resource type="Texture2D" uid="uid://djsp3w2k2v0km" path="res://asset/helltaker/texture/ui/selete_button/button0004.png" id="1_ad6if"]
 
 [node name="SeleteButtons" type="VBoxContainer" unique_id=320069782]
 theme_override_constants/separation = -12

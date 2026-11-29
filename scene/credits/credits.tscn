@@ -4,8 +4,8 @@
 [ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="2_7lkmr"]
 [ext_resource type="Resource" uid="uid://cjvmmxwovvuhg" path="res://resource/cc_data/credits/1.tres" id="2_8spkk"]
 [ext_resource type="Script" uid="uid://cvasi607gl2n" path="res://scene/level/l/help.gd" id="2_ie1n6"]
-[ext_resource type="Texture2D" uid="uid://dnvqrdb8nhkdo" path="res://asset/helltaker/texture/ui/dialogue_background/dialogueBG_hell.png" id="3_8spkk"]
-[ext_resource type="Texture2D" uid="uid://bffcit0oiah0q" path="res://asset/helltaker/texture/map/hud/mainUIexport_fUI0001.png" id="4_7lkmr"]
+[ext_resource type="Texture2D" uid="uid://cfcbcuml3i5cg" path="res://asset/helltaker/texture/ui/dialogue_background/dialogueBG_hell.png" id="3_8spkk"]
+[ext_resource type="Texture2D" uid="uid://b4bb7rgnmvvtv" path="res://asset/helltaker/texture/map/hud/mainUIexport_fUI0001.png" id="4_7lkmr"]
 [ext_resource type="PackedScene" uid="uid://68aqp3iubvyf" path="res://scene/menu/side_image/side_image.tscn" id="5_p8x1e"]
 [ext_resource type="PackedScene" uid="uid://pgd05cr3351" path="res://scene/menu/text_content/text_content.tscn" id="6_nlp7v"]
 

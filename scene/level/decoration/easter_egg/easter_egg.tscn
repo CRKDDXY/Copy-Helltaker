@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://7kwttkmxxhkv"]
 
-[ext_resource type="Texture2D" uid="uid://bxi3kjki15oix" path="res://asset/helltaker/texture/map/box/boxExport0001.png" id="1_41036"]
+[ext_resource type="Texture2D" uid="uid://d2p8n24dxaolo" path="res://asset/helltaker/texture/map/box/boxExport0001.png" id="1_41036"]
 [ext_resource type="Script" uid="uid://bd1kdc5m8iwkw" path="res://scene/level/decoration/easter_egg/easter_egg.gd" id="2_aupdd"]
-[ext_resource type="Texture2D" uid="uid://f6jaq2y52gv5" path="res://asset/helltaker/texture/easter_egg/puzzle.png" id="2_fomb1"]
+[ext_resource type="Texture2D" uid="uid://djagwx7wwjffi" path="res://asset/helltaker/texture/easter_egg/puzzle.png" id="2_fomb1"]
 
 [node name="EasterEgg" type="TextureRect" unique_id=839471342]
 self_modulate = Color(1, 1, 1, 0)

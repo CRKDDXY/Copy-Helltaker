@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CcData" format=3 uid="uid://c7sge65rl6hwp"]
 
 [ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_oy2p5"]
-[ext_resource type="Texture2D" uid="uid://nmqwxsoulmit" path="res://asset/helltaker/texture/man_pc.png" id="2_e5swh"]
+[ext_resource type="Texture2D" uid="uid://8oh4bnwpqwip" path="res://asset/helltaker/texture/man_pc.png" id="2_e5swh"]
 
 [resource]
 script = ExtResource("1_oy2p5")

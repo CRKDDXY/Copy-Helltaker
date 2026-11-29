@@ -1,19 +1,18 @@
 [gd_scene format=3 uid="uid://jpo35r7o4u0"]
 
 [ext_resource type="PackedScene" uid="uid://3gihs5j14nod" path="res://scene/entity/demon/pandemonica/pandemonica.tscn" id="1_ngab7"]
-[ext_resource type="Texture2D" uid="uid://rwoslmq6xn12" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0001.png" id="2_b6u15"]
-[ext_resource type="Script" uid="uid://cs4l1a67foxi6" path="res://scene/entity/demon/demon_name.gd" id="2_ow5hu"]
-[ext_resource type="Texture2D" uid="uid://bpxvo72g4i6jf" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0002.png" id="3_ow5hu"]
-[ext_resource type="Texture2D" uid="uid://boe4nvq01rm5x" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0003.png" id="4_87v8r"]
-[ext_resource type="Texture2D" uid="uid://b83nybwcek0jf" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0004.png" id="5_fa2l8"]
-[ext_resource type="Texture2D" uid="uid://jwbgbip4ep8h" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0005.png" id="6_hoi81"]
-[ext_resource type="Texture2D" uid="uid://dudbe15gdxrp0" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0006.png" id="7_a7gua"]
-[ext_resource type="Texture2D" uid="uid://b2hciptbs07er" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0007.png" id="8_ejehk"]
-[ext_resource type="Texture2D" uid="uid://bv2p722yw1u2q" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0008.png" id="9_oe3bi"]
-[ext_resource type="Texture2D" uid="uid://1x7xqa6mtjl8" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0009.png" id="10_bkkvu"]
-[ext_resource type="Texture2D" uid="uid://b36sbkyym82ix" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0010.png" id="11_47qh4"]
-[ext_resource type="Texture2D" uid="uid://cvhjqbjtydpvj" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0011.png" id="12_ihnal"]
-[ext_resource type="Texture2D" uid="uid://3oiycot5uxbp" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0012.png" id="13_uugqi"]
+[ext_resource type="Texture2D" uid="uid://b7d1ovof0abal" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0001.png" id="2_b6u15"]
+[ext_resource type="Texture2D" uid="uid://nkhjhha3s1a" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0002.png" id="3_ow5hu"]
+[ext_resource type="Texture2D" uid="uid://b0hamf8v5i47y" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0003.png" id="4_87v8r"]
+[ext_resource type="Texture2D" uid="uid://jwyp5c7340jb" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0004.png" id="5_fa2l8"]
+[ext_resource type="Texture2D" uid="uid://dtmg28x3nfhv7" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0005.png" id="6_hoi81"]
+[ext_resource type="Texture2D" uid="uid://cf1xpcwib3yuh" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0006.png" id="7_a7gua"]
+[ext_resource type="Texture2D" uid="uid://d077qtm1afyuh" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0007.png" id="8_ejehk"]
+[ext_resource type="Texture2D" uid="uid://ba6t75ett3dmb" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0008.png" id="9_oe3bi"]
+[ext_resource type="Texture2D" uid="uid://durb1jdw5dpkt" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0009.png" id="10_bkkvu"]
+[ext_resource type="Texture2D" uid="uid://c06mytd7o464v" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0010.png" id="11_47qh4"]
+[ext_resource type="Texture2D" uid="uid://bt8c2i1kx6sk6" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0011.png" id="12_ihnal"]
+[ext_resource type="Texture2D" uid="uid://d4jeqrc3e581q" path="res://asset/helltaker/texture/entity/demon/modeus/modeus_finalModel0012.png" id="13_uugqi"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ngab7"]
 animations = [{
@@ -59,10 +58,8 @@ animations = [{
 "speed": 15.0
 }]
 
-[node name="Modeus" unique_id=1567448690 node_paths=PackedStringArray("lovesign") instance=ExtResource("1_ngab7")]
-script = ExtResource("2_ow5hu")
+[node name="Modeus" unique_id=1567448690 instance=ExtResource("1_ngab7")]
 _demon_name = "Modeus"
-lovesign = NodePath("Lovesign")
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1951267461]
 sprite_frames = SubResource("SpriteFrames_ngab7")

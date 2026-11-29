@@ -1,25 +1,18 @@
 [gd_scene format=3 uid="uid://d2nhalk5ou45v"]
 
-[ext_resource type="Texture2D" uid="uid://gr14g2yxkeh8" path="res://asset/helltaker/texture/ui/pause/ritBorder.png" id="1_07thn"]
+[ext_resource type="Texture2D" uid="uid://dc10y8221fa5c" path="res://asset/helltaker/texture/ui/pause/ritBorder.png" id="1_07thn"]
 [ext_resource type="Script" uid="uid://6sa07nclsx8c" path="res://scene/pause_ui/pause_ui.gd" id="1_srt8n"]
-[ext_resource type="Texture2D" uid="uid://u77w013djyji" path="res://asset/helltaker/texture/ui/pause/ritStar.png" id="2_ouhnd"]
-[ext_resource type="Texture2D" uid="uid://v35kumeqc0tx" path="res://asset/helltaker/texture/ui/pause/ritCode0004.png" id="3_wa37y"]
-[ext_resource type="Texture2D" uid="uid://dv10yk3gmviki" path="res://asset/helltaker/texture/ui/pause/button_small.png" id="4_tex68"]
+[ext_resource type="Texture2D" uid="uid://cif17xp1cn01r" path="res://asset/helltaker/texture/ui/pause/ritStar.png" id="2_ouhnd"]
+[ext_resource type="Texture2D" uid="uid://cqjuaaf17rdt0" path="res://asset/helltaker/texture/ui/pause/ritCode0004.png" id="3_wa37y"]
+[ext_resource type="Texture2D" uid="uid://bnrpscerx33ln" path="res://asset/helltaker/texture/ui/pause/button_small.png" id="4_tex68"]
 
-[node name="PauseUi" type="Control" unique_id=2126577789]
+[node name="PauseUi" type="CanvasLayer" unique_id=163898601]
 process_mode = 3
-z_index = 2
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+layer = 67
 script = ExtResource("1_srt8n")
 metadata/_edit_lock_ = true
 
 [node name="Blackground" type="ColorRect" parent="." unique_id=1810941075]
-layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -29,7 +22,6 @@ color = Color(0.007843138, 0.007843138, 0.10980392, 0.8901961)
 
 [node name="Title" type="Label" parent="." unique_id=1985448899]
 modulate = Color(0.9019608, 0.3019608, 0.31764707, 1)
-layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -44,6 +36,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="ScaleControl" type="Control" parent="." unique_id=834804491]
+layout_mode = 3
 anchors_preset = 0
 offset_left = 209.99998
 offset_top = 108.00001

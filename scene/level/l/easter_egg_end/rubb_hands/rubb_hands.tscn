@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://f3m8m6hva1fk"]
 
-[ext_resource type="Texture2D" uid="uid://bkl0y0mbynr45" path="res://asset/helltaker/texture/entity/demon/beelzebub/beelSwipe (1).png" id="1_jc21y"]
-[ext_resource type="Texture2D" uid="uid://ddhqcx8y616q6" path="res://asset/helltaker/texture/entity/demon/beelzebub/beelSwipe (2).png" id="2_5bkqv"]
-[ext_resource type="Texture2D" uid="uid://cu6alwubc2d1o" path="res://asset/helltaker/texture/entity/demon/beelzebub/beelSwipe (3).png" id="3_b10sn"]
-[ext_resource type="Texture2D" uid="uid://bk8qvo5m0rrf3" path="res://asset/helltaker/texture/entity/demon/beelzebub/beelSwipe (4).png" id="4_x4qju"]
-[ext_resource type="Texture2D" uid="uid://eky83bdw1mar" path="res://asset/helltaker/texture/entity/demon/beelzebub/beelSwipe (5).png" id="5_r4qkm"]
-[ext_resource type="Texture2D" uid="uid://x0c221lcu0mq" path="res://asset/helltaker/texture/entity/demon/beelzebub/beelSwipe (6).png" id="6_n6xje"]
-[ext_resource type="Texture2D" uid="uid://cd3c37rrcdnlp" path="res://asset/helltaker/texture/entity/demon/beelzebub/beelSwipe (7).png" id="7_3jf8k"]
-[ext_resource type="Texture2D" uid="uid://df7vafuyfvoac" path="res://asset/helltaker/texture/entity/demon/beelzebub/beelSwipe (8).png" id="8_hswrc"]
-[ext_resource type="Texture2D" uid="uid://c7j4ccgio7cun" path="res://asset/helltaker/texture/entity/demon/beelzebub/beelSwipe (9).png" id="9_qbv8h"]
+[ext_resource type="Texture2D" uid="uid://3rojskundwng" path="res://asset/helltaker/texture/entity/demon/beelzebub/beelSwipe (1).png" id="1_jc21y"]
+[ext_resource type="Texture2D" uid="uid://d14bmngl4kjjk" path="res://asset/helltaker/texture/entity/demon/beelzebub/beelSwipe (2).png" id="2_5bkqv"]
+[ext_resource type="Texture2D" uid="uid://btxao0uuq0lfs" path="res://asset/helltaker/texture/entity/demon/beelzebub/beelSwipe (3).png" id="3_b10sn"]
+[ext_resource type="Texture2D" uid="uid://clx4dcj13uf2f" path="res://asset/helltaker/texture/entity/demon/beelzebub/beelSwipe (4).png" id="4_x4qju"]
+[ext_resource type="Texture2D" uid="uid://bagt1cjkwa0wk" path="res://asset/helltaker/texture/entity/demon/beelzebub/beelSwipe (5).png" id="5_r4qkm"]
+[ext_resource type="Texture2D" uid="uid://hmbrwbxxug6i" path="res://asset/helltaker/texture/entity/demon/beelzebub/beelSwipe (6).png" id="6_n6xje"]
+[ext_resource type="Texture2D" uid="uid://bmrklen6ayx4n" path="res://asset/helltaker/texture/entity/demon/beelzebub/beelSwipe (7).png" id="7_3jf8k"]
+[ext_resource type="Texture2D" uid="uid://ke3vfxy6of1m" path="res://asset/helltaker/texture/entity/demon/beelzebub/beelSwipe (8).png" id="8_hswrc"]
+[ext_resource type="Texture2D" uid="uid://h4yruo6xork8" path="res://asset/helltaker/texture/entity/demon/beelzebub/beelSwipe (9).png" id="9_qbv8h"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_obawd"]
 animations = [{

@@ -43,6 +43,7 @@ func _ready() -> void:
 		await get_tree().create_timer(0.3, false).timeout
 		_normal_talk()
 	CcBus.anima_tip_show.emit()
+	SoundBus.sound.emit(SoundManager.MENU) # 播放背景音效
 
 # 进入游戏的时候 -> 拉开帷幕
 func _in_game() -> void:

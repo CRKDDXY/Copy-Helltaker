@@ -20,9 +20,11 @@ boot_splash/image="uid://ch1yno0du8052"
 SceneManager="*uid://b2n14o228wyxx"
 LevelManager="*uid://dus7ufau3e7xw"
 ProgressManager="*uid://bc40x1fhoxs7o"
+SoundManager="*uid://8byqablow0ja"
 SideImageBus="*uid://cx5fki3g6rx2q"
 CcBus="*uid://dsucal642ixfr"
 LevelBus="*uid://r77dxahyb8fy"
+SoundBus="*uid://c7eke8n7t3vha"
 Loading="*uid://dqwjyeq4ar8uu"
 
 [display]
@@ -33,7 +35,7 @@ window/stretch/mode="canvas_items"
 
 [gui]
 
-theme/custom_font="uid://cx067m3dy8f4d"
+theme/custom_font="uid://budgoab2ay0nn"
 
 [input]
 

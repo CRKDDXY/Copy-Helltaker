@@ -1,13 +1,12 @@
 [gd_resource type="Resource" script_class="CcData" format=3 uid="uid://dnmmdanhudqn2"]
 
 [ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="1_dcfbv"]
-[ext_resource type="Texture2D" uid="uid://c6lnndc0gtton" path="res://asset/helltaker/texture/entity/demon/zdrada/z_idle.png" id="2_dcfbv"]
+[ext_resource type="Texture2D" uid="uid://bm5iqxi2lowtt" path="res://asset/helltaker/texture/entity/demon/zdrada/z_idle.png" id="2_dcfbv"]
 
 [resource]
 script = ExtResource("1_dcfbv")
 side_image = ExtResource("2_dcfbv")
 talker_name = "•  扎达拉达,碧池恶魔  •"
 content = "我听说过你的内个后宫了,我也要来."
-answer_index = 1
 selete = Array[String](["等下,我有点后悔了.", "没有后宫了,现在是回合制游戏交流会."])
 metadata/_custom_type_script = "uid://blily6d647468"

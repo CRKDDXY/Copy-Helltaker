@@ -3,14 +3,14 @@
 [ext_resource type="Script" uid="uid://rvrv4w6obbcj" path="res://scene/level/l/home/page/home_page.gd" id="1_jnupu"]
 [ext_resource type="Script" uid="uid://cvasi607gl2n" path="res://scene/level/l/help.gd" id="2_23idr"]
 [ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="2_80kcw"]
-[ext_resource type="Texture2D" uid="uid://dnvqrdb8nhkdo" path="res://asset/helltaker/texture/ui/dialogue_background/dialogueBG_hell.png" id="3_56ai0"]
+[ext_resource type="Texture2D" uid="uid://cfcbcuml3i5cg" path="res://asset/helltaker/texture/ui/dialogue_background/dialogueBG_hell.png" id="3_56ai0"]
 [ext_resource type="Resource" uid="uid://00roo70yccw8" path="res://resource/cc_data/level/homepage/1.tres" id="3_b3way"]
 [ext_resource type="PackedScene" uid="uid://68aqp3iubvyf" path="res://scene/menu/side_image/side_image.tscn" id="4_nm4jb"]
 [ext_resource type="Resource" uid="uid://xwurth7p842p" path="res://resource/cc_data/level/homepage/2.tres" id="4_ucggo"]
 [ext_resource type="PackedScene" uid="uid://pgd05cr3351" path="res://scene/menu/text_content/text_content.tscn" id="5_66s75"]
 [ext_resource type="Resource" uid="uid://giv8xdjaw62j" path="res://resource/cc_data/level/homepage/3.tres" id="5_tvwqg"]
 [ext_resource type="Resource" uid="uid://bkilug5i807an" path="res://resource/cc_data/level/homepage/4.tres" id="6_dr4dr"]
-[ext_resource type="Texture2D" uid="uid://bffcit0oiah0q" path="res://asset/helltaker/texture/map/hud/mainUIexport_fUI0001.png" id="9_b3way"]
+[ext_resource type="Texture2D" uid="uid://b4bb7rgnmvvtv" path="res://asset/helltaker/texture/map/hud/mainUIexport_fUI0001.png" id="9_b3way"]
 
 [sub_resource type="Shader" id="Shader_ucggo"]
 code = "shader_type canvas_item;

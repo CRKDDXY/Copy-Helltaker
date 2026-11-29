@@ -1,19 +1,18 @@
 [gd_scene format=3 uid="uid://gwl0bhmkc436"]
 
 [ext_resource type="PackedScene" uid="uid://3gihs5j14nod" path="res://scene/entity/demon/pandemonica/pandemonica.tscn" id="1_l402y"]
-[ext_resource type="Texture2D" uid="uid://b67fjn1jvel8u" path="res://asset/helltaker/texture/entity/demon/justice/justice_finalModel0001.png" id="2_nv3sq"]
-[ext_resource type="Script" uid="uid://cs4l1a67foxi6" path="res://scene/entity/demon/demon_name.gd" id="2_w3hut"]
-[ext_resource type="Texture2D" uid="uid://bdylogfpbrbsd" path="res://asset/helltaker/texture/entity/demon/justice/justice_finalModel0002.png" id="3_w3hut"]
-[ext_resource type="Texture2D" uid="uid://cs52ukq8vk8ks" path="res://asset/helltaker/texture/entity/demon/justice/justice_finalModel0003.png" id="4_b6n08"]
-[ext_resource type="Texture2D" uid="uid://bblg1ctaplou6" path="res://asset/helltaker/texture/entity/demon/justice/justice_finalModel0004.png" id="5_42hyt"]
-[ext_resource type="Texture2D" uid="uid://cq621vvyog87w" path="res://asset/helltaker/texture/entity/demon/justice/justice_finalModel0005.png" id="6_0tyx2"]
-[ext_resource type="Texture2D" uid="uid://dv5etn5w2ti8c" path="res://asset/helltaker/texture/entity/demon/justice/justice_finalModel0006.png" id="7_vjcit"]
-[ext_resource type="Texture2D" uid="uid://dmthimfbnc0xf" path="res://asset/helltaker/texture/entity/demon/justice/justice_finalModel0007.png" id="8_e4j0m"]
-[ext_resource type="Texture2D" uid="uid://e31qvl1e6eqf" path="res://asset/helltaker/texture/entity/demon/justice/justice_finalModel0008.png" id="9_t72rf"]
-[ext_resource type="Texture2D" uid="uid://bhbflmfckjcfe" path="res://asset/helltaker/texture/entity/demon/justice/justice_finalModel0009.png" id="10_jalxy"]
-[ext_resource type="Texture2D" uid="uid://jm1rws8fijen" path="res://asset/helltaker/texture/entity/demon/justice/justice_finalModel0010.png" id="11_7ltl4"]
-[ext_resource type="Texture2D" uid="uid://nupcbqlp302i" path="res://asset/helltaker/texture/entity/demon/justice/justice_finalModel0011.png" id="12_j4loq"]
-[ext_resource type="Texture2D" uid="uid://dd43bmjnfb0y8" path="res://asset/helltaker/texture/entity/demon/justice/justice_finalModel0012.png" id="13_y5xao"]
+[ext_resource type="Texture2D" uid="uid://c71otuh2jxeeb" path="res://asset/helltaker/texture/entity/demon/justice/justice_finalModel0001.png" id="2_nv3sq"]
+[ext_resource type="Texture2D" uid="uid://jwl1c51eb3sq" path="res://asset/helltaker/texture/entity/demon/justice/justice_finalModel0002.png" id="3_w3hut"]
+[ext_resource type="Texture2D" uid="uid://cc4lcakmq28rl" path="res://asset/helltaker/texture/entity/demon/justice/justice_finalModel0003.png" id="4_b6n08"]
+[ext_resource type="Texture2D" uid="uid://boixudq63cbwu" path="res://asset/helltaker/texture/entity/demon/justice/justice_finalModel0004.png" id="5_42hyt"]
+[ext_resource type="Texture2D" uid="uid://bvc8014n4ivei" path="res://asset/helltaker/texture/entity/demon/justice/justice_finalModel0005.png" id="6_0tyx2"]
+[ext_resource type="Texture2D" uid="uid://bpne0nifj24dl" path="res://asset/helltaker/texture/entity/demon/justice/justice_finalModel0006.png" id="7_vjcit"]
+[ext_resource type="Texture2D" uid="uid://cea7uyggn36qr" path="res://asset/helltaker/texture/entity/demon/justice/justice_finalModel0007.png" id="8_e4j0m"]
+[ext_resource type="Texture2D" uid="uid://dhfs18adgcu3g" path="res://asset/helltaker/texture/entity/demon/justice/justice_finalModel0008.png" id="9_t72rf"]
+[ext_resource type="Texture2D" uid="uid://dh0ccg5opmtc5" path="res://asset/helltaker/texture/entity/demon/justice/justice_finalModel0009.png" id="10_jalxy"]
+[ext_resource type="Texture2D" uid="uid://4eij8qc18bw" path="res://asset/helltaker/texture/entity/demon/justice/justice_finalModel0010.png" id="11_7ltl4"]
+[ext_resource type="Texture2D" uid="uid://ftf2bjo5t2fc" path="res://asset/helltaker/texture/entity/demon/justice/justice_finalModel0011.png" id="12_j4loq"]
+[ext_resource type="Texture2D" uid="uid://ik56d05x0tlh" path="res://asset/helltaker/texture/entity/demon/justice/justice_finalModel0012.png" id="13_y5xao"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_l402y"]
 animations = [{
@@ -59,10 +58,8 @@ animations = [{
 "speed": 15.0
 }]
 
-[node name="Justice" unique_id=1567448690 node_paths=PackedStringArray("lovesign") instance=ExtResource("1_l402y")]
-script = ExtResource("2_w3hut")
+[node name="Justice" unique_id=1567448690 instance=ExtResource("1_l402y")]
 _demon_name = "Justice"
-lovesign = NodePath("Lovesign")
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1951267461]
 sprite_frames = SubResource("SpriteFrames_l402y")

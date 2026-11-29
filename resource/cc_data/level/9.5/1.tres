@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="CcData" format=3 uid="uid://dcm11m1hy3inv"]
 
-[ext_resource type="Texture2D" uid="uid://b6t64p846ar23" path="res://asset/helltaker/texture/ui/dialogue_background/dialogueBG_sin.png" id="1_abhq7"]
+[ext_resource type="Texture2D" uid="uid://ced4pwsh7ulr3" path="res://asset/helltaker/texture/ui/dialogue_background/dialogueBG_sin.png" id="1_abhq7"]
 [ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="2_ekkld"]
-[ext_resource type="Texture2D" uid="uid://c6duycnlbgsp5" path="res://asset/helltaker/texture/entity/demon/judgement/J_introAnim4.png" id="3_abhq7"]
+[ext_resource type="Texture2D" uid="uid://dxloiekv27fhu" path="res://asset/helltaker/texture/entity/demon/judgement/J_introAnim4.png" id="3_abhq7"]
 
 [resource]
 script = ExtResource("2_ekkld")

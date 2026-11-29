@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://c0tlxhpx34uve" path="res://scene/level/level_base.tscn" id="1_gui13"]
 [ext_resource type="Script" uid="uid://ba0igxo0d4jwq" path="res://scene/level/level.gd" id="2_slis1"]
-[ext_resource type="Texture2D" uid="uid://tvfvpe2lraf6" path="res://asset/helltaker/texture/map/background/chapterBG0002.png" id="3_bqf4l"]
+[ext_resource type="Texture2D" uid="uid://c4o2kixwv2mad" path="res://asset/helltaker/texture/map/background/chapterBG0002.png" id="3_bqf4l"]
 [ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="3_qcl7r"]
 [ext_resource type="Resource" uid="uid://csfeen4q5h2t7" path="res://resource/cc_data/level/2/help/1.tres" id="4_ktixw"]
 [ext_resource type="Resource" uid="uid://kn24smby1hgj" path="res://resource/cc_data/level/2/help/2.tres" id="5_yju21"]

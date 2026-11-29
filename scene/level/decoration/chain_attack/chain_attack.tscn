@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cu88o8omo1ld7"]
 
-[ext_resource type="Texture2D" uid="uid://bxi3kjki15oix" path="res://asset/helltaker/texture/map/box/boxExport0001.png" id="1_1ht1w"]
-[ext_resource type="Texture2D" uid="uid://b3glw3w51uf6x" path="res://asset/helltaker/texture/chainlink2.png" id="1_88wc1"]
+[ext_resource type="Texture2D" uid="uid://d2p8n24dxaolo" path="res://asset/helltaker/texture/map/box/boxExport0001.png" id="1_1ht1w"]
+[ext_resource type="Texture2D" uid="uid://by4i4jwlpv3s5" path="res://asset/helltaker/texture/chainlink2.png" id="1_88wc1"]
 [ext_resource type="Script" uid="uid://bc4mlrv764w6m" path="res://scene/level/decoration/chain_attack/chain_attack.gd" id="2_y23ou"]
 [ext_resource type="Shader" uid="uid://brqr6hwvjvi4l" path="res://script/shader/white.gdshader" id="3_imyy3"]
 

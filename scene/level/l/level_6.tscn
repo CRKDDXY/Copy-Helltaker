@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://b0tdvsd0ib31t"]
 
 [ext_resource type="PackedScene" uid="uid://c0tlxhpx34uve" path="res://scene/level/level_base.tscn" id="1_ech31"]
-[ext_resource type="Texture2D" uid="uid://dubr1egf0etpd" path="res://asset/helltaker/texture/map/background/chapterBG0006.png" id="2_jt0qp"]
+[ext_resource type="Texture2D" uid="uid://cb2hqb318ynk0" path="res://asset/helltaker/texture/map/background/chapterBG0006.png" id="2_jt0qp"]
 [ext_resource type="Script" uid="uid://ba0igxo0d4jwq" path="res://scene/level/level.gd" id="2_yshiy"]
 [ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="3_ddugw"]
 [ext_resource type="Resource" uid="uid://58hm3echxnry" path="res://resource/cc_data/level/6/help/1.tres" id="4_cxjbi"]
@@ -52,6 +52,10 @@ success_pos = Array[Vector2i]([Vector2i(9, 7)])
 [node name="Background" parent="Shake" parent_id_path=PackedInt32Array(704649351) index="1" unique_id=651533320]
 texture = ExtResource("2_jt0qp")
 
+[node name="TileMapLayer" parent="Shake" parent_id_path=PackedInt32Array(704649351) index="2" unique_id=94995104]
+position = Vector2(4, 26)
+tile_map_data = PackedByteArray("AAAIAAEAAAAAAAAAAQAHAAIAAAAAAAAABAAIAAIAAAAAAAAABAAJAAIAAAAAAAAABAAIAAQAAAAAAAAABAAJAAUAAAAAAAAABAAKAAUAAAAAAAAABAAJAAYAAAAAAAAABAALAAcAAAAAAAAABAAKAAcAAAAAAAAACQAJAAMAAAAAAAAACAAHAAUAAAAAAAAAAgALAAYAAAAAAAAAAgAGAAIAAAAAAAAABQAGAAEAAAAAAAAABQAHAAAAAAAAAAAABQAJAAAAAAAAAAAABQAIAAAAAAAAAAAABQAKAAEAAAAAAAAABQAKAAIAAAAAAAAABQAKAAMAAAAAAAAABQALAAQAAAAAAAAABQAMAAQAAAAAAAAABQANAAUAAAAAAAAABQANAAcAAAAAAAAABQAMAAgAAAAAAAAABQALAAkAAAAAAAAABQAKAAkAAAAAAAAABQAJAAgAAAAAAAAABQAIAAcAAAAAAAAABQAHAAcAAAAAAAAABQAJAAcAAAAAAAAABQAGAAYAAAAAAAAABQAGAAUAAAAAAAAABQAGAAQAAAAAAAAABQAFAAMAAAAAAAAABQAMAAYAAAAAAAAABQALAAgAAAAAAAAADQA=")
+
 [node name="Fire" parent="Shake/Decoration" parent_id_path=PackedInt32Array(239070679) index="2" unique_id=1404679757]
 offset_left = 409.0
 offset_top = 107.0
@@ -72,10 +76,6 @@ offset_bottom = 230.12
 
 [node name="Fire4" parent="Shake/Decoration" parent_id_path=PackedInt32Array(239070679) index="5" unique_id=462588233]
 visible = false
-
-[node name="TileMapLayer" parent="Shake" parent_id_path=PackedInt32Array(704649351) index="3" unique_id=94995104]
-position = Vector2(4, 26)
-tile_map_data = PackedByteArray("AAAIAAEAAAAAAAAAAQAHAAIAAAAAAAAABAAIAAIAAAAAAAAABAAJAAIAAAAAAAAABAAIAAQAAAAAAAAABAAJAAUAAAAAAAAABAAKAAUAAAAAAAAABAAJAAYAAAAAAAAABAALAAcAAAAAAAAABAAKAAcAAAAAAAAACQAJAAMAAAAAAAAACAAHAAUAAAAAAAAAAgALAAYAAAAAAAAAAgAGAAIAAAAAAAAABQAGAAEAAAAAAAAABQAHAAAAAAAAAAAABQAJAAAAAAAAAAAABQAIAAAAAAAAAAAABQAKAAEAAAAAAAAABQAKAAIAAAAAAAAABQAKAAMAAAAAAAAABQALAAQAAAAAAAAABQAMAAQAAAAAAAAABQANAAUAAAAAAAAABQANAAcAAAAAAAAABQAMAAgAAAAAAAAABQALAAkAAAAAAAAABQAKAAkAAAAAAAAABQAJAAgAAAAAAAAABQAIAAcAAAAAAAAABQAHAAcAAAAAAAAABQAJAAcAAAAAAAAABQAGAAYAAAAAAAAABQAGAAUAAAAAAAAABQAGAAQAAAAAAAAABQAFAAMAAAAAAAAABQAMAAYAAAAAAAAABQALAAgAAAAAAAAADQA=")
 
 [node name="ExtraGgOfLevel6" type="Node" parent="." index="4" unique_id=400541333]
 script = ExtResource("4_qivfb")

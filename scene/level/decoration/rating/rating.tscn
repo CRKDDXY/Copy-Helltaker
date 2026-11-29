@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bimefoxvr30uw"]
 
 [ext_resource type="Script" uid="uid://dds755y7jkqjc" path="res://scene/level/decoration/rating/rating.gd" id="1_m64wa"]
-[ext_resource type="Texture2D" uid="uid://bj85xwsluydbo" path="res://asset/helltaker/texture/ui/rating/W_selection.png" id="1_u1eeb"]
+[ext_resource type="Texture2D" uid="uid://eitd5yfm5lcp" path="res://asset/helltaker/texture/ui/rating/W_selection.png" id="1_u1eeb"]
 
 [node name="Rating" type="Control" unique_id=500910133]
 layout_mode = 3

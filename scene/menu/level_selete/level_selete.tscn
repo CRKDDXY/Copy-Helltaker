@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://djmij28uth0le"]
 
 [ext_resource type="Script" uid="uid://btdrlkmfsy0ul" path="res://scene/menu/level_selete/level_selete.gd" id="1_i42d5"]
-[ext_resource type="Texture2D" uid="uid://526eim8ashit" path="res://asset/helltaker/texture/ui/level_selete/W_chapterSelect.png" id="1_n734l"]
-[ext_resource type="Texture2D" uid="uid://bv8etx22pe0ru" path="res://asset/helltaker/texture/ui/level_selete/W_chapter1.png" id="2_pbbda"]
-[ext_resource type="Texture2D" uid="uid://dj0uaid5nqald" path="res://asset/helltaker/texture/ui/level_selete/W_chapter2.png" id="3_ljs6i"]
-[ext_resource type="FontFile" uid="uid://luwrmaf6a0g4" path="res://asset/helltaker/font/CrimsonPro-Medium.ttf" id="3_svygt"]
+[ext_resource type="Texture2D" uid="uid://bqh6mpwgyctss" path="res://asset/helltaker/texture/ui/level_selete/W_chapterSelect.png" id="1_n734l"]
+[ext_resource type="Texture2D" uid="uid://e85xdh60ofjy" path="res://asset/helltaker/texture/ui/level_selete/W_chapter1.png" id="2_pbbda"]
+[ext_resource type="Texture2D" uid="uid://chqlq6i7tqwxr" path="res://asset/helltaker/texture/ui/level_selete/W_chapter2.png" id="3_ljs6i"]
+[ext_resource type="FontFile" uid="uid://be0pg14k2qshg" path="res://asset/helltaker/font/CrimsonPro-Medium.ttf" id="3_svygt"]
 
 [node name="LevelSelete" type="Control" unique_id=1710441173]
 custom_minimum_size = Vector2(1488, 171)

@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://behyogrldyhov"]
 
 [ext_resource type="Script" uid="uid://dg5kfd2cueby0" path="res://scene/entity/demon/zdrada/zdrada_get_fire.gd" id="1_8me0j"]
-[ext_resource type="Texture2D" uid="uid://c8y4nhyj3d0et" path="res://asset/helltaker/texture/entity/demon/zdrada/z_ignite1.png" id="2_2aw15"]
-[ext_resource type="Texture2D" uid="uid://cc64h77afdrsb" path="res://asset/helltaker/texture/entity/demon/zdrada/z_ignite2.png" id="3_5rf4p"]
-[ext_resource type="Texture2D" uid="uid://dj4svmsnrisrl" path="res://asset/helltaker/texture/entity/demon/zdrada/z_ignite3.png" id="4_lxkpr"]
-[ext_resource type="Texture2D" uid="uid://b08x7kdtdky0f" path="res://asset/helltaker/texture/entity/demon/zdrada/z_ignite4.png" id="5_5hi84"]
+[ext_resource type="Texture2D" uid="uid://d2cbynkccn6xd" path="res://asset/helltaker/texture/entity/demon/zdrada/z_ignite1.png" id="2_2aw15"]
+[ext_resource type="Texture2D" uid="uid://d0ejwhdbr8y8x" path="res://asset/helltaker/texture/entity/demon/zdrada/z_ignite2.png" id="3_5rf4p"]
+[ext_resource type="Texture2D" uid="uid://crb4rv55sayrr" path="res://asset/helltaker/texture/entity/demon/zdrada/z_ignite3.png" id="4_lxkpr"]
+[ext_resource type="Texture2D" uid="uid://bvag3slienf3d" path="res://asset/helltaker/texture/entity/demon/zdrada/z_ignite4.png" id="5_5hi84"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_swgvu"]
 animations = [{

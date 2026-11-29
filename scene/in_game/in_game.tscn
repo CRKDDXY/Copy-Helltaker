@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c6ir7xd4lpeb3"]
 
-[ext_resource type="Texture2D" uid="uid://ch1yno0du8052" path="res://asset/helltaker/texture/Texture2D.png" id="1_a1jhm"]
+[ext_resource type="Texture2D" uid="uid://b7gaaosdlhkcd" path="res://asset/helltaker/texture/Texture2D.png" id="1_a1jhm"]
 [ext_resource type="Script" uid="uid://cd2r5ise5orin" path="res://scene/in_game/in_game.gd" id="1_ajjee"]
 [ext_resource type="Texture2D" uid="uid://dvt1r36urqgsv" path="res://asset/helltaker/texture/engine_logo/icon.svg" id="3_iouuj"]
 

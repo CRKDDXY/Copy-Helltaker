@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="CcData" format=3 uid="uid://bkilug5i807an"]
 
-[ext_resource type="Texture2D" uid="uid://cpwyrpdb0jbqe" path="res://asset/helltaker/texture/cg/cutscene_0007_Group-6-copy-6.png" id="1_q3wtx"]
+[ext_resource type="Texture2D" uid="uid://cxfk73kbr73xh" path="res://asset/helltaker/texture/cg/cutscene_0007_Group-6-copy-6.png" id="1_q3wtx"]
 [ext_resource type="Script" uid="uid://blily6d647468" path="res://script/resource/cc_data.gd" id="2_n6qfl"]
 
 [resource]
