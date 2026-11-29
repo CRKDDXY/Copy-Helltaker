@@ -5,15 +5,15 @@ extends Node
 # 其实最开始的版本我觉得音效解包出来不全 所以并没有做音效系统
 # 本次为开源代码 以及重新录制视频为目的 稍微补充上背景音乐 # 主要是其他的音乐/音效我也没听出来是哪个环节的
 var sounds: Dictionary = {
-	"???????" = preload("res://asset/helltaker/music/abyss_amb_loop_01.ogg"),
-	"?" = preload("res://asset/helltaker/music/Alchemy.ogg"),
-	"menu" = preload("res://asset/helltaker/music/Apropos.ogg"),
-	"??" = preload("res://asset/helltaker/music/boss2_machine_loop_01.ogg"),
-	"???" = preload("res://asset/helltaker/music/boss_machine_loop_01.ogg"),
-	"????" = preload("res://asset/helltaker/music/Epitomize.ogg"),
-	"?????" = preload("res://asset/helltaker/music/Luminescent.ogg"),
-	"??????" = preload("res://asset/helltaker/music/Titanium.ogg"),
-	"in_game" = preload("res://asset/helltaker/music/Vitality.ogg")
+	"???????": preload("res://asset/helltaker/music/abyss_amb_loop_01.ogg"),
+	"?": preload("res://asset/helltaker/music/Alchemy.ogg"),
+	"menu": preload("res://asset/helltaker/music/Apropos.ogg"),
+	"??": preload("res://asset/helltaker/music/boss2_machine_loop_01.ogg"),
+	"???": preload("res://asset/helltaker/music/boss_machine_loop_01.ogg"),
+	"????": preload("res://asset/helltaker/music/Epitomize.ogg"),
+	"?????": preload("res://asset/helltaker/music/Luminescent.ogg"),
+	"??????": preload("res://asset/helltaker/music/Titanium.ogg"),
+	"in_game": preload("res://asset/helltaker/music/Vitality.ogg")
 }
 
 var audio: AudioStreamPlayer
